@@ -508,8 +508,8 @@ This exPosition is relying on an Understanding of the following principles:
 Commutation and Ordering Factors, Electrodynamics, and ReNormalization Group.
 
   I henceforth assume the \emph{"Principle of Locality"} in general, where the action (S),
-  in the equation of motion is given by a four dimensional integral over a given Lagrangian Density(See 
-\ref{para:Canonical Quantization} ), where:
+  in the equation of motion is given by a four dimensional integral over a given Lagrangian Density(See paragraph 
+(\ref{para:Canonical Quantization} )), where:
 
 L = $\int d^3 (x) \mathcal{L}(\phi, \partial_\mu \phi)$, and S = $\int d^4 (x)
 \mathcal{L} (\phi, \partial_\mu \phi)$ = $\int$ dt L
@@ -3462,7 +3462,7 @@ The States of definite Energy are those which are solutions of the Time-Independ
 
 $\frac{-\hbar^2}{2M}$ $\frac{d^2}{dx^2}$ $\psi$(x) + V(x)$\psi$(x) = E$\psi$(x).  
 
-The Potential for an Infinite Square(See \pageref{ch:Special Potentials}) Well, is given by:  
+The Potential for an Infinite Square Well(See the Normalization Condition on page(\pageref{ch:Special Potentials}), is given by:  
 
 \[
 V(x) = \begin{cases}
@@ -3471,7 +3471,9 @@ V(x) = \begin{cases}
 \end{cases}
 \]
 
-Continuity of the Wave-Function, requires that we impose the Boundary Conditions $\psi$(x = $\pm$ a.   
+Continuity of the Wave-Function, requires that we impose the Boundary Conditions $\psi$(x = $\pm$ a.
+
+\medskip   
 
      \textbf{Energy Eigenvalues}  
 
@@ -10190,7 +10192,7 @@ $
 $
 
 We'll demonstrate its' inward, and outward integration, whilst the distances are measured in Bohr radii($a_0$), 
-and energies in Rydbergs. See \eqref{eq:Rydberg}.
+and energies in Rydbergs. See page(\eqref{eq:Rydberg}).
 
 The $Z_{eff}$, is the effective Charge in the preliminary Hydrogenic Potential; We study \emph{convergence}; 
 unit-free Energy Eigenvalues/dimensionless Energy Eigenvalues, with respect to the radial mesh, 
@@ -12986,124 +12988,7 @@ or known limiting cases.
 
 \newpage
 
-\section{Metropolis--Hastings Algorithm}
-
-The Metropolis–Hastings\index{Metropolis--Hastings} (MH) Algorithm, 
-constructs a Markov chain whose Stationary distribution is a target Density [$\pi$], using a proposal kernel [q].
-
-Let \(\pi(x)\) be the target Density on a State space \(\mathcal X\), known up to a
-normalizing Constant. Let \(q(x,y)\) be a proposal Density: given the current State
-\(x\), a candidate \(y\) is proposed from \(q(x,y)\).
-
-\subsection{Algorithm}
-
-Initialize \(x^{(0)}\). For \(t=0,1,2,\ldots\):
-
-\begin{enumerate}
-  \item Draw a proposal
-  \[
-      y \sim q\!\left(x^{(t)},\cdot\right).
-  \]
-
-  \item Compute the Metropolis--Hastings acceptance probability
-  \[
-      \alpha\!\left(x^{(t)},y\right)
-      =
-      \min\left\{
-      1,\,
-      \frac{\pi(y)q(y,x^{(t)})}
-           {\pi(x^{(t)})q(x^{(t)},y)}
-      \right\}.
-  \]
-
-  \item Set
-  \[
-      x^{(t+1)}
-      =
-      \begin{cases}
-      y, & \text{with probability } \alpha\!\left(x^{(t)},y\right),\\[4pt]
-      x^{(t)}, & \text{with probability } 1-\alpha\!\left(x^{(t)},y\right).
-      \end{cases}
-  \]
-\end{enumerate}
-
-\subsection{Acceptance ratio}
-
-The acceptance ratio is
-\[
-r\!\left(x^{(t)},y\right)
-=
-\frac{\pi(y)q(y,x^{(t)})}
-     {\pi(x^{(t)})q(x^{(t)},y)},
-\]
-so that
-\[
-\alpha\!\left(x^{(t)},y\right)=\min\{1,r\!\left(x^{(t)},y\right)\}.
-\]
-
-Since \(\pi\) is often known only up to a Constant, write
-\(\pi(x)=C\tilde\pi(x)\). The unknown Constant cancels:
-\[
-\alpha\!\left(x^{(t)},y\right)
-=
-\min\left\{
-1,\,
-\frac{\tilde\pi(y)q(y,x^{(t)})}
-     {\tilde\pi(x^{(t)})q(x^{(t)},y)}
-\right\}.
-\]
-
-\subsection{Symmetric proposal}
-
-If the proposal is symmetric, i.e.
-\[
-q(x,y)=q(y,x),
-\]
-then the proposal terms cancel and
-\[
-\alpha\!\left(x^{(t)},y\right)
-=
-\min\left\{
-1,\,
-\frac{\pi(y)}{\pi(x^{(t)})}
-\right\}.
-\]
-This is the original Metropolis Algorithm.
-
-\subsection{Random-walk example}
-
-A common choice is the Gaussian random-walk proposal
-\[
-q(x,y)
-=
-\mathcal N\!\left(y;\,x,\sigma^2\right),
-\]
-which is symmetric. Given \(x^{(t)}\), propose
-\[
-y=x^{(t)}+\varepsilon,
-\qquad
-\varepsilon\sim\mathcal N(0,\sigma^2),
-\]
-and accept \(y\) with probability
-\[
-\min\left\{
-1,\,
-\frac{\pi(y)}{\pi(x^{(t)})}
-\right\}.
-\]
-
-The key formula is the acceptance probability,
-\[
-a(x,y)=\min\left\{1,\frac{\pi(y)q(y,x)}{\pi(x)q(x,y)}\right\}.
-\]
-which ensures that the resulting Markov chain has [$\pi$] as its' Stationary.
-
-\newpage
-
-
-
 \section{Gibbs Sampling}
-
 
 The Gibbs sampling Algorithm, samples each coordinate from its' full conditional distribution, holding the remaining 
 coordinates fixed.
