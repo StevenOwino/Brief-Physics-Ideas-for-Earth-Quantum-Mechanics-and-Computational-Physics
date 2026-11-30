@@ -823,7 +823,7 @@ $
 \left[3r^3-\frac{r^5}{5}\right]_{0}^{3}.
 $
 
-\noindent
+\medskip
 
 Equivalently, writing $3r^3=\frac{9r^3}{3}$,
 
@@ -831,7 +831,7 @@ $
 \left[\frac{9r^3}{3}-\frac{r^5}{5}\right]_{0}^{3}.
 $
 
-\noindent
+\medskip
 
 At $r=3$,
 
@@ -851,7 +851,7 @@ $
 81=\frac{405}{5},
 $
 
-\noindent
+\medskip
 
 So,
 
@@ -871,7 +871,7 @@ $
 \int_{0}^{3}r^2(9-r^2)\,dr=\frac{162}{5}.
 $
 
-\noindent
+\medskip
 
 Integrating  w.r.t $\theta$, we have: 
 
@@ -883,7 +883,7 @@ $
 \frac{162}{5}[\theta]_{0}^{\pi}.
 $
 
-\noindent
+\medskip
 
 Since $\pi-0=\pi$,
 
@@ -3934,7 +3934,7 @@ $\frac{\partial f}{\partial p_n}$ $\frac{\partial g}{\partial q_n}$
 
 $\bullet$ Laguerre Polynomials $\longrightarrow$  
 
-$f_{n,l}(r) := L_{n - l - 1}^{2l +  1}$$ \left( \frac{2r}{nr_B} \right)$, where $r_B$ is the 
+$f_{n,l}$(r) = $L_{n - l - 1}^{2l +  1}$ $\left( \frac{2r}{nr_B} \right)$, where $r_B$ is the 
 Borh-radius\index{Borh-radius}.  
 
 $\bullet$ Rydberg formula $\longrightarrow$
@@ -9182,7 +9182,7 @@ time gcc hello.c -o hello
 
 \subsection{Measure compilation time on Windows}
 
-\noindent
+\medskip
 
 In PowerShell, run:
 
@@ -9227,7 +9227,7 @@ These commands measure program execution, not GCC compilation.
 
 \subsection{A note on very short commands}
 
-\noindent
+\medskip
 
 A small compilation or program may finish too quickly for a single timing
 to be very informative. Repeat the operation several times and compare
@@ -9256,7 +9256,7 @@ time or program runtime.
 
 \section{The Mandelbrot Set}
 
-\noindent
+\medskip
 
 The Mandelbrot set\index{Mandelbrot set} is a fundamental object in complex dynamics. It is
 defined by iterating a simple quadratic map over the complex plane and
@@ -9267,7 +9267,7 @@ periodic orbits, and the stability of dynamical systems.
 
 \subsection{Definition}
 
-\noindent
+\medskip
 
 For each complex parameter $c\in\mathbb{C}$, define the quadratic map
 \begin{equation}
@@ -9298,7 +9298,7 @@ not escape to infinity.
 
 \subsection{The escape criterion}
 
-\noindent
+\medskip
 
 A computer cannot test infinitely many iterations, so numerical plots
 use an escape test. If an orbit becomes sufficiently large, it is
@@ -9333,7 +9333,7 @@ complicated boundary regions.
 
 \subsection{Basic properties}
 
-\noindent
+\medskip
 
 The Mandelbrot set\index{Mandelbrot set} is compact and connected. It lies within the disk
 $|c|\leq 2$ and is symmetric about the real axis: if $c\in\mathcal{M}$,
@@ -10474,20 +10474,311 @@ Where (Ha) is Hartree Energy\index{Hartree Energy}. Experiment, and more accurat
 
 The Periodic Table presents a Uniform-Grid(Mesh) Algorithm, and \emph{remains reliable}.
 
+\chapter{Simulated Annealing}
 
+In Simulated Annealing, find the global minimum of a function in c++ \ldots
 
+Simulated Annealing finds an approximate \textbf{Global Minimum} by randomly proposing nearby points, 
+always accepting improvements, 
+and accepting worse points with probability $\exp(-\Delta f/T)$. As temperature $T$ decreases, 
+the search becomes increasingly local, and converges toward a low-energy minimum.
 
+\medskip
 
+  \textbf{C++ implementation}
 
+The following program minimizes an arbitrary $d$-dimensional function on a box domain. 
+It uses the Rastrigin function as a difficult test problem; replace `objective` with your own function.
 
+\begin{lstlisting}[language=C]
+/* simulated_annealing.cpp
 
+ Finds an approximate global minimum of a real-valued function
+ using Simulated Annealing.
 
+ Compile:
+   g++ -O3 -std=c++17 simulated_annealing.cpp -o simulated_annealing
 
+ Run:
+     ./simulated_annealing
+*/
 
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <random>
+#include <iomanip>
+#include <algorithm>
 
+using Vector = std::vector<double>;
 
+/* ---------------------------------------------------------------
+ Objective function to minimize.
+ Replace this with your own function.
+ Example: d-dimensional Rastrigin function.
+ Global minimum: f(0,...,0) = 0.
+ ---------------------------------------------------------------*/
+double objective(const Vector& x) {
+    double value = 10.0 * static_cast<double>(x.size());
 
+    for (double xi : x) {
+        value += xi * xi - 10.0 * std::cos(2.0 * M_PI * xi);
+    }
 
+    return value;
+}
+
+/* ---------------------------------------------------------------
+ Simulated Annealing optimizer.
+ ---------------------------------------------------------------*/
+class SimulatedAnnealing {
+public:
+    SimulatedAnnealing(
+        const Vector& lowerBounds,
+        const Vector& upperBounds,
+        double initialTemperature,
+        double finalTemperature,
+        double coolingRate,
+        unsigned int seed = 42
+    )
+        : lower(lowerBounds),
+          upper(upperBounds),
+          T(initialTemperature),
+          Tfinal(finalTemperature),
+          alpha(coolingRate),
+          rng(seed),
+          uniform01(0.0, 1.0),
+          standardNormal(0.0, 1.0) {
+        if (lower.size() != upper.size()) {
+            throw std::invalid_argument(
+                "Lower and upper bounds must have the same dimension."
+            );
+        }
+    }
+
+    Vector optimize(
+        Vector x,
+        long long maxIterations = 100000,
+        long long reportEvery = 10000
+    ) {
+        clipToBounds(x);
+
+        Vector xBest = x;
+        double fCurrent = objective(x);
+        double fBest = fCurrent;
+
+        std::cout << std::fixed << std::setprecision(10);
+        std::cout << "Initial objective: " << fCurrent << "\n";
+
+        for (long long iteration = 1; iteration <= maxIterations; ++iteration) {
+            Vector candidate = proposeNeighbor(x);
+
+            double fCandidate = objective(candidate);
+            double delta = fCandidate - fCurrent;
+
+            // Metropolis acceptance rule:
+            // Accept improvements always.
+            // Accept worsening moves with probability exp(-delta / T).
+            bool accept = false;
+
+            if (delta <= 0.0) {
+                accept = true;
+            } else {
+                double acceptanceProbability = std::exp(-delta / T);
+                accept = uniform01(rng) < acceptanceProbability;
+            }
+
+            if (accept) {
+                x = candidate;
+                fCurrent = fCandidate;
+
+                if (fCurrent < fBest) {
+                    fBest = fCurrent;
+                    xBest = x;
+                }
+            }
+
+            // Geometric cooling schedule: T <- alpha * T.
+            T *= alpha;
+
+            if (T < Tfinal) {
+                T = Tfinal;
+            }
+
+            if (iteration % reportEvery == 0) {
+                std::cout << "iteration = " << iteration
+                          << ", T = " << T
+                          << ", current f = " << fCurrent
+                          << ", best f = " << fBest
+                          << "\n";
+            }
+        }
+
+        std::cout << "\nBest objective value found: "
+                  << fBest << "\n";
+        std::cout << "Best solution:\n";
+
+        for (std::size_t i = 0; i < xBest.size(); ++i) {
+            std::cout << "x[" << i << "] = "
+                      << xBest[i] << "\n";
+        }
+
+        return xBest;
+    }
+
+private:
+    Vector lower;
+    Vector upper;
+    double T;
+    double Tfinal;
+    double alpha;
+
+    std::mt19937 rng;
+    std::uniform_real_distribution<double> uniform01;
+    std::normal_distribution<double> standardNormal;
+
+    Vector proposeNeighbor(const Vector& x) {
+        Vector candidate = x;
+
+        // Proposal step decreases with temperature.
+        double stepScale = 0.1 * T;
+
+        for (std::size_t i = 0; i < candidate.size(); ++i) {
+            double width = upper[i] - lower[i];
+            double step = stepScale * width * standardNormal(rng);
+
+            candidate[i] += step;
+        }
+
+        clipToBounds(candidate);
+        return candidate;
+    }
+
+    void clipToBounds(Vector& x) const {
+        for (std::size_t i = 0; i < x.size(); ++i) {
+            if (x[i] < lower[i]) x[i] = lower[i];
+            if (x[i] > upper[i]) x[i] = upper[i];
+        }
+    }
+};
+
+int main() {
+    // Search domain: [-5.12, 5.12]^2.
+    Vector lowerBounds = {-5.12, -5.12};
+    Vector upperBounds = { 5.12,  5.12};
+
+    // Initial guess.
+    Vector x0 = {3.0, -2.5};
+
+    SimulatedAnnealing optimizer(
+        lowerBounds,
+        upperBounds,
+        /* initialTemperature = */ 10.0,
+        /* finalTemperature =   */ 1.0e-6,
+        /* coolingRate alpha =  */ 0.999,
+        /* random seed =        */ 42
+    );
+
+    Vector best = optimizer.optimize(
+        x0,
+        /* maxIterations = */ 200000,
+        /* reportEvery =   */ 20000
+    );
+
+    return 0;
+}
+
+/*
+Compile and run:
+
+  \textbfbash}
+
+g++ -O3 -std=c++17 simulated_annealing.cpp -o simulated_annealing
+
+./simulated_annealing
+*/
+
+For the two-dimensional Rastrigin function, the known global minimum is
+
+$
+(x_1,x_2)=(0,0),
+\qquad
+f(0,0)=0.
+$
+
+  Algorithm
+
+For a minimization problem, let $x$ be the current point and $x'$ a proposed neighbor. Define
+
+$
+\Delta f=f(x')-f(x).
+$
+
+The Metropolis acceptance rule is
+
+$
+P(\text{accept})=
+\begin{cases}
+1, & \Delta f\le0,\$4pt]
+\exp\!\left(-\dfrac{\Delta f}{T}\right), & \Delta f>0.
+\end{cases}
+$
+
+Thus, improving moves are always accepted, while uphill moves may be accepted early in the search, enabling escape from local minima.[^4_3][^4_4][^4_1]
+
+The code uses the geometric cooling schedule
+
+$
+T_{k+1}=\alpha T_k,
+\qquad 0<\alpha<1.
+$
+
+Here $\alpha=0.999$, so the temperature decreases slowly enough to permit exploration before the search becomes local. A nonincreasing temperature schedule is standard in Simulated Annealing.
+
+  \textbbf{Custom objective}
+
+To minimize your own function, replace this block:
+
+double objective(const Vector& x) {
+    double value = 10.0 * static_cast<double>(x.size());
+
+    for (double xi : x) {
+        value += xi * xi - 10.0 * std::cos(2.0 * M_PI * xi);
+    }
+
+    return value;
+}
+\end{lstlisting}
+
+\medskip
+
+The global minimum is then $(1,-2)$, with objective value $0$.
+
+  \textbf{Tuning}
+
+\begin{tabular}{ll}
+\hline
+Parameter & Effect \\
+\hline
+\texttt{initialTemperature} & Larger values allow more uphill moves and broader exploration. \\
+\texttt{coolingRate} & Closer to 1 means slower cooling and usually more thorough search. \\
+\texttt{maxIterations} & More iterations improve the chance of finding a good minimum. \\
+\texttt{stepScale} & Controls the typical proposal distance; it decreases with temperature in this implementation. \\
+Bounds & Restrict the search to a physically or mathematically meaningful domain. \\
+\hline
+\end{tabular}
+
+\bigskip
+
+A useful rule is to choose the initial temperature so that 
+a substantial fraction of initially proposed worsening moves are accepted, then cool gradually; 
+The final temperature should be small enough that the algorithm performs essentially local refinement.
+
+\medskip
+
+  \textbf{Important caveat}
+
+Simulated Annealing is a stochastic heuristic: it does not guarantee that the returned point is the exact global minimum in finite time. Running it from several random initial points and retaining the best result is a practical way to increase reliability.
 
 \section{Density Functional Theorem}
 
@@ -11378,7 +11669,7 @@ The expected number of trials per accepted sample is [c].
   \begin{itemize}
     \item A probability distribution describes the likelihood of possible outcomes of a random variable.
     \item Sampling generates random values according to a specified distribution.
-    \item These tools are central to Monte Carlo simulation, statistical mechanics, quantum mechanics, data analysis, 
+    \item These tools are central to Monte Carlo simulation, Statistical Mechanics, quantum mechanics, data analysis, 
 and uncertainty quantification.
     \item The goal is to obtain unbiased samples and estimate Physical observables with controlled uncertainty.
   \end{itemize}
@@ -11609,7 +11900,7 @@ cumulative distribution function.
 \end{frame}
 
 \begin{frame}{Boltzmann Distribution}
-  In Equilibrium statistical mechanics, the probability of a microState \(i\) with Energy \(E_i\) is
+  In Equilibrium Statistical Mechanics, the probability of a microState \(i\) with Energy \(E_i\) is
   \[
     p_i
     =
@@ -12570,7 +12861,7 @@ predictions.
     \item The Metropolis--Hastings Algorithm is the foundational MCMC method.
     \item It can sample distributions known only up to a Normalization Constant.
     \item Burn-in, autocorrelation, and convergence diagnostics are essential.
-    \item Applications include statistical mechanics, Bayesian inference, quantum systems, and uncertainty 
+    \item Applications include Statistical Mechanics, Bayesian inference, quantum systems, and uncertainty 
 quantification.
   \end{itemize}
 \end{frame}
@@ -13130,7 +13421,7 @@ after [j].
 thermal noise.
     \item It is a stochastic extension of Newtonian mechanics.
     \item It models systems coupled to a heat bath or solvent.
-    \item It is widely used in molecular dynamics, soft matter, statistical mechanics, and nonEquilibrium physics.
+    \item It is widely used in molecular dynamics, soft matter, Statistical Mechanics, and nonEquilibrium physics.
   \end{itemize}
 \end{frame}
 
@@ -13600,7 +13891,7 @@ Physical systems.
 
   \begin{itemize}
     \item It describes Brownian motion with friction and thermal noise.
-    \item It is a foundation of molecular dynamics and nonEquilibrium statistical mechanics.
+    \item It is a foundation of molecular dynamics and nonEquilibrium Statistical Mechanics.
   \end{itemize}
 \end{frame}
 
@@ -14325,7 +14616,7 @@ Estimate(MLE).
 
 \section{Statistical Ensembles and Thermodynamics}
 
-Statistical mechanics connects the microscopic description of matter---Positions,
+Statistical Mechanics connects the microscopic description of matter---Positions,
 momenta, Energy levels, and quantum States---to macroscopic Thermodynamic
 quantities such as temperature, entropy, pressure, and free Energy.
 
@@ -14599,7 +14890,7 @@ For an isolated system, the second law States that the entropy cannot decrease:
 \mathrm dS\ge 0.
 \]
 
-In statistical mechanics, this reflects the overwhelming probability that a
+In Statistical Mechanics, this reflects the overwhelming probability that a
 system evolves toward macroStates with a larger number of compatible
 microStates. Since
 \[
@@ -14610,7 +14901,7 @@ microStates.
 
 \section{Connection to Thermodynamics}
 
-Statistical mechanics derives Thermodynamics from microscopic probabilities.
+Statistical Mechanics derives Thermodynamics from microscopic probabilities.
 The essential bridge is the partition function:
 
 \[
@@ -14931,7 +15222,7 @@ A Lattice gas represents particles by occupation variables on Lattice sites,
 graph.
 
 Lattice models replace continuous Physical space by a discrete graph or Lattice.
-They are widely used in statistical mechanics because they retain essential
+They are widely used in Statistical Mechanics because they retain essential
 spatial interactions while making the State space finite or countable.
 
 A \emph{Lattice gas} is a Lattice model in which each site is either occupied by
@@ -15299,7 +15590,7 @@ Centered on the Metropolis Algorithm for the Ising model,
 estimation of Thermodynamic averages.
 
 Monte Carlo simulation is a numerical method for sampling Spin configurations
-from a probability distribution. In statistical mechanics, the usual target is
+from a probability distribution. In Statistical Mechanics, the usual target is
 the Boltzmann--Gibbs distribution at inverse temperature
 \(\beta=1/(k_BT)\).
 
@@ -16280,10 +16571,588 @@ far beyond those accessible to molecular dynamics\index{molecular dynamics}, pro
 mechanisms are correctly specified.
 
 
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bri}{\mathbf{r}_i}
+\newcommand{\brj}{\mathbf{r}_j}
+\newcommand{\brI}{\mathbf{R}_I}
+\newcommand{\rij}{r_{ij}}
+\newcommand{\riI}{r_{iI}}
+
+\chapter{The Kato and Jastrow Cusp Conditions}
+
+\section{Setting}
+
+Consider an $N$-Electron system with nuclei of charges $Z_I>0$ at fixed
+positions $\brI$.  In atomic units, the Electronic Hamiltonian is
+\[
+\widehat H
+=
+-\frac12\sum_{i=1}^N \nabla_i^2
+-\sum_{i=1}^N\sum_I\frac{Z_I}{|\bri-\brI|}
++\sum_{1\le i<j\le N}\frac{1}{|\bri-\brj|}
++V_{\mathrm{nn}},
+\]
+where $V_{\mathrm{nn}}$ is the constant Nucleus--Nucleus repulsion.
+
+The Coulomb terms are singular when an Electron and a Nucleus coincide,
+or when two Electrons coincide:
+\[
+\frac{Z_I}{\riI}\to\infty
+\quad\text{as}\quad \riI\to0,
+\qquad
+\frac{1}{\rij}\to\infty
+\quad\text{as}\quad \rij\to0.
+\]
+For the Schr\"odinger equation
+\[
+\widehat H\Psi=E\Psi
+\]
+to remain meaningful at such coalescence points, the singular potential
+energy must be cancelled by a corresponding singularity in the kinetic
+energy.  This requirement fixes the leading short-distance behavior of
+$\Psi$; these constraints are the \emph{Kato cusp conditions}.
+
+\subsection{Electron--Nucleus Cusp}
+
+Let Electron $i$ approach Nucleus $I$, with nuclear charge $Z_I$.  Write
+\[
+\br = \bri-\brI,
+\qquad
+r=|\br|.
+\]
+Near $r=0$, the Electron--Nucleus potential is
+\[
+v_{iI}(\br)=-\frac{Z_I}{r}.
+\]
+
+The Kato condition concerns the spherical average of the wavefunction
+about the Nucleus.  Define
+\[
+\overline\Psi_i(r)
+=
+\frac{1}{4\pi}
+\int_{S^2}\Psi(\brI+r\widehat{\br},\ldots)\,d\Omega_{\widehat{\br}}.
+\]
+Then Kato's Electron--Nucleus cusp condition is
+\begin{equation}
+\left.
+\frac{\partial \overline\Psi_i}{\partial r}
+\right|_{r=0}
+=
+-Z_I\,\overline\Psi_i(0).
+\label{eq:en-cusp}
+\end{equation}
+Equivalently,
+\begin{equation}
+\left.
+\frac{\partial \ln \overline\Psi_i}{\partial r}
+\right|_{r=0}
+=
+-Z_I.
+\label{eq:en-log-cusp}
+\end{equation}
+
+Thus, for a one-Electron atom with nuclear charge $Z$, the exact
+$s$-wave solution has the local form
+\[
+\psi(r)=\psi(0)\exp(-Zr)+O(r^2),
+\]
+so its radial derivative at the origin is $-Z\psi(0)$.
+
+\subsection{Radial Derivation}
+
+Near $r=0$, retain only the radial kinetic-energy term and the Coulomb
+potential.  For the spherical average,
+\[
+\left[
+-\frac12\frac{1}{r^2}\frac{d}{dr}
+\left(r^2\frac{d}{dr}\right)
+-\frac{Z_I}{r}
+\right]\overline\Psi_i(r)
+=
+E_i\overline\Psi_i(r),
+\]
+where $E_i$ denotes the remaining finite local energy contribution.
+
+Expand
+\[
+\overline\Psi_i(r)
+=
+a_0+a_1r+O(r^2).
+\]
+Then
+\[
+\frac{1}{r^2}\frac{d}{dr}
+\left(r^2\frac{d\overline\Psi_i}{dr}\right)
+=
+\frac{2a_1}{r}+O(1),
+\]
+and hence
+\[
+-\frac12\frac{1}{r^2}\frac{d}{dr}
+\left(r^2\frac{d\overline\Psi_i}{dr}\right)
+=
+-\frac{a_1}{r}+O(1).
+\]
+The $1/r$ singularity in the kinetic energy must cancel the $-Z_I/r$
+singularity in the potential energy:
+\[
+-\frac{a_1}{r}-\left(-\frac{Z_I}{r}\right)=0.
+\]
+Therefore
+\[
+a_1=-Z_Ia_0,
+\]
+which is precisely
+\[
+\left.
+\frac{\partial\overline\Psi_i}{\partial r}
+\right|_{r=0}
+=
+-Z_I\overline\Psi_i(0).
+\]
+
+\subsection{Electron--Electron Cusp}
+
+Now let Electrons $i$ and $j$ approach one another.  Put
+\[
+\br=\bri-\brj,
+\qquad
+r=\rij=|\br|.
+\]
+Their Coulomb repulsion is
+\[
+v_{ij}(\br)=\frac{1}{r}.
+\]
+
+The exact wavefunction separates, to leading order, into spin sectors.
+Let $\Psi^{\mathrm{A}}$ denote the antisymmetric spin component
+corresponding to opposite spins, and $\Psi^{\mathrm{S}}$ the symmetric
+spin component corresponding to parallel spins.  Kato's Electron--Electron
+conditions are
+\begin{align}
+\left.
+\frac{\partial \Psi^{\mathrm{A}}}{\partial r}
+\right|_{r=0}
+&=
+\frac12\,\Psi^{\mathrm{A}}(0),
+\label{eq:ee-opposite}\\[4pt]
+\left.
+\frac{\partial \Psi^{\mathrm{S}}}{\partial r}
+\right|_{r=0}
+&=
+\frac14\,\Psi^{\mathrm{S}}(0).
+\label{eq:ee-parallel}
+\end{align}
+Equivalently,
+\begin{align}
+\left.
+\frac{\partial\ln\Psi^{\mathrm{A}}}{\partial r}
+\right|_{r=0}
+&=\frac12,
+\\[4pt]
+\left.
+\frac{\partial\ln\Psi^{\mathrm{S}}}{\partial r}
+\right|_{r=0}
+&=\frac14.
+\end{align}
+
+The factor $1/2$ for opposite-spin Electrons reflects the fact that the
+spatial part is symmetric under exchange of the two Electrons; the factor
+$1/4$ for parallel-spin Electrons reflects the antisymmetric spatial part,
+which vanishes linearly at coalescence.
+
+\subsection{Radial Hamiltonian Derivation}
+
+For two Electrons near coalescence, the relevant radial Hamiltonian is
+\[
+\left[
+-\frac12\frac{1}{r^2}\frac{d}{dr}
+\left(r^2\frac{d}{dr}\right)
++\frac{1}{r}
+\right]\Psi(r)
+=
+E_{ij}\Psi(r),
+\]
+again after separating the finite part of the local energy.
+
+Let
+\[
+\Psi(r)=a_0+a_1r+O(r^2).
+\]
+As before,
+\[
+-\frac12\frac{1}{r^2}\frac{d}{dr}
+\left(r^2\frac{d\Psi}{dr}\right)
+=
+-\frac{a_1}{r}+O(1).
+\]
+The $1/r$ terms must cancel:
+\[
+-\frac{a_1}{r}+\frac{a_0}{r}=0.
+\]
+Therefore
+\[
+a_1=\frac12a_0,
+\]
+which gives the opposite-spin condition
+\[
+\left.
+\frac{\partial\Psi}{\partial r}
+\right|_{r=0}
+=
+\frac12\Psi(0).
+\]
+
+For parallel-spin Electrons, antisymmetry under particle exchange requires
+the spatial wavefunction to vanish at $r=0$:
+\[
+\Psi^{\mathrm{S}}(r)=b_1r+O(r^2).
+\]
+Substituting this form into the radial equation gives
+\[
+b_1=\frac14b_0',
+\]
+where $b_0'$ is the coefficient of the next term in the expansion.
+Equivalently, the derivative condition is
+\[
+\left.
+\frac{\partial\Psi^{\mathrm{S}}}{\partial r}
+\right|_{r=0}
+=
+\frac14\Psi^{\mathrm{S}}_{\mathrm{linear}}(0),
+\]
+which is conventionally written as
+\[
+\left.
+\frac{\partial\Psi^{\mathrm{S}}}{\partial r}
+\right|_{r=0}
+=
+\frac14\Psi^{\mathrm{S}}(0)
+\]
+in the logarithmic derivative form, with the understanding that the
+right-hand side refers to the appropriate nonzero limiting amplitude.
+
+\subsection{Jastrow wavefunctions}
+
+A Slater--Jastrow trial wavefunction has the form
+\begin{equation}
+\Psi_T(\bR)
+=
+e^{J(\bR)}\Phi(\bR),
+\label{eq:slater-jastrow}
+\end{equation}
+where $\Phi$ is an antisymmetric Slater determinant or another antisymmetric
+reference wavefunction, and $J$ is a symmetric correlation factor.
+
+A common separation is
+\begin{equation}
+J(\mathbf{R})
+=
+\sum_{1 \le i < j \le N} u_{ij}(r_{ij})
++
+\sum_{i=1}^{N}\sum_{I=1}^{N_{\mathrm{nuc}}}
+\chi_{iI}(r_{iI})
++
+\sum_{1 \le i < j < k \le N}
+\sum_{I=1}^{N_{\mathrm{nuc}}}
+w_{ijkI}\bigl(\mathbf{r}_i,\mathbf{r}_j,\mathbf{r}_k,\mathbf{R}_I\bigr).
+\end{equation}
+
+\label{eq:jastrow-split}
+
+Here:
+\begin{itemize}
+\item $u_{ij}$ describes Electron--Electron correlation;
+\item $\chi_{iI}$ describes Electron--Nucleus correlation;
+\item $w_{ijkI}$ describes three-body Electron--Electron--Nucleus
+correlation.
+\end{itemize}
+
+Because
+\[
+\ln\Psi_T = J + \ln\Phi,
+\]
+the Logarithmic Cusp Condition becomes a condition on the derivative of
+$J$, provided the reference factor $\Phi$ is regular at coalescence.
+
+\subsection{Jastrow Electron--Nucleus cusp}
+
+Suppose that the determinant $\Phi$ is smooth at a Nucleus, so that
+\[
+\left.
+\frac{\partial\ln\Phi}{\partial\riI}
+\right|_{\riI=0}
+=0.
+\]
+Then the total Electron--Nucleus cusp condition requires
+\[
+\left.
+\frac{\partial J}{\partial\riI}
+\right|_{\riI=0}
+=
+-Z_I.
+\]
+
+If the Jastrow factor is separated as in
+\eqref{eq:jastrow-split}, and if the Electron--Electron and three-body
+terms are regular at $\riI=0$, this reduces to
+\begin{equation}
+\left.
+\frac{\partial\chi_{iI}}{\partial\riI}
+\right|_{\riI=0}
+=
+-Z_I.
+\label{eq:jastrow-en-cusp}
+\end{equation}
+
+A standard choice is the Pad\'e--Jastrow form
+\begin{equation}
+\chi_{iI}(\riI)
+=
+-\frac{Z_I}{2}
+\frac{1}{1+b_I\riI},
+\qquad b_I>0.
+\label{eq:pade-en}
+\end{equation}
+Indeed,
+\[
+\frac{\partial\chi_{iI}}{\partial\riI}
+=
+\frac{Z_Ib_I}{2(1+b_I\riI)^2},
+\]
+so
+\[
+\left.
+\frac{\partial\chi_{iI}}{\partial\riI}
+\right|_{\riI=0}
+=
+\frac{Z_Ib_I}{2}.
+\]
+To satisfy \eqref{eq:jastrow-en-cusp}, choose
+\[
+b_I=-\frac{2}{Z_I},
+\]
+or, more commonly, absorb the sign into the definition of $\chi_{iI}$:
+\[
+\chi_{iI}(\riI)
+=
+\frac{Z_I}{2}
+\frac{1}{1+b_I\riI},
+\qquad
+\left.
+\frac{\partial\chi_{iI}}{\partial\riI}
+\right|_{\riI=0}
+=
+-\frac{Z_I}{2}.
+\]
+A factor of $2$ may then be included in the Electron--Nucleus Jastrow term
+to obtain the full Kato slope $-Z_I$.
+
+\section{Jastrow Electron--Electron cusp}
+
+Assume that the determinant $\Phi$ is regular as $\rij\to0$, and that the
+Electron--Nucleus and three-body parts of $J$ do not contribute to the
+Electron--Electron cusp.  Then the total logarithmic derivative is
+\[
+\left.
+\frac{\partial\ln\Psi_T}{\partial\rij}
+\right|_{\rij=0}
+=
+\left.
+\frac{\partial u_{ij}}{\partial\rij}
+\right|_{\rij=0}.
+\]
+
+The Jastrow Electron--Electron cusp conditions are therefore
+\begin{align}
+\left.
+\frac{\partial u^{\mathrm{A}}_{ij}}{\partial\rij}
+\right|_{\rij=0}
+&=
+\frac12,
+\label{eq:jastrow-ee-opposite}\\[4pt]
+\left.
+\frac{\partial u^{\mathrm{S}}_{ij}}{\partial\rij}
+\right|_{\rij=0}
+&=
+\frac14.
+\label{eq:jastrow-ee-parallel}
+\end{align}
+
+Here $u^{\mathrm{A}}_{ij}$ is used for opposite-spin pairs and
+$u^{\mathrm{S}}_{ij}$ for parallel-spin pairs.  These are exactly the
+Jastrow implementations of Kato's conditions
+\eqref{eq:ee-opposite} and \eqref{eq:ee-parallel}.
+
+\subsection{Pad\'e--Jastrow example}
+
+A frequently used Electron--Electron Jastrow factor is
+\begin{equation}
+u_{ij}(\rij)
+=
+\frac{a\rij}{1+b\rij},
+\qquad b>0.
+\label{eq:pade-ee}
+\end{equation}
+Its derivative is
+\[
+\frac{du_{ij}}{d\rij}
+=
+\frac{a}{(1+b\rij)^2}.
+\]
+Therefore
+\[
+\left.
+\frac{du_{ij}}{d\rij}
+\right|_{\rij=0}
+=a.
+\]
+To impose the Kato cusp, choose
+\[
+a=
+\begin{cases}
+\frac12, & \text{opposite spins},\\[4pt]
+\frac14, & \text{parallel spins}.
+\end{cases}
+\]
+Thus,
+\begin{align}
+u^{\mathrm{A}}_{ij}(\rij)
+&=
+\frac{\rij}{2(1+b_{\mathrm{A}}\rij)},
+\\[4pt]
+u^{\mathrm{S}}_{ij}(\rij)
+&=
+\frac{\rij}{4(1+b_{\mathrm{S}}\rij)}.
+\end{align}
+
+More generally, one may use distinct nonlinear parameters $b_{\mathrm{A}}$
+and $b_{\mathrm{S}}$ for opposite- and parallel-spin pairs:
+\begin{equation}
+u_{ij}^{\sigma\sigma'}(\rij)
+=
+\frac{a_{\sigma\sigma'}\rij}{1+b_{\sigma\sigma'}\rij},
+\qquad
+a_{\uparrow\downarrow}=a_{\downarrow\uparrow}=\frac12,
+\qquad
+a_{\uparrow\uparrow}=a_{\downarrow\downarrow}=\frac14.
+\end{equation}
+
+\section{Relationship between the conditions}
+
+The logical relationship is:
+
+\begin{center}
+\begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+\hline
+\textbf{Kato cusp condition} &
+The exact constraint on the many-Electron wavefunction at a Coulomb
+coalescence. \\[2pt]
+\textbf{Jastrow cusp condition} &
+The constraint on the parameters or functional form of a Jastrow factor
+that makes the total trial wavefunction obey Kato's condition. \\
+\hline
+\end{tabular}
+\end{center}
+
+For a Slater--Jastrow wavefunction,
+\[
+\Psi_T=e^J\Phi,
+\]
+the conditions are:
+\[
+\left.
+\frac{\partial\ln\Psi_T}{\partial\riI}
+\right|_{\riI=0}
+=
+-Z_I,
+\qquad
+\left.
+\frac{\partial\ln\Psi_T}{\partial\rij}
+\right|_{\rij=0}
+=
+\Gamma_{ij},
+\]
+where
+\[
+\Gamma_{ij}
+=
+\begin{cases}
+\frac12, & \sigma_i\ne\sigma_j,\\[2pt]
+\frac14, & \sigma_i=\sigma_j.
+\end{cases}
+\]
+
+If $\Phi$ is cuspless, these become
+\[
+\left.
+\frac{\partial J}{\partial\riI}
+\right|_{\riI=0}
+=
+-Z_I,
+\qquad
+\left.
+\frac{\partial J}{\partial\rij}
+\right|_{\rij=0}
+=
+\Gamma_{ij}.
+\]
+
+\section{Why the cusp matters}
+
+The local Energy is
+\[
+E_L(\bR)
+=
+\frac{\widehat H\Psi_T(\bR)}{\Psi_T(\bR)}.
+\]
+If $\Psi_T$ fails to satisfy a cusp condition, then the $1/r$ Coulomb
+singularity is not cancelled by the Laplacian term, and $E_L$ diverges at
+the coalescence point.  Imposing the Kato condition removes this
+divergence and makes variational Monte Carlo, diffusion Monte Carlo, and
+related correlated-wavefunction methods more stable and accurate.
+
+  \textbf{Key formulas}
+
+The central results are:
+
+$
+\left.\frac{\partial\overline\Psi_i}{\partial r_{iI}}\right|_{r_{iI}=0}
+=
+-Z_I\overline\Psi_i(0),
+$
+
+$
+\left.\frac{\partial\Psi^{\mathrm{A}}}{\partial r_{ij}}\right|_{r_{ij}=0}
+=
+\frac12\Psi^{\mathrm{A}}(0),
+\qquad
+\left.\frac{\partial\Psi^{\mathrm{S}}}{\partial r_{ij}}\right|_{r_{ij}=0}
+=
+\frac14\Psi^{\mathrm{S}}(0),
+$
+
+and, for a cuspless reference determinant,
+
+$
+\left.\frac{\partial J}{\partial r_{iI}}\right|_{r_{iI}=0}=-Z_I,
+\qquad
+\left.\frac{\partial u_{ij}}{\partial r_{ij}}\right|_{r_{ij}=0}
+=
+\begin{cases}
+\frac12,&\text{opposite spins},\\
+\frac14,&\text{parallel spins}.
+\end{cases}
+$
+
+These are the standard Kato Electron–Nucleus and Electron–Electron cusp conditions, 
+and their Jastrow-factor implementation.
 
 \section{Non-Equilibrium Statistical Mechanics}
 
-Non-Equilibrium statistical mechanics describes systems whose probability
+Non-Equilibrium Statistical Mechanics describes systems whose probability
 distribution over microStates changes with time. Such systems may be relaxing
 toward Equilibrium, driven by external forces, or maintained in a steady State
 by reservoirs at different temperatures, Chemical Potentials, or pressures.
@@ -16546,7 +17415,7 @@ L_{Qe}=L_{eQ}.
 
 \subsection{Transport, and Relaxation}
 
-Two central problems in non-Equilibrium statistical mechanics are:
+Two central problems in non-Equilibrium Statistical Mechanics are:
 
 \begin{itemize}
 \item \textbf{Relaxation:} how an isolated system approaches Equilibrium from
@@ -16563,7 +17432,7 @@ H=\sum_i\left[\frac{p_i^2}{2m}+U(q_i)\right]
 \]
 an isolated system may relax toward Energy equipartition, while a system
 connected to heat baths at different temperatures may develop a steady heat
-current. [88]
+current.
 
 In some low-dimensional nonlinear systems, Fourier's law fails and heat
 transport becomes anomalous. The heat current may scale differently from the
@@ -16650,9 +17519,9 @@ Typical State & Gibbs ensemble & NESS or relaxation dynamics \\
 \end{tabular}
 \end{center}
 
-Non-Equilibrium statistical mechanics generalizes Equilibrium theory by making
+Non-Equilibrium Statistical(NESS) Mechanics generalizes Equilibrium theory by making
 dynamics central. Its main tools are  equations, stochastic trajectories,
-entropy production, fluctuation theorems, and linear response theory.
+entropy production, fluctuation theorems, and lLnear Response Theory.
 
 \newpage
 
@@ -16929,7 +17798,7 @@ $2\,\tau_{\mathrm{sweep}}\times(\text{CPU time per sweep})$.
   \item N.~Madras and A.~D.~Sokal, ``The pivot Algorithm: a highly efficient
         Monte Carlo method for the self-avoiding walk,''
         \emph{J.\ Stat.\ Phys.} \textbf{50}, 109 (1988).
-  \item A.~D.~Sokal, ``Monte Carlo methods in statistical mechanics:
+  \item A.~D.~Sokal, ``Monte Carlo methods in Statistical Mechanics:
         foundations and new Algorithms,'' in \emph{Functional Integration:
         Basics and Applications} (Cargèse 1996), Plenum (1997).
 \end{itemize}
