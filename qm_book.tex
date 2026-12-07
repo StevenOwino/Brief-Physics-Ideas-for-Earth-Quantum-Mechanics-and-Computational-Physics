@@ -15795,6 +15795,196 @@ interpretation of entropy and the fundamental Thermodynamic relation
 \frac{\mu}{T}\mathrm dN.
 \]
 
+\subsection{Stirlings' Approximation}
+\label{sec:stirling}
+
+Counting microstates produces factorials. The phase-space measure of $N$
+identical particles contains $1/N!$, and a lattice with $n$ occupied
+sites out of $N$ has $\binom{N}{n}=N!/[n!\,(N-n)!]$ configurations. The
+entropy is $S=k_B\ln\Omega$, so what is needed is $\ln N!$ for
+$N\sim10^{23}$, where $N!$ itself cannot be written down (double
+precision overflows at $171!$). \emph{Stirling's approximation} gives
+$\ln N!$ in closed form:
+\begin{equation}
+  \ln N!\;\simeq\;N\ln N-N+\tfrac12\ln(2\pi N)+\frac{1}{12N}-\cdots,
+  \label{eq:stirling-series}
+\end{equation}
+or, equivalently, $N!\simeq\sqrt{2\pi N}\,(N/\mathrm{e})^N$. In
+thermodynamics only the leading terms are kept,
+\begin{equation}
+  \boxed{\;\ln N!\simeq N\ln N-N\;}\qquad(N\gg1).
+  \label{eq:stirling-leading}
+\end{equation}
+
+\paragraph{Quick derivation (leading terms).} Since
+$\ln N!=\sum_{k=1}^N\ln k$ and $\ln x$ varies slowly for large $x$, the
+sum is close to an integral,
+\[
+  \ln N!\approx\int_1^N\ln x\,\mathrm{d}x=N\ln N-N+1 .
+\]
+This gives Eq.~\eqref{eq:stirling-leading} up to terms of order
+$\ln N$.
+
+\paragraph{Derivation with the correction term.} Use the integral
+representation
+\[
+  N!=\Gamma(N+1)=\int_0^\infty x^N\mathrm{e}^{-x}\,\mathrm{d}x
+   =\int_0^\infty\mathrm{e}^{f(x)}\,\mathrm{d}x,\qquad
+  f(x)=N\ln x-x .
+\]
+The function $f$ has a sharp maximum at $x_0=N$, where $f'(N)=0$,
+$f(N)=N\ln N-N$ and $f''(N)=-1/N$. Expanding to second order,
+$f(x)\approx f(N)-(x-N)^2/(2N)$, and extending the limits to
+$(-\infty,\infty)$ (the error is exponentially small),
+\[
+  N!\approx\mathrm{e}^{N\ln N-N}\int_{-\infty}^{\infty}
+  \mathrm{e}^{-(x-N)^2/2N}\,\mathrm{d}x
+  =\sqrt{2\pi N}\,\Bigl(\frac{N}{\mathrm{e}}\Bigr)^N .
+\]
+This is the method of steepest descent (Laplace's method), the same
+stationary-phase idea used in the semiclassical limit of the path
+integral. The width of the peak is $\sqrt N$, small compared with its
+position $N$, which is why the approximation improves as $N$ grows.
+Higher orders in the expansion produce the series
+\eqref{eq:stirling-series}, and the first neglected term gives a
+relative error of $1/(12N)$ in $N!$.
+
+\paragraph{How good is it?} Table~\ref{tab:stirling} compares the exact
+$\ln N!$ with the leading form \eqref{eq:stirling-leading} and with the
+form that includes $\tfrac12\ln(2\pi N)$.
+
+\begin{table}[ht]
+\centering
+\caption{Accuracy of Stirling's approximation. The last column is the
+relative error of the leading form.}
+\label{tab:stirling}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $\ln N!$ & $N\ln N-N$ & $+\tfrac12\ln(2\pi N)$ & rel.\ error\\
+\midrule
+5    & 4.7875    & 3.0472    & 4.7708    & $3.6\times10^{-1}$\\
+10   & 15.1044   & 13.0259   & 15.0961   & $1.4\times10^{-1}$\\
+20   & 42.3356   & 39.9146   & 42.3315   & $5.7\times10^{-2}$\\
+50   & 148.4778  & 145.6012  & 148.4761  & $1.9\times10^{-2}$\\
+100  & 363.7394  & 360.5170  & 363.7385  & $8.9\times10^{-3}$\\
+1000 & 5912.1282 & 5907.7553 & 5912.1281 & $7.4\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The omitted term $\tfrac12\ln(2\pi N)$ grows only like $\ln N$, while the
+kept terms grow like $N\ln N$. Its \emph{relative} size therefore goes to
+zero in the thermodynamic limit, and the entropy per particle is
+unaffected. For small systems (a few hundred spins in a Monte Carlo
+simulation, say) the correction is not negligible and should be kept.
+
+\paragraph{Application 1: entropy of a two-state system.} For $n$
+particles on $N$ sites, with fraction $x=n/N$,
+\[
+  \ln\binom Nn=\ln N!-\ln n!-\ln(N-n)!
+  \simeq-N\bigl[x\ln x+(1-x)\ln(1-x)\bigr],
+\]
+because the terms $N\ln N-N$ cancel against $n\ln n-n$ and
+$(N-n)\ln(N-n)-(N-n)$ except for the logarithmic parts. Hence
+\begin{equation}
+  S=-k_BN\bigl[x\ln x+(1-x)\ln(1-x)\bigr],
+\end{equation}
+which has its maximum $S=k_BN\ln2$ at $x=\tfrac12$. This is the entropy
+of a non-interacting lattice gas and of Ising spins at infinite
+temperature (Sections on the Ising model and lattice gases below).
+
+\paragraph{Application 2: ideal gas and the Sackur--Tetrode formula.}
+For $N$ identical particles the classical partition function is
+\[
+  Z_N=\frac{1}{N!}\Bigl(\frac{V}{\lambda^3}\Bigr)^N,\qquad
+  \lambda=\frac{h}{\sqrt{2\pi mk_BT}} .
+\]
+With Eq.~\eqref{eq:stirling-leading},
+\[
+  F=-k_BT\ln Z_N=-Nk_BT\Bigl[\ln\frac{V}{N\lambda^3}+1\Bigr],
+\]
+and since $\lambda^{-3}\propto T^{3/2}$,
+\begin{equation}
+  S=-\frac{\partial F}{\partial T}
+   =Nk_B\Bigl[\ln\frac{V}{N\lambda^3}+\frac52\Bigr].
+\end{equation}
+The $1/N!$ is what makes $S$ extensive: $S$ depends on $V/N$ only. Without
+it, one would find $S\propto N\ln V$ and a spurious entropy of mixing for
+two samples of the same gas (the Gibbs paradox).
+
+\paragraph{Application 3: binomial to Gaussian.} Applying
+Eq.~\eqref{eq:stirling-series} to $N!$, $n!$ and $(N-n)!$ in the binomial
+distribution $P(n)=\binom Nn p^nq^{N-n}$, $q=1-p$, and expanding about
+the maximum $n=Np$ gives
+\[
+  P(n)\simeq\frac{1}{\sqrt{2\pi Npq}}\,
+  \exp\Bigl[-\frac{(n-Np)^2}{2Npq}\Bigr],
+\]
+the de Moivre--Laplace theorem and the simplest case of the central
+limit theorem.
+
+\paragraph{Cautions}
+\begin{itemize}
+  \item The formula is an \emph{asymptotic} series for $N\gg1$, not a
+        convergent one. It fails at $N=0$, where $\ln0!=0$ but
+        $N\ln N-N$ does not give $0$ without a limiting argument, and it
+        is poor for $N\lesssim10$.
+  \item For non-integer arguments use $\Gamma(z+1)\simeq\sqrt{2\pi z}\,
+        (z/\mathrm{e})^z$, valid for large $|z|$ away from the negative
+        real axis.
+  \item Never evaluate $N!$ and take its logarithm on a computer. Use
+        the log-gamma function (\texttt{std::lgamma} in C++,
+        \texttt{math.lgamma} in Python), which is accurate and does not
+        overflow.
+\end{itemize}
+
+\paragraph{Numerical check.} The program below reproduces
+Table~\ref{tab:stirling}.
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,
+        frame=single,columns=fullflexible,keepspaces=true}
+\begin{lstlisting}[language=C++]
+#include <cmath>
+#include <cstdio>
+#include <initializer_list>
+
+int main() {
+    const double pi = 3.14159265358979323846;
+    std::printf("%6s %14s %14s %14s %10s\n", "N", "ln N!", "N ln N - N",
+                "with 1/2 ln(2 pi N)", "rel.err");
+    for (int n : {5, 10, 20, 50, 100, 1000}) {
+        double exact = std::lgamma(n + 1.0);              // ln N!, no overflow
+        double lead  = n * std::log((double)n) - n;
+        double full  = lead + 0.5 * std::log(2.0 * pi * n);
+        std::printf("%6d %14.4f %14.4f %14.4f %10.2e\n", n, exact, lead, full,
+                    std::fabs(exact - lead) / exact);
+    }
+    return 0;
+}
+\end{lstlisting}
+
+\paragraph{Exercises}
+\begin{enumerate}
+  \item Show that the relative error of $N!$ from
+        $\sqrt{2\pi N}(N/\mathrm{e})^N$ is about $1/(12N)$, and check it
+        against Table~\ref{tab:stirling}.
+  \item Fill in the steps of Application~2: differentiate $F$ with
+        respect to $T$ and verify the Sackur--Tetrode result.
+  \item For two boxes of the same gas, each with $N$ particles and volume
+        $V$, compute the entropy change on removing the partition, with
+        and without the $1/N!$ factor.
+  \item Use Stirlings' formula to find the number of ways to place $n$
+        hard-core particles on a lattice with $N$ sites when no two may
+        be adjacent in one dimension, $\Omega=\binom{N-n+1}{n}$, and
+        obtain the entropy per site as a function of the density
+        $\rho=n/N$.
+\end{enumerate}
+
+\paragraph{Hints} (1) Compare the series~\eqref{eq:stirling-series}
+with $\ln N!$. (3) With $1/N!$ the change is zero; without it,
+$\Delta S=2Nk_B\ln2$. (4) $S/(Nk_B)=(1-\rho)\ln(1-\rho)-\rho\ln\rho
+-(1-2\rho)\ln(1-2\rho)$ for $\rho<\tfrac12$.
+
 \section{Canonical Ensemble}
 
 The canonical ensemble describes a system with fixed \(N\), fixed volume \(V\),
