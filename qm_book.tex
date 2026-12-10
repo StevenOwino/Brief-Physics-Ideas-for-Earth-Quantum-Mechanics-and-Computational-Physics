@@ -68,25 +68,9 @@
 %\usetikzlibrary{arrows.meta}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage{array}
-\usepackage{physics}
-\usepackage{bm}
-\usepackage{algorithm,algpseudocode}
-\usepgflibrary{fpu}
-\usepackage{siunitx}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%% Interlude:  Set up PRINTING (default) or SCREEN VIEWING %%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% ForPrinting=true (default)           false
-% Asymmetric margins                   Symmetric margins
-% Black hyperlinks                     Blue hyperlinks
-% Start Preface, ToC, etc. recto       No blank verso pages
-%
-% Chapter-like ``Sections'' start both recto and verso in the scanned
-% book. This behavior has been retained.
-%\cleardoublepage
+%\us#
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \newboolean{ForPrinting}
 
 %% UNCOMMENT the next line for a PRINT-OPTIMIZED VERSION of the text %%
@@ -162,7 +146,7 @@ heading_suffix "}\\par\\nobreak"
 %}
 
 %\newcommand{\ToCAnchor}{}
-
+\newcommand{\ket}[1]{\lvert #1\rangle}
 %\ToCLine[font style]{Chapter}{Title}{label}
 \newcommand{\ToCLine}[4][\scshape]{%
   \par\noindent\label{toc:#4}%
@@ -489,7 +473,7 @@ Rydberg Constant            & $R_{\infty}$    & $1.10 \times 10^7$         & \un
 The \emph{cover} shows  a schematic/map of the Hydrogen Spectrum/Energy shifts, and splitting of spectral lines.
 Several series named for those who contributed most to their determination[Lyman(from 1906 to 1914), Balmer(1885),
 Paschen(1908), Brackett(1922), Pfund(1924), and Humphreys(1953)], with the corresponding wavelength.
-A lot of intellectual baggage isn't exhaustive in this book at all.
+A lot of intellectual baggage, Physicists, and Mathematicians isn't exhaustive in this material at all.
 
  The motivation for this study, is that of the idea that this subject is too engaging to be restricted only to the 
 professional.
@@ -944,8 +928,12 @@ can be fulfilled.
  $a^\dagger |n \rangle$ = $\sqrt{n + 1} |n +1 \rangle$
 
 \begin{equation}
-{\hat j_\pm} \ket j,m = \hbar \sqrt{j (j + 1) - m(m \pm 1)} \ket j, m \pm 1
+\hat{J}_{\pm}\lvert j,m\rangle
+=
+\hbar\sqrt{j(j+1)-m(m\pm1)}\,
+\lvert j,m\pm1\rangle
 \end{equation}
+
 
 $\implies$
 
@@ -2049,18 +2037,28 @@ $\psi$(x,t) = $\psi (x)e^{- \frac{iEt}{\hbar}}$
 
 \medskip
 
-$\bullet$ (9) variational-principle\index{variational-principle}: $E_{gs} \leq \langle \psi, \hat{H} \psi \rangle$, for 
+$\bullet$ (9) Variational-Principle\index{Variational-Principle}:  The Energy expectation value of any normalized trial state, is at least the ground-state(gs) Energy.
+
+\medskip
+
+$E_{gs} \leq \langle \psi, \hat{H} \psi \rangle$, for 
 all normalized $\psi$. 
 
-$\bullet$ (10) Hellmann-Feynmann: $\hat{H}$ $(\lambda)$ $\psi_n$ $(\lambda)$ = $E_n$ $(\lambda)$ $\psi_n$ $(\lambda)$ 
+$\bullet$ (10) Hellmann-Feynmann: The eigenvalue equation for a Hamiltonian that depends on a parameter.
+
+\medskip
+
+ $\hat{H}$ $(\lambda)$ $\psi_n$ $(\lambda)$ = $E_n$ $(\lambda)$ $\psi_n$ $(\lambda)$ 
 $\longrightarrow$ $\frac{dE_n (\lambda) } {d \lambda} $ = $\langle \psi_n (\lambda), \frac{d \hat{\mathbf H}{\lambda}} 
 {d \lambda} \Psi_n(\lambda) \rangle$.  
 
 $\bullet$ (11) virial Theorem: One dimension/Single particle moving under a central Potential:
+
+\medskip
+
 \begin{equation} \label{eq:virial Theorem}
 \langle \frac{\hat{p}^2}{2m} \rangle = \frac{1}{2} \langle \hat{x}  \frac{dV}{dx} \rangle
 \end{equation}
-\noindent
 
 The virial Theorem is the principal tool, in Classical Kinetic Theory, for calculating the equation of state 
 corresponding to an imperfect gases; It can be used to derive ideal gas law for perfect gases.  
@@ -2090,12 +2088,18 @@ $e^A Be^{-A}$ = B + [A,B], if  [A,[A,B]] = 0,
 
 $[B,e^A]$ = [$B,A]e^A$, if [ [A,[A,B]] = 0, 
  
-$e^{A + B}$ = $e^A e^B e^{-\frac{1}{2}|A,B|}$ = $e^B e^A e^{\frac{1}{2}[A,B]}$ if [[A,B],A] = [[A,B],B] = 0. 
+$e^{A + B}$ = $e^A e^B e^{-\frac{1}{2}|A,B|}$ = $e^B e^A e^{\frac{1}{2}[A,B]}$ if [[A,B],A] = [[A,B],B] = 0.
 
-$\bullet$ (14) matrix exponential\index{matrix exponential}: $e^{i M \theta}$ = $\mathbf{1} \cos \theta$ + i M $\sin 
-\theta$,  
+\medskip 
 
-$\bullet$ (15) index-manipulation\index{index-manipulation}:  
+$\bullet$ (14) Matrix Exponential\index{Matrix Exponential}: This is the matrix analogue of Eulers' formula.
+
+\medskip
+
+ $e^{i M \theta}$ = $\mathbf{1} \cos \theta$ + i M $\sin 
+\theta$  
+
+$\bullet$ (15) Index-Manipulation\index{Index-Manipulation}:  
 $\mathbf a \cdot \mathbf b$ = $a_i b_i$,  
 $\delta_{ij} B_j$ = $B_i$, $\delta_{ii}$ = 3, 
 ${(\mathbf a \times \mathbf b)}_i$ = $\epsilon_{ijk} \mathbf a_j \mathbf b_k$, $\epsilon$ 123 = 1  
@@ -2104,10 +2108,14 @@ $\epsilon_{ijk} \epsilon_{ipq}$ = $\delta_{jp} \delta_{kq}$ - $\delta_{jp} \delt
 \epsilon_{ijk} \epsilon_{ijq} = 2 \delta_{kq}
 \end{equation}
 
-$\bullet$ (16) linear algebra: matrix representation in the basis\index{matrix representation in the basis} 
-$(v_{1,...,}v_n)$: $Tv_i$ = $\sum_k $ $T_{kj}$ $v_k$.  
+$\bullet$ (16) Linear Algebra: matrix representation in the basis\index{matrix representation in the basis} 
+$(v_{1,...,}v_n)$: $Tv_i$ = $\sum_k $ $T_{kj}$ $v_k$.
 
-$\bullet$ (17) basis change\index{basis change}:  
+\medskip  
+
+$\bullet$ (17) Basis Change\index{Basis Change}:  
+
+\medskip
 
 $u_k$ = $\sum_j A_{jk}v_j$,
 \begin{equation}
@@ -2117,22 +2125,30 @@ T({u}) = A^{-1} T ({v}) A
 $\bullet$ (18) Inner-product\index{Inner-product}:  
 
 \begin{equation} \label{eq:Inner-Product}
-\langle{v,v} \rangle \geq 0, for all v, \langle{v,v} \rangle = 0 \iff v = 0, \langle{u,v} \rangle = \langle{vu} 
+\langle{v,v} \rangle \geq 0, \forall v, \langle{v,v} \rangle = 0 \iff v = 0, \langle{u,v} \rangle = \langle{vu} 
 \rangle^*
 \end{equation}
 
-$\bullet$ (19) Schwarz inequality:  
+$\bullet$ (19) Schwarz inequality: 
+The absolute value of the inner product of two vectors is no greater than the product of their norms.
+
+\medskip
+
 \begin{equation}
-\mid (u,v) \mid \leq \Vert u \Vert \quad  \Vert v \Vert
+\mid (u,v) \mid \leq \Vert u \Vert \cdot  \Vert v \Vert
 \end{equation}
 
 $\bullet$ (20) Complex-vector-space\index{Complex-vector-space}:  
+
+\medskip
 
 $\langle v,Tv \rangle$ = 0,  
 
 $\forall$ $\nu$ $\in$ V $\longrightarrow$ T = 0.  
 
-$\bullet$ (21) adjoint\index{adjoint}: 
+\medskip
+
+$\bullet$ (21) Adjoint\index{Adjoint}: 
 
 $\langle{u,Tv} \rangle$ = $\langle T^\dagger{u,v} \rangle$,  
 
@@ -2140,19 +2156,27 @@ $(T^\dagger)^\dagger$ = T,
 
 $(ST)^\dagger$ = $T^\dagger S^\dagger$. 
 
+\medskip
+
 $\bullet$ (22) Hermitian operator T\index{Hermitian operator T}: $T^\dagger$ = T 
 
-$\bullet$ (23) unitary operator U\index{unitary operator U}: $U^\dagger U$ = $UU^\dagger$ = $\mathbf{1}$.  
+\medskip
 
-$\bullet$ (24) orthogonal-projector\index{orthogonal-projector}: $P_u$: V $\longrightarrow$ U,  
+$\bullet$ (23) Unitary Operator U\index{Unitary Operator U}: $U^\dagger U$ = $UU^\dagger$ = $\mathbf{1}$.  
+
+\medskip
+
+$\bullet$ (24) Orthogonal-Projector\index{Orthogonal-Projector}: $P_u$: V $\longrightarrow$ U,  
 
 ${P_uP_u}$ = $P_u$, 
 
 $P_u^\dagger$ = $P_u$,  
 
-V  = $\text{range}$ $P_u$ $\oplus$ $\text{null}$ $P_u$. 
+V  = $\text{range}$ $P_u$ $\oplus$ $\text{null}$ $P_u$.
 
-$\bullet$ (25) bra-kets\index{bra-kets}:
+\medskip 
+
+$\bullet$ (25) bra-kets\index{bra-kets}: Bra-ket notation writes the inner product.
 
 $\langle$ $u \mid v \rangle$ $\equiv$ $\langle { u,v} \rangle$,  
 
@@ -2168,9 +2192,11 @@ $\langle \alpha_1 v_1$ + $\alpha_2 v_2 \mid$ = $\alpha_1^* \langle v_1 \mid $ + 
 
 T = $\mid u \rangle$ $\langle w \mid$ $\longrightarrow$ $T^\dagger$ = $\mid w \rangle$ $\langle u \mid$, 
 
-$\mathbf{\textbf{tr}}$T = $\langle \mathbf w \mid \mathbf u \rangle$.  
+$\mathbf{\textbf{tr}}$T = $\langle \mathbf w \mid \mathbf u \rangle$. 
 
-$\bullet$ (26) orthonormal-basis\index{orthonormal-basis} $\mid i \rangle$: 
+\medskip 
+
+$\bullet$ (26) Orthonormal-Basis\index{Orthonormal-Basis} $\mid i \rangle$: 
 
 $\langle i \mid j \rangle$ = $\delta_{ij}$,  
 
@@ -2183,9 +2209,12 @@ $\langle i \mid T^\dagger \mid j \rangle^*$,
 
 $(T^\dagger)_{ij}$ = $(T_{ji})^*$.  
 
-$[M,M^\dagger]$ = 0 $\longleftrightarrow$ $\text{M is unitarily}$ diagonizable\index{unitarily diagonizable}.  
+$[M,M^\dagger]$ = 0 $\longleftrightarrow$ $\text{M is unitarily}$ diagonizable\index{unitarily diagonizable}. 
 
-$\bullet$ (27) Spectral-Theorem\index{Spectral-Theorem}:   
+\medskip 
+
+$\bullet$ (27) Spectral-Theorem\index{Spectral-Theorem}: If T is self-adjoint, then it can be decomposed to have 
+eigenvalues with corresponding orthogonal projections.
 
 $T^\dagger$ = T $\longrightarrow$ T = $\sum_k \lambda_k P_k$, 
 
@@ -2193,7 +2222,9 @@ $P^\dagger_k$ = $P_k$,
 
 $P_k P_l$ = $\delta_{kl} P_l$,  
 
-$\sum_k P_k$ = $\mathbf{1}$.  
+$\sum_k P_k$ = $\mathbf{1}$. 
+
+\medskip 
 
 $\bullet$ (28) Schr\"odinger picture:  
 
@@ -2202,7 +2233,9 @@ $\mid$ $\psi,t \rangle$ = $U(t,t_0) | \psi,t_0 \rangle$,
 $\hat{H}(t)$ = $i \hbar \frac{\partial \mathcal U(t, t_0)}{\partial t} \mathcal U(t_0,t)$,  
 
 U(t,0) = $\exp^{( - \frac{i \hat{\mathbf H} t} {\hbar} ) }$, for $\hat{H}$ $\text{time}$ independent\index{time 
-independent}. 
+independent}.
+
+\medskip 
 
 $\bullet$ (29) Heisenberg picture: 
 
@@ -2212,7 +2245,7 @@ $i \hbar \frac{d \hat{A}_H(t)}{dt}$ = $[\hat{A_\mathbf H}(t)]$,
 
 $\hat{H}_H(t)]$ + $i \hbar$ $\frac{\partial \hat{A}_H(t)}{dt}$.  
 
-$\bullet$ (30) harmonic oscillator\index{harmonic oscillator}; See \pageref{Harmonic Oscillator}  
+$\bullet$ (30) Harmonic Oscillator\index{Harmonic Oscillator}; See page (\pageref{Harmonic Oscillator}).  
 
 $\hat{H}$ = $\frac{1}{2m} \hat{p}^2$ + $\frac{1}{2}m \omega^2 \hat{x}^2$ = $ \hbar \omega(\hat{N}$ + $\frac{1}{2})$,  
 
@@ -2250,9 +2283,14 @@ $\hat{a} \varphi_n$ = $\sqrt{n} \varphi_{n - 1}$,
 
 $\hat{x}_H(t)$ = $\hat{x} \cos \omega{t} + \frac{\hat{p}}{m \omega} \sin{\omega{t}}$,  
 
-$\hat{p}_H(t)$ = $\hat{p} \cos \omega{t} - m \omega \hat{x} \sin \omega{t}$.  
+$\hat{p}_H(t)$ = $\hat{p} \cos \omega{t} - m \omega \hat{x} \sin \omega{t}$. 
 
-$\bullet$ (31) coherent-states\index{coherent-states}:
+\medskip 
+
+$\bullet$ (31) Coherent-States\index{Coherent-States}: Obtained by applying the displacement operator
+to the vacuum state.
+
+\medskip
 
 $\mid \alpha \rangle$ $\equiv$ $e^{\alpha{a}^\dagger - \alpha^*{a}} \mid 0 \rangle$,  
 
@@ -2267,15 +2305,17 @@ $\mid \alpha \rangle$ = $e^{-{\frac{1}{2} \mid \alpha \mid^2}}$ $e^\alpha$ $a^\d
 
 $\mid \alpha, t \rangle$ = $e^{-i \omega \frac{t}{2}}$ $\mid e^{-i \omega t} \alpha \rangle$.  
 
-$\bullet$ See \eqref{eq:orbital-Angular-Momentum} for the quantization of $\hat{L_z}$, and $\hat{L^2}$ for Angular 
-Momentum Eigenvalues\index{Eigenvalues}. \quad
-(32) orbital-Angular-Momentum\index{orbital-Angular-Momentum} 
+$\bullet$ See \eqref{eq:Orbital-Angular-Momentum} for the quantization of $\hat{L_z}$, and $\hat{L^2}$ for Angular 
+Momentum Eigenvalues\index{Eigenvalues}.
+
+\medskip
+
+(32) Orbital-Angular-Momentum\index{Orbital-Angular-Momentum} 
 \begin{equation}
 \hat{L}_x = \hat{y} \hat{p}_z - \hat{z} \hat{p}_y, \quad \hat{L}_y = \hat{z} \hat{p}_x - \hat{x} \hat{p}_z, \quad 
 \hat{L}_z = \hat{x} \hat{p}_y - \hat{y} \hat{p}_x
 \end{equation}
-\label{eq:orbital-Angular-Momentum}
-\noindent
+\label{eq:Orbital-Angular-Momentum}
 
 $[\hat{L}_x, \hat{L}_y]$ = $i \hbar \hat{L}_z$, 
 
@@ -2314,12 +2354,16 @@ $Y_1$, $\pm 1 (\theta, \phi)$ = $\mp {\sqrt \frac{3}{8 \pi}}$ $\sin \theta$ $e^{
 
 $Y_{1,0}$ $(\theta, \phi)$ = ${\sqrt \frac{3}{4 \pi}}$ $\cos$ $\theta$. 
 
-$\bullet$ (33) central Potentials\index{central Potentials}:  
+\medskip
+
+$\bullet$ (33) Central Potentials\index{Central Potentials}:  
 
 $\psi(r, \theta, \phi)$ = $\frac{u(r)}{r}$ $Y_{\ell m}(\theta, \phi)$,  
 
 $ (- {\frac{\hbar^2}{2m}}$ $ \frac{d^2}{dr^2}$ + V(r) + $\frac{\hbar^2 \ell (\ell + 1)} {2mr^2}) u(r) $ = u(r), u(r) 
 $\approx$ $r^{\ell + 1}$, as r $\longrightarrow$ 0.  
+
+\medskip
 
 $\bullet$ (34) Spin one-half\index{Spin one-half} 
 
@@ -2365,11 +2409,16 @@ $\hat{R_n} (\alpha) \mid \mathbf n' \rangle$ = $\mid n'' \rangle$, with $ \mathb
 
 $\hat{R_n}(\alpha) \hat{\mathbf S} \hat{R_n}(\alpha)$ = ${\mathcal{R}}$ ($\alpha$) $\hat{\mathbf{S}}$ 
 
-$\bullet$ (35) Spin precession\index{Spin precession}: $ \hat{H}$ = $ {\mathbf \omega_L} \cdot \hat{S}$,  
+\medskip
+
+$\bullet$ (35) Spin Precession\index{Spin Precession}: $ \hat{H}$ = $ {\mathbf \omega_L} \cdot \hat{S}$,  
 
 $ {\mathbf \omega_L}$ = $ - \gamma{\mathbf B}$, $ \hat{\mathbf \mu}$ = $ \gamma \hat{\mathbf S}$.  
 
-$\bullet$ (36) general Angular Momentum\index{general Angular Momentum}: 
+\medskip
+
+$\bullet$ (36) General Angular Momentum\index{General Angular Momentum}: 
+The angular-momentum components obey commutation relations.
 
 $ [\hat{J_i}, \hat{J_j}]$ = $i \hbar \epsilon_{ijk} \hat{\mathbf J_k}$ $\longleftrightarrow$ $\hat{\mathbf J} \times 
 \hat{\mathbf J}$ = $ i \hbar \hat{\mathbf J}$,  
@@ -2402,15 +2451,21 @@ $\hat{R^\dagger_n}(\alpha) \hat{\mathbf J} \hat{R_n}(\alpha)$ = $\mathcal R_n (\
 
 $\hat{\mathbf R_n}(\alpha)$ = $e^{ - i \frac{\alpha}{\hbar} {\mathbf n} \cdot {\mathbf J}}$. 
 
-$\bullet$ (37) addition of Angular Momentum\index{addition of Angular Momentum}:  
+\medskip
+
+$\bullet$ (37) Addition of Angular Momentum\index{Addition of Angular Momentum}:  
 
 $\hat{\mathbf J}$ = $\hat{\mathbf J_1} + \hat{\mathbf J_2}$.  
 
-$\bullet$ (38) uncoupled basis: $ | j_1 j_2; \mathbf m_1 \mathbf m_2 \rangle$ $\text{CSCO:}$ $(\hat{\mathbf J^2_1}, 
+\medskip
+
+$\bullet$ (38) Uncoupled Basis: $ | j_1 j_2; \mathbf m_1 \mathbf m_2 \rangle$ $\text{CSCO:}$ $(\hat{\mathbf J^2_1}, 
 \hat{\mathbf J^2_2},
 \hat J_{1z}, \hat{j_{2z}})$  
 
-$\bullet$ (39) coupled basis\index{coupled basis}:  
+\medskip
+
+$\bullet$ (39) Coupled Basis\index{Coupled Basis}:  
 
 $\mid {j_1} {j_2 ;} \mathbf{jm} \rangle$ CSCO\index{CSCO}: 
 
@@ -2429,7 +2484,9 @@ $\hat{\mathbf J_1} \cdot \hat{\mathbf J_2}$ = $\frac{1}{2}$ $( \hat{\mathit J_{1
 \hat{\mathit J_{1 -}} \hat{\mathit J_{2 +}})$ + $ \hat{\mathit J_{1z}}$ $\hat{\mathit J_{2z}}$ = $ \frac{1}{2}$ 
 $(\hat{\mathbf J^2} - \hat{\mathbf J^2_1} - \hat{\mathbf J^2_2})$. 
 
-$\bullet$ (40) Hydrogen-atom:  
+\medskip
+
+$\bullet$ (40) Hydrogen-Atom:  
 
 $\hat{H}$ = $ \frac{\hat{\mathbf p^2}} {2 {\mathbf m}}$ - $ \frac{\mathit Z e^2}{r}$, $ \mathit Z$ = 1 $\text{for 
 hydrogen.}$  
@@ -2455,14 +2512,18 @@ $\frac{1}{a_0 n^2}$,
 
 $\langle \frac{1}{r^2} \rangle$ = $ \frac{1}{a^2_0 n^3 (\ell + \frac{1}{2})}$, 
 
-$ \langle \frac{1}{r^3} \rangle$ = $ \frac{1}{\mathbf {a^3 n^3} \ell (\ell + \frac{1}{2}) (\ell + 1)}$.  
+$ \langle \frac{1}{r^3} \rangle$ = $ \frac{1}{\mathbf {a^3 n^3} \ell (\ell + \frac{1}{2}) (\ell + 1)}$. 
 
-$\bullet$ (41) Fine structure corrections\index{Fine structure corrections} of the Hydrogen atom:  
+\medskip 
+
+$\bullet$ (41) Fine Structure Corrections\index{Fine Structure Corrections} of the Hydrogen Atom:  
 
 $\mathit E_{n \ell {\mathbf j m_j}}$ = $ - \frac{e^2}{2 \mathbf a_0}$ $ \frac{1}{\mathbf n^2}$ $ (1 + 
-\frac{\alpha^2}{\mathbf n^2} [\frac{\mathbf n}{\mathbf j + \frac{1}{2}} - \frac{3}{4}])$.  
+\frac{\alpha^2}{\mathbf n^2} [\frac{\mathbf n}{\mathbf j + \frac{1}{2}} - \frac{3}{4}])$. 
 
-$\bullet$ (42) Density matrix: 
+\medskip 
+
+$\bullet$ (42) Density Matrix: 
  
 $\mathit E$ = $[ (\mathbf p_1, \mid \psi_1 \rangle), ..., ( \mathit p_n, \mid \psi_n \rangle)]$,
 $\mathit p_1,...,\mathit p_n$ > 0, 
@@ -2480,11 +2541,16 @@ Spin-one-half-Density-matrix\index{Spin-one-half-Density-matrix}: $\rho$ = $\fra
 
 $\mid \mathbf a \mid$ $\leq$ 1.  
 
-$\bullet$ (43) Time evolution\index{time evolution}:  
+\medskip
 
-$i \hbar \frac{\partial \rho}{\partial t}$ = $ [ \hat{H}, \rho]$.  
+$\bullet$ (43) Time Evolution\index{Time Evolution}:  
 
-$\bullet$ (44) Schmidt decomPosition\index{Schmidt decomPosition}: 
+$i \hbar \frac{\partial \rho}{\partial t}$ = $ [ \hat{H}, \rho]$.
+
+\medskip  
+
+$\bullet$ (44) Schmidt decomposition\index{Schmidt decomposition}: 
+Expresses a bipartite state as a sum of paired orthonormal states, weighted by the square roots of probabilities. 
 
 $\mid  \psi AB \rangle$ = $ \sum_{k = 1}^r$ $\sqrt {\mathit p_k}$ $\mid \mathbf k_A \rangle$ $\otimes$ $\mid  \mathit 
 k_B \rangle$,  
@@ -2499,30 +2565,48 @@ $\langle k_A \mid k'_A \rangle$ = $\delta_{k,k'}$,
 
 $\langle k_B \mid k'_B \rangle$ = $\delta_{k,k'}$  
 
-$\bullet$ (45) Lindblad equation\index{Lindblad equation}:  
+\medskip
+
+$\bullet$ (45) Lindblad equation\index{Lindblad equation}: 
+
+Describes the time evolution of an open quantum systems' density operator, combining Hamiltonian evolution with
+dissipative effects from the operators $L_k$
+
+\medskip
+
 \begin{equation}
 \frac{\partial \rho} {\partial t} = \frac{1} {i \hbar} [ \mathbf H, \rho ] +  \sum_k ( \mathbf L_k \rho \mathbf 
 L^\dagger_k - \frac{1} {2}[ \mathbf L^\dagger_k \mathbf L_k, \rho])
 \end{equation}
 
-$\bullet$ (46) electromagnetic couplings\index{electromagnetic couplings}:  
+\medskip
+
+$\bullet$ (46) Electromagnetic Couplings\index{Electromagnetic Couplings}: 
+
+For a spinless charged particle, the electromagnetic interaction enters through vector, and scalar potentials.
 
 $\hat{H}$ = $\frac{1}{2m}(\hat{\mathbf p}) - \frac{q}{c}$ $\mathbf A$ $(\hat{x}, t)^2$ + q $\phi(\hat{\mathbf x, t})$ 
 (no Spin).  
 
-$\bullet$ (47) Go to equation \eqref{eq:Gauge-transformation} \quad Gauge-transformations\index{Gauge-transformations}: 
+\medskip
+
+$\bullet$ (47) Go to equation \eqref{eq:Gauge-transformation}. \quad Gauge-transformations\index{Gauge-transformations}: 
  
 
 $\mathbf A'$ = $\mathbf A + \nabla \wedge$,   
 
 $\phi'$ = $\phi$ - $\frac{1}{c}$ $ \frac{\partial \wedge}{\partial {\mathbf t}}$, 
 
-$\Psi'$ = $\exp(i \frac{q \wedge}{\hbar c})$ $\Psi$.  
+$\Psi'$ = $\exp(i \frac{q \wedge}{\hbar c})$ $\Psi$. 
+
+\medskip 
 
 $\bullet$ (48) Pauli Hamiltonian (Electron\index{Electron}):  
 
 $\hat{\mathbf H}_{Pauli}$ = $ \frac{1}{2m_e} (\hat{\mathbf p} + \frac{e}{c} \mathbf A)^2$ + $\frac{e \hbar}{2m_e c}$ 
 $\sigma$ $\cdot$ $\mathbf B$ - e $\phi$ $(\hat x,t)$. 
+
+\medskip
 
 $\bullet$ (49) Time-independent Perturbation:  non-degenerate:  
 
@@ -2531,6 +2615,8 @@ E^{(0)}_k - \mathbf E^{(0)}_n}$ $\mid k^{(0)} \rangle$ + $\mathcal O (\lambda^2)
 
 $E_n (\lambda)$ = $ E^{(0)}_n$ + $ \lambda \delta \mathbf H_{nm}$ - $\lambda^2$ $\sum_{k \neq n} \frac{ | \delta 
 \mathbf H_{kn} |^2} {\mathbf E^{(0)}_k - \mathbf E^{(0)}_n}$ + $\mathcal O (\lambda^3)$. 
+
+\medskip
 
  $\bullet$ (50) Degeneracy\index{Degeneracy} lifted at $\mathcal O (\lambda)$: good-basis\index{good-basis}: 
 
@@ -2545,14 +2631,20 @@ H_{p \mathcal I}} {\mathbf E^{(0)}_p - \mathbf E^{(0)}_n} \mid \mathbf p^{(0)} \
 $\mathbf E_{n \mathcal I} (\lambda)$ = $\mathbf E^{(0)}_n + \lambda \delta \mathbf H_{\mathcal II} -\lambda^2 \sum_p 
 \frac{ \mid \delta \mathbf H_p \mathcal I \mid^2}{\mathbf E^{(0)}_p - \mathbf E^{(0)}_n}$ + $\mathcal O (\lambda^3)$. 
 
+\medskip
+
 $\bullet$ (51) WKB-quantization\index{WKB-quantization} with (a, b) turning-points\index{turning-points} or hard walls: 
  
+Requires the phase integral between the turning points, or hard walls to equaL $(n + \beta)\pi$, where $\beta$ 
+accounts for the boundary conditions. 
 
 $\int_a^b k(x') dx$ = $(\mathbf n + \beta) \pi$,  
 
 $\mathbf n$ = $0,1,2,...,$  
 
 $\beta$ = $1 - \frac{1}{4}$ (Number of turning points). 
+
+\medskip
 
 $\bullet$ (52) Time-dependent perturbations\index{Time-dependent perturbations}:
 
@@ -2567,6 +2659,8 @@ H^{(0)}} {\frac{t}{\hbar}}}$,
 
 $\mid \tilde \Psi (t) \rangle$ = $ \mid \Psi(0) \rangle + \int_0^t \frac{ \delta \mathbf H(t')} {i \hbar} \mid \Psi(0) 
 \rangle \mathbf dt' + \mathcal O( \delta \mathbf H^2)$  
+
+\medskip
 
 $\bullet$ (53) Fermis'-golden-rule\index{Fermis'-golden-rule}:  
 \label{Fermis'-golden-rule}
@@ -2609,6 +2703,8 @@ $\gamma_k(t)$ = $\int_0^t \nu_k(t') {\mathbf dt'}$,
 
 $\nu_k(t)$ = $i \langle  \Psi_k(\mathbf t) \mid {\dot \Psi_k}(t) \rangle$. 
 
+\medskip
+
 $\bullet$ (55) Berrys' phase\index{Berrys' phase}:  
 
 $\gamma_n(\Gamma_{if})$ = $\int_{\Gamma if} \mathbf A_n(\mathbf R) \cdot  d{\mathbf R}$, $ \mathbf A_n(\mathbf R)$ 
@@ -2620,6 +2716,8 @@ process). The Berrys' phase is equivalent to zero, since the magnetic field on t
 However, proofs based on coordinate free local representations, are clearer than proofs which replete with the claws of 
 a rather \emph{unpleasant prying insect} such as $\Gamma^i_{jkl}$. 
 
+\medskip
+
 $\bullet$ (56) Scattering-on-the-half-line\index{scattering-on-the-half-line}:  
 
 $\Psi(\mathbf x)$ = $e^{1 \delta} \sin(\mathbf {kx} + \delta)$,  
@@ -2628,6 +2726,8 @@ $\Psi_s(\mathbf x)$ = $e^{i \delta} \sin \delta e^{ikx}$,
 
 $\mathbf x$ > $ \mathbf R$  
 
+\medskip
+
 $\bullet$ (57) Time-delay\index{Time-delay}:  
 
 $\vartriangle t$ = $2\hbar \delta'( \mathbf E_0)$.  
@@ -2635,8 +2735,9 @@ $\vartriangle t$ = $2\hbar \delta'( \mathbf E_0)$.
 
 $\bullet$ (58) Levinsons' Theorem:  
 
-$\mathit N_b$ = $\frac{1}{\pi} ((\delta)(0) - \delta(\infty))$.  
+$\mathit N_b$ = $\frac{1}{\pi} ((\delta)(0) - \delta(\infty))$. 
 
+\medskip 
 
 $\bullet$ (59) Resonance\index{Resonance}, Breit-Wigner:  
 
@@ -2654,13 +2755,17 @@ $\bullet$ (60) Scattering in 3D:
 
 $\frac{d \sigma}{d \Omega}$ = $\mid f_k(\theta, \phi) \mid^2$,  
 
-$\sigma$ = $\int \mid f_k(\theta, \phi) \mid^2 d \Omega$.  
+$\sigma$ = $\int \mid f_k(\theta, \phi) \mid^2 d \Omega$. 
+
+\medskip 
 
 $\bullet$ (61) Rayleigh Wave Scaterring:  
 
 \begin{equation} \label{eq:Rayleigh Wave Scaterring}
 e^{ikz} = {\sqrt 4 \pi} \sum_{\ell = 0}^\infty {\sqrt{2 \ell + 1}} i^\ell \mathbf Y_{\ell 0}(\theta) j_\ell(kr)
 \end{equation}
+
+\medskip
 
 $\bullet$ (62) Phase shifts\index{Phase shifts}: 
 
@@ -2675,6 +2780,8 @@ Y_{l 0} (\theta)$,
 $\mathbf r > \mathbf a$,  
 
 $\tan \delta_{l}$ $\equiv$  - $\frac{\mathbf B_{(l)}}{\mathbf A_{(l)}}$.  
+
+\medskip
 
 $\bullet$ (63) Shooting Method defines the relationship between the function value and the baseline, ensuring clarity 
 in its representation):  
@@ -10192,9 +10299,10 @@ Brian C. Hall, Quantum Theory For Mathematicians, (2013)
 
 In this section, we'll have hands-on study in C++,  Pycharm IDE(Intergrated Develepment Enviroment), 
 of the Numerous Interactions of Particles, Algorithms, and methods in Applied Math(like Integration...)  with also 
-Python programming languages. 
+Python programming languages. All the relevant code of this material can be found at 
+\url{https://github.com/StevenOwino/Example-Coding-For-Computational-Physics-Applications-in-Computing}.
 
-Matters of section I can be computed, and constructed fast considerably. A backround of any programming language shall 
+Matters of the sections can be computed, and constructed fast considerably. A backround of any programming language shall 
 suffice.
 
 \section{Gnome Compiler Collection(GCC) Compilation Time, and Runtime of a Compiled Program}
@@ -12603,6 +12711,7 @@ on \((0,1)\). The von Neumann acceptance--rejection Algorithm is:
     \State \Return $X$.
 \end{algorithmic}
 \end{algorithm}
+
 
 Equivalently, the acceptance condition may be written as
 \[
