@@ -1,7 +1,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%628
+%%%%%%%%%%%
 \pdfminorversion=7
 \documentclass[a4paper, 10pt, onepage]{elegantbook}
 \usepackage{geometry}
@@ -655,39 +656,59 @@ regardless of the history of the Electron, prior to the first \emph{measurement}
 
 (a) Show that $y = 2x^2$ is a solution to the differential equation: $\frac{1}{2}x^2y''-xy'+y$ = 0,
 
+\medskip
+
 (b) If $y_1(t)$ = $e^{3t}$, and $y_2(t)$ = $e^{-3t}$ are solutions to $y'' - 9y$ = 0, what is the general solution? 
 Note that $y_1$ and
 $y_2$ are NOT Constant multiples of one another, so they are linearly independent. Thus the general solution in the 
 differential equation is
 y(t) = $c_1e^{3t} + c_2e^{-3t}$.
 
+\medskip
+
 (c) If $y^{''} - 2y^{'} + 5y $= 0, has the associated characteristic equation $\lambda^2 - 2\lambda + 5$ = 0,
 by the quadratic formula, the roots of the characteristic equation are 1$\pm 2{i}$.
 Therefore, the general solution to this differential equation is y(x) = $e^x(c_1cos2{x}+c_2sin2{x})$.
 
+\medskip
+
 (d) Knowing when to apply the $\mathbf{\textbf{Product and Chain rules, Total and Partial Derivatives}}$.
 
 NOTE: $\frac{\hbar}{i}$ = -i$\hbar$ (Multiplying by -i is the same as dividing by i.)
+
+\medskip
 
 (e) $\int (a_0 x^4 + 4a_1 x^3 + 6a_2 x^2 + 4a_3 x + a_4)^{- \frac{1}{2}}$ dx $\rightarrow$ NO ANTIDERIVATIVE.
 
 PS: Many functions don't have anti-derivatives. The above example is a "purple flourencense hair dye, its' BOGUS! -- 
 E.T.Jaynes"
 
+\medskip
+
 (f) $\int_{\theta=0}^{2 \pi}$ $\int_{\phi=0}^{\frac{\pi}{3}}$ $\int_{\rho=1}^{2 \cos \phi}$ $p^2 \sin \phi$ d$\rho$ 
 d$\phi$ d$\theta$ = $\frac{11 \pi}{24}$
+
+\medskip
 
     \textbf{Cylindrical Coordinates(A combination of both Polar, and Cartesian Cordinates)}
 
 $\int_{-3}^{3}$ $\int_{0}^{\sqrt{9 - x^2}}$ $\int_{0}^{9 - x^2 - y^2}$ $\sqrt{x^2 + y^2}$ dz dy dx = \ldots
 
+\medskip
+
 Polar Conversion of (x,y,z), is (r, $\theta$, z) \ldots where $r^2$ = $x^2 + y^2$, Tan$\theta$ = $\frac{y}{x}$, and z = 
 z.
 
-For (r, $\theta$, z) $\to$ (x,y,z), we have x = r Cos$\Theta$, y = r Sin$\Theta$, and z = z.
+\medskip
 
-Here, the "Floor" is r, $\Theta$, giving the Volume being Integrated over as the Intervals, ($-3 \leq x \leq 3$), and 
+For (r, $\theta$, z) $\to$ (x,y,z), we have x = r Cos$\theta$, y = r Sin$\theta$, and z = z.
+
+\medskip
+
+Here, the "Floor" is [r, $\theta$, giving the Volume being Integrated over as the Intervals, ($-3 \leq x \leq 3$), and 
 ($0 \leq y \leq \sqrt{9 - x^2}$) \ldots Which is "the Floor".
+
+\medskip
 
 The $\sqrt{9 - x^2}$, is the closed semi-circle in the region of Integration.[Upper Half- Circle, with Radius = 3].
 
@@ -789,7 +810,7 @@ $
 \int 9r^2\,dr=3r^3,\qquad \int r^4\,dr=\frac{r^5}{5}.
 $
 
-\noindent
+\medskip
 
 Therefore,
 
@@ -1024,12 +1045,21 @@ $a^{\prime}$ = $a - \nabla \psi$ $\quad$  $\phi^{\prime}$ = $\phi$ + $\frac{1}{c
 Here \(n\) is an integer, and \(f\) is an arbitrary
 holomorphic function\index{holomorphic function} on \(\mathbb{C}\).
 
+\textbf{Note}: The equations of Electromagnetism
+can be ’derived’ entirely on the basis of geometric reasoning, i.e. without reference to physical
+input!
+
+\medskip
  
 Sympletic-Potential\index{Sympletic-Potential} $\longrightarrow$ $\theta$ = $\frac{1}{2}$(p dx - x dp) = $\frac{1}{{2m} 
 \omega}$(p dy - y dp)
   
+\medskip
+
 Fourier-transform($\mathcal{F})$\index{Fourier-transform} $\longrightarrow$ A Constant multiple of a unitary map 
 $\longrightarrow$ $\psi(p)$ = - $\int_\mathbb R$ $\phi$(x)$e^{- \frac{{ixp}}{\hbar}}$ dx dp
+
+\medskip
   
 $C_c^{\infty}(\mathbb {R^n})$ $\longrightarrow$ Space of smooth, compactly supported functions\index{Space of smooth, 
 compactly supported functions}
@@ -2595,7 +2625,8 @@ $\hat{H}$ = $\frac{1}{2m}(\hat{\mathbf p}) - \frac{q}{c}$ $\mathbf A$ $(\hat{x},
 $\bullet$ (47) Go to equation \eqref{eq:Gauge-transformation}. \quad Gauge-transformations\index{Gauge-transformations}: 
  
 
-$\mathbf A'$ = $\mathbf A + \nabla \wedge$,   
+$\mathbf A'$ = $\mathbf A + \nabla \wedge$, [See the Math literature books: Differential Geometry, 
+and Mathematics for Physicists, by Alexander Altland $\textbf{for wedge products}$].
 
 $\phi'$ = $\phi$ - $\frac{1}{c}$ $ \frac{\partial \wedge}{\partial {\mathbf t}}$, 
 
@@ -9098,7 +9129,7 @@ Only the diagonal matrix elements, in this case, are different from zero. In par
 with the wave-functions of the Stationary states as the functions $\Psi_n$, the Energy matrix is diagonal; So are the 
 matrices of all other Physical quantities having definite values, in the Stationary states.   
 
-\section{rules for Continuous Functions[Apply Limit Laws]}
+\section{Rules for Continuous Functions[Apply Limit Laws]}
 
 Product rule $\rightarrow$ Let f(x) and g(x) be differential functions. Then,  
 \begin{equation}
@@ -10318,7 +10349,7 @@ Paul A.M. Dirac, Lectures on Quantum Mechanics, (1964).
 N. D. Mermin,  Phys. Rev. Lett. 65, 1838 (1990).
 
 \bibitem{Zweibach}
-B. Zweibach, ing Quantum Mechanics, (2022).
+B. Zweibach, Mastering Quantum Mechanics, (2022).
 
 \bibitem{Bates}
 D.R.Bates, Vol I-III(Elements(I), Aggregate of Particles(II), Radiation and High Energy Physics(III)), (1961)
@@ -10526,8 +10557,7 @@ Starting from $z_0=0$, generate the orbit
 \end{equation}
 
 \begin{definition}
-The Mandelbrot set\index{Mandelbrot set} is the set of complex parameters for which 
-this is the set of complex parameters for which this
+The Mandelbrot set\index{Mandelbrot set} is the set of complex parameters for which the
 orbit remains bounded:
 \begin{equation}
   \mathcal{M}
@@ -20288,6 +20318,10 @@ where \(n\) is an integer and \(e\) is the elementary Charge.
 
 \bibitem{Thijssen}
 Thijssen Jos, Computational Physics, (1999,2003,2007,2012)
+
+\bibitem{Izaac, Wang}
+Joshua Izaac and Jingbo Wang, Computational Quantum Mechanics, (2018)
+
 
 
 
