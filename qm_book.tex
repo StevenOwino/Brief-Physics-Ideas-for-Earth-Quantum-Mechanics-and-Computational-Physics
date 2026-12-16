@@ -4,7 +4,7 @@
 %%%%%%%%%%%%%%%628
 %%%%%%%%%%%
 \pdfminorversion=7
-\documentclass[a4paper, 10pt, onepage]{elegantbook}
+\documentclass[a4paper, 10pt, openany, onepage]{elegantbook}
 \usepackage{geometry}
 \usepackage{longtable}
 \usepackage{booktabs}
@@ -383,6 +383,7 @@ DP@rint:#1\endcsname\relax\phantom
 
 %\setlength{\emergencystretch}{2em}
 \begin{document}
+\let\cleardoublepage\clearpage
 \begin{titlepage}
  % Set the cover background color (e.g., MidnightBlue)
     %\pagecolor{MidnightBlue}
@@ -553,8 +554,6 @@ Look up, and study these topics from the literature: Quantum particle in a box,
 Tensor fields, the Standard Model of elementary particles, the magnetic dipole moment of the Electron, the force of 
 Gravity, and High Energy Physics.
 
-\newpage
-
 \chapter{Why Quantum Mechanics?}
 
 A complete description of the state of a Physical System, in Classical Mechanics,
@@ -650,9 +649,6 @@ regardless of the history of the Electron, prior to the first \emph{measurement}
 \item Classical vs. Quantum Oscillator
 \item Limitations of Nuclear Mean-Field Calculations for the Periodic Table
 \item Symptoms Inherent on the Periodic Table, and its' limitation
-\item
-\item
-\item
 
 \end{enumerate}
 
@@ -1104,9 +1100,6 @@ I would like to appreciate \LaTeX{} ,  and
 
 \includegraphics[width=2cm]{overleaf_wide_colour.pdf}, for making ""learning coding" possible, for industry standards.
 
-
-\newpage
-
 \chapter{Physical Ideas That Captivate}
 
 \section{Characteristics of describing Energy}
@@ -1212,55 +1205,53 @@ it's now the other way around.
 
 \subsection{Some Conceptual Frameworks; texttt{An example of names in color are some Nobel prize receipients, and nomenees.}}
 
-$bullet$ Copenhagen interpretation(s) - $\color{blue}{\text{Bohr, Heisenberg, Pauli}}$, von Weis$\ddot{a}$cker, 
+$\bullet$ Copenhagen interpretation(s) - $\color{blue}{\text{Bohr, Heisenberg, Pauli}}$, von Weis$\ddot{a}$cker, 
 $\color{blue}{\text{Peierls}}$.
 
-$bullet$ Non-local Hidden Variables - $\color{blue}{\text{de Broglie}}$, Bohm, Maudlin, Goldstein, Hardy.
+$\bullet$ Non-local Hidden Variables - $\color{blue}{\text{de Broglie}}$, Bohm, Maudlin, Goldstein, Hardy.
 
-$bullet$ Convival Solipism - Zwirn  
+$\bullet$ Convival Solipism - Zwirn  
 
-$bullet$ Modal Interpretations - Kochen, Dieks, van Fraassen, Bub, Sipe.  
+$\bullet$ Modal Interpretations - Kochen, Dieks, van Fraassen, Bub, Sipe.  
 
-$bullet$ Conscienceness-induced Collapse - $\color{blue}{\text{Wigner}}$, von Neumann, $\color{blue}{\text{Josephson}}$.
+$\bullet$ Conscienceness-induced Collapse - $\color{blue}{\text{Wigner}}$, von Neumann, $\color{blue}{\text{Josephson}}$.
 
-$bullet$ Objective Collapse Models - Ghiradi-Rimini-Weber, Pearl, $\color{blue}{\text{Penrose}}$, Tumulka.
+$\bullet$ Objective Collapse Models - Ghiradi-Rimini-Weber, Pearl, $\color{blue}{\text{Penrose}}$, Tumulka.
 
-$bullet$ Consistent/Decoherent Histories - Griffiths, Omn$\acute{e}$s, $\color{blue}{\text{Gell-Mann}}$, Hartle.
+$\bullet$ Consistent/Decoherent Histories - Griffiths, Omn$\acute{e}$s, $\color{blue}{\text{Gell-Mann}}$, Hartle.
 
-$bullet$ Super-determinsm - $\color{blue}{\text{t'Hooft}}$, Hossenfelder.
+$\bullet$ Super-determinsm - $\color{blue}{\text{t'Hooft}}$, Hossenfelder.
                                                 
-$bullet$ Rational Interpretations(LQG) - Rovelli (emph{ Approximates the curvature of Space, using the geometry of a 
+$\bullet$ Rational Interpretations(LQG) - Rovelli (emph{ Approximates the curvature of Space, using the geometry of a 
 Tetrahedron}) 
                                                 
-$bullet$ Ensemble Interpretations - Ballentine, $\color{blue}{\text{Einstein}}$
+$\bullet$ Ensemble Interpretations - Ballentine, $\color{blue}{\text{Einstein}}$
                                                 
-$bullet$ Informational Interpretation - $\color{blue}{\text{Zellinger}}$, Brukner, Bulb.
+$\bullet$ Informational Interpretation - $\color{blue}{\text{Zellinger}}$, Brukner, Bulb.
                                                 
-$bullet$ Many-Worlds Interpretation - Everett, Hawking, Science-fiction fans. 
+$\bullet$ Many-Worlds Interpretation - Everett, Hawking, Science-fiction fans. 
 
 
 \begin{remark}
 
 $\mathbf{textbf{Required reading:}}$
 
-$bullet$ Spectrum of the harmonic oscillator 
+$\bullet$ Spectrum of the harmonic oscillator 
   
-$bullet$ Spectral Theorem 
+$\bullet$ Spectral Theorem 
  
-$bullet$ Linear Algebra(particularly matrix Theory)  
+$\bullet$ Linear Algebra(particularly matrix Theory)  
 
-$bullet$ Continuous Functional Calculus(systems of 2nd order differential equations for vector-valued functions, and 
+$\bullet$ Continuous Functional Calculus(systems of 2nd order differential equations for vector-valued functions, and 
 factoring) 
  
-$bullet$ Measure Theory  
+$\bullet$ Measure Theory  
 
-$bullet$ Equi-partition theorem(law of equi-partition of Energy)  
+$\bullet$ Equi-partition theorem(law of equi-partition of Energy)  
 
-$bullet$ Electromagnetic theory of light. 
+$\bullet$ Electromagnetic theory of light. 
 
 \end{remark}
-
-\newpage
 
 \chapter{Terminology}
 \section{Definitions} \label{sec:Definitions}
@@ -2920,8 +2911,6 @@ At $t = 0$, the \emph{Initial-state}\index{Initial-state}, $\psi(x,0)$ = $\sum_{
 
 Any $t^{'}$, can be \emph{Approximated}, with this Set of Wave-Function.
 
-\newpage
-
 \chapter{Special Potentials}
 \label{ch:Special Potentials}
 \paragraph{A Particle in an Infinite Square Well Potential}
@@ -3095,10 +3084,6 @@ $E_2$, it may appear on the other side. This phenomenon is called $\mathbf{\text
 
 Just as with the finite Potential well, the functions have to join smoothly at the boundary points (x = 0) and (x = L), 
 which means that both $\psi_x$ and $\frac{d \psi_x}{dx}$, have to be continuous at these points.
-
-
-
-
 
 \chapter{Decay of states}
 
@@ -3353,9 +3338,6 @@ Three-Flavor Oscillations, while possible Majorana Phases, matter only in Lepton
 with the Neutrino Mass-Squared differences, the matrix provides the standard framework for describing Neutrino
 Oscillation Phenomena.
 
-
-\newpage
-
 \chapter{Magnetic Dipole of the Electron}
 
 \noindent
@@ -3441,8 +3423,6 @@ Where $\mu_B = \frac{e\hbar}{2m_e}$ is the \textbf{Bohr Magneton}, the Unit of t
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\newpage
 
 \chapter{Energy of a Recoil Nucleus}
 
@@ -3578,10 +3558,7 @@ Resonances to Overlap. The resulting precision makes M\"ossbauer Spectroscopy, a
 Chemical,
 Structural, and Magnetic Environment of Nuclei.
 
-\newpage
-
 \chapter{The Simple Harmonic Oscillator}
-
 
 When Energy is quantized, the only allowed values for E = $\epsilon \hbar \omega$, are values that yield solutions in 
 the Physical Hilbert space: $E_n$ = $(n + \frac{1}{2}) \hbar \omega$, $(n) = 0, 1, 2,...$.  
@@ -4080,8 +4057,6 @@ probability densities, while superPositions can evolve in time.
 Coherent states are minimum-uncertainty states whose average motion
 follows the classical oscillator. These properties make the model a
 fundamental tool throughout quantum physics.
-
-\newpage
 
 \chapter{Sample Practice}
 
@@ -4998,7 +4973,6 @@ frequency}}$.
 \label{fig:Spinning top.pdf}
 \end{figure}
 
-
 \chapter{The Atiyah-Singer Index Theorem}
 \label{ch:Atiyah-Singer Index Theorem}
 
@@ -5257,16 +5231,12 @@ Dimensions.
 The two Invariants involve Different Cohomology Groups, and need not agree. Also, \(\chi(X,E)\) is a Single Alternating 
 Sum: It does not determine the individual Dimensions \(\dim H^q(X,E)\) without additional information.
 
-
-
 \chapter{Spin}
 
 This is a property of the universe.  
 A two-particle wave-function is a difficult proPosition, calculated with $\hat H$, integrated on all dimensions of an 
 indistinguishable particle! See Eq.~ \eqref{eq:Hamiltonian}, and page (\pageref{ch:Atiyah-Singer Index Theorem}). 
 Electrons are confined, and DON'T interact.  
-
-
 
 \paragraph{Quantum Projection}
 \noindent
@@ -5425,8 +5395,6 @@ Relativistic symmetry (Dirac equation) \\
 \end{tabularx}
 \end{table}
 
-\newpage
-
 \chapter{Spherical Harmonics}
 
 \textbf{Spherical Harmonics} $Y_\ell^m(\theta, \phi)$ are a set of Orthogonal Functions, defined on the surface of a 
@@ -5530,8 +5498,6 @@ $\left\{
    \phi^{'}   = \phi + \pi  
 \end{array}
 \right.$
-
-\newpage
 
 \chapter{Field Scattering, and Absorption of Radiation in a Bound System}
 
@@ -5796,9 +5762,6 @@ depends on changes in \emph{Polarizability} It's defined on "Definitions section
 Raman Spectroscopy, complements Infrared
 methods, and serves as a tool for Material Identification, and Analysis.  
 
-
-\newpage
-
 \chapter{S-matrix(Scattering-matrix) Elements}
 
 \noindent
@@ -5956,8 +5919,6 @@ Transfer.
 It provides a connection between the Spatial Structure of an Interaction, and the Angular Distribution of Scattered 
 Particles. Its' valuable.
 
-\newpage
-
 \chapter{Energy Transitions}
 
 Consider Dyson Series, up to the $2^{nd}$ term. The probability of a perturbed wave-function from its' initial 
@@ -6016,7 +5977,6 @@ So,
 \begin{equation}
 p_{fi} (t) = \frac{\Big| \langle \psi_f \mid \hat V (t) \mid \psi_i \rangle \Big|^2}{\hbar^2 \omega_{(fi)^2}}
 \end{equation}
-
 
 \chapter{Related Theorems}
 
@@ -6654,8 +6614,6 @@ For example, Invariance under Time Translations gives Conservation of Energy, wh
 Translations gives Conservation of Linear Momentum. The precise Conserved Quantity depends on the Transformation, and 
 on the Boundary term $F$.
 
-\newpage
-
 \chapter{Time-Dependent Problems}
 
 There's no possible state with E = 0, as illustrated by Figure \ref{fig:Ground state search.png}; Thus, it is 
@@ -6796,16 +6754,6 @@ where \(\alpha\), and \(\beta\) are Material-Dependent Parameters. This is a typ
 the Energies and widths of the allowed Bands.}
 }
 \]
-
-
-
-
-
-
-
-
-
-
 
 \chapter{The Aharonov-Bohm Effect}
 
@@ -6955,8 +6903,6 @@ Predictions}, remain Gauge Invariant.
   \caption{Aharonov-Bohm Shift of Interference Pattern}
 \end{figure}
 
-\newpage
-
 \chapter{Path Integrals in Quantum Field Theory}
 
 In field theory, the equivalents of $\hat{x}$ are the Schr\"odinger picture fields $\hat{\phi}$ ($\vec{x}$), 
@@ -7072,8 +7018,6 @@ For $\psi$, \quad $\frac{\partial \mathscr{L}}{\partial \psi^{*}}$ - $\partial_\
 For $\psi^{*}$, \quad $\frac{\partial \mathscr{L}}{\partial \psi}$ - $\partial_\mu \frac{\partial 
 \mathscr{L}}{\partial(\partial_\mu \psi)}$ = $0$ - $\partial_0(i \psi^{*})$ - $\partial_{i} (b \partial_{i} \psi^{*})$ 
 = $i \dot{\psi^{*}}$ - b$\nabla^{2} \psi^{*}$ = $0$ 
-
-\newpage
 
 \chapter{Quantum Chaos}
 \label{ch:quantum-chaos}
@@ -7479,7 +7423,7 @@ results are
 For small $\tau$ they behave as $K\simeq g\,\tau$ with $g=2$ for GOE and
 $g=1$ for GUE, and all curves tend to $1$ for $\tau\gg1$.
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=0.46\linewidth, height=5.2cm, xlabel={$s$},
@@ -9020,20 +8964,15 @@ quantization within a superconducting loop, cooled by liquid nitrogen at $77^\ci
 \item Aharonov-Bohm effect!!
 \end{enumerate}
 
-
 \chapter{Appendix(Section I)}
 
-
 \begin{remark}
-
-
 This appendix covers some of the  Mathematics used in  exPosition of operators, and linear equations. Here you will 
 find the special functions. These require algebraic techniques.  
 
 Calculus is also necessary to understand much of this material, for it is always used in advanced topics.  
 
 A table on the history of Quantum Field Theory is listed.  
-
 \end{remark}
 
 \section{Inverse matrix}
@@ -9320,7 +9259,7 @@ $\bullet$ \url{https://www.theoretical-physics.com/dev/math/spherical-harmonics.
 Legendre polynomials function as a standardized Mathematical toolkit for dismantling complex Physical Potentials into 
 scannable, independent Geometric layers.
 
-\begin{figure}[h!]
+\begin{figure}[h!bp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -12943,8 +12882,6 @@ The expected number of trials per accepted sample is [c].
 \State \Return \(X=Y\)
 \end{algorithmic}
 
-\newpage
-
 \chapter{Statistical and Stochastic Methods}
 
 \noindent
@@ -15895,10 +15832,7 @@ Estimate(MLE).
   \end{itemize}
 \end{frame}
 
-\newpage
-
 \chapter{Statistical Physics}
-
 
 \section{Statistical Ensembles and Thermodynamics}
 
@@ -18999,8 +18933,6 @@ Non-Equilibrium Statistical(NESS) Mechanics generalizes Equilibrium theory by ma
 dynamics central. Its main tools are  equations, stochastic trajectories,
 entropy production, fluctuation theorems, and lLnear Response Theory.
 
-\newpage
-
 \chapter{Problems}
 
 \noindent
@@ -19581,8 +19513,6 @@ assumptions.
   \caption{Illustration of a 2D Molecular Dynamics}
 \end{figure}
 
-\newpage
-
 \chapter{Appendix(Section II)}
 
 \section{Dirac-equation solver}
@@ -19792,10 +19722,6 @@ The process is repeated until the Density and Potential stop changing appreciabl
   \caption{Numerovs' solution of Poisons' Equation}
 \end{figure}
 
-\newpage
-
-
-
 \chapter{The Double Pendulum}
 
 \section{Physical Model}
@@ -19946,20 +19872,12 @@ This linear approximation describes motion near the stable hanging
 Equilibrium. The full equations are nonlinear, and can exhibit highly
 sensitive dependence on initial conditions.
 
-\newpage
-
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{double pendulum.pdf}
   \label{double pendulum.pdf}
   \caption{Illustration of the motion of a double pendulum\index{double pendulum}}
 \end{figure}
-
-\newpage
-
-
-
-\newpage
 
 \chapter{Damped Harmonic Oscillator}
 
@@ -19973,8 +19891,6 @@ The damping cases correspond to damping ratios [$\zeta$ = $0$], [0 < $\zeta$ < 1
   \label{damping_graph.pdf}
   \caption{Graph of the four Harmonic Oscillator response curves}
 \end{figure}
-
-\newpage
 
 \chapter{Noisy Data and Cubic Splines}
 
