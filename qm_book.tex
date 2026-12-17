@@ -686,7 +686,57 @@ E.T.Jaynes"
 \medskip
 
 (f) $\int_{\theta=0}^{2 \pi}$ $\int_{\phi=0}^{\frac{\pi}{3}}$ $\int_{\rho=1}^{2 \cos \phi}$ $p^2 \sin \phi$ d$\rho$ 
-d$\phi$ d$\theta$ = $\frac{11 \pi}{24}$
+d$\phi$ d$\theta$ = $\frac{11 \pi}{12}$
+
+To solve the triple integral, we evaluate it step-by-step from the innermost integral outward.
+
+1. Inner integral (with respect to $\rho$):
+
+$\int_{1}^{2 \cos \phi} \rho^2 \sin \phi \, d\rho = \sin \phi \left[ \frac{\rho^3}{3} \right]_{1}^{2 \cos \phi} = \frac{\sin \phi}{3} (8 \cos^3 \phi - 1)$
+
+Distributing the $\sin \phi$, we get:
+$\frac{8}{3} \cos^3 \phi \sin \phi - \frac{1}{3} \sin \phi$
+
+\medskip
+
+2. Middle integral (with respect to $\phi$):
+
+We integrate the result from the first step from $0$ to $\pi/3$:
+
+$\int_{0}^{\pi/3} \left( \frac{8}{3} \cos^3 \phi \sin \phi - \frac{1}{3} \sin \phi \right) d\phi$
+
+For the first term, use substitution $u = \cos \phi$, $du = -\sin \phi \, d\phi$. When $\phi=0, u=1$; when $\phi=\pi/3, u=1/2$.
+
+$\int \frac{8}{3} \cos^3 \phi \sin \phi \, d\phi = -\frac{8}{3} \int u^3 \, du = -\frac{8}{3} \left( \frac{u^4}{4} \right) = -\frac{2}{3} \cos^4 \phi$
+
+Evaluating the whole expression from $0$ to $\pi/3$:
+
+$\left[ -\frac{2}{3} \cos^4 \phi + \frac{1}{3} \cos \phi \right]_{0}^{\pi/3}$
+
+Substitute $\phi = \pi/3$ ($\cos(\pi/3) = 1/2$):
+
+$\left( -\frac{2}{3}(\frac{1}{16}) + \frac{1}{3}(\frac{1}{2}) \right) = -\frac{1}{24} + \frac{1}{6} = \frac{-1 + 4}{24} = \frac{3}{24} = \frac{1}{8}$
+
+Substitute $\phi = 0$ ($\cos(0) = 1$):
+
+$\left( -\frac{2}{3}(1) + \frac{1}{3}(1) \right) = -\frac{1}{3}$
+
+Subtract the lower limit from the upper limit:
+
+$\frac{1}{8} - (-\frac{1}{3}) = \frac{1}{8} + \frac{1}{3} = \frac{3 + 8}{24} = \frac{11}{24}$
+
+\medskip
+
+3. Outer integral (with respect to $\theta$):
+
+$\int_{0}^{2\pi} \frac{11}{24} \, d\theta = \frac{11}{24} \cdot [ \theta ]_{0}^{2\pi} = \frac{11}{24} \cdot 2\pi = \frac{11\pi}{12}$
+
+
+\medskip
+
+\textbf{Final Answer}:
+
+$\frac{11\pi}{12}$
 
 \medskip
 
@@ -910,7 +960,7 @@ $\bullet$ Schr\"odinger Equation: General linear homogeneous solution(from trans
 to the Time-Dependent Schr\"odinger Equation $\longrightarrow$
 
 \begin{equation}
-\psi(x,t) = \sum_{n = 1}^\infty C_n \psi(x) e^{- \frac{i E t}{\hbar}}, \mathbf{\textbf{\quad t = 0}}
+\psi(x,t) = \sum_{n = 1}^\infty C_n \psi_n(x) e^{- \frac{i E_n t}{\hbar}}
 \end{equation}
 
 $\bullet$ Integral form, time-dependent $\longrightarrow$
@@ -1205,8 +1255,8 @@ it's now the other way around.
 
 \subsection{Some Conceptual Frameworks; \texttt{An example of names in color are some Nobel prize recipients, and nominees.}}
 
-$\bullet$ Copenhagen interpretation(s) - $\color{blue}{\text{Bohr, Heisenberg, Pauli}}$, von Weizs$\ddot{a}$cker, 
-$\color{blue}{\text{Peierls}}$.
+$\bullet$ Copenhagen interpretation(s) - $\color{blue}{\text{Bohr, Heisenberg, Pauli, von Weizs$\ddot{a}$cker, 
+Peierls}}$.
 
 $\bullet$ Non-local Hidden Variables - $\color{blue}{\text{de Broglie}}$, Bohm, Maudlin, Goldstein, Hardy.
 
@@ -1222,7 +1272,7 @@ $\bullet$ Consistent/Decoherent Histories - Griffiths, Omn$\acute{e}$s, $\color{
 
 $\bullet$ Super-determinism - $\color{blue}{\text{t'Hooft}}$, Hossenfelder.
                                                 
-$\bullet$ Rational Interpretations(LQG) - Rovelli (\emph{ Approximates the curvature of Space, using the geometry of a 
+$\bullet$ Rational Interpretations(LQG) - Rovelli (emph{ Approximates the curvature of Space, using the geometry of a 
 Tetrahedron}) 
                                                 
 $\bullet$ Ensemble Interpretations - Ballentine, $\color{blue}{\text{Einstein}}$
@@ -1234,7 +1284,7 @@ $\bullet$ Many-Worlds Interpretation - Everett, Hawking, Science-fiction fans.
 
 \begin{remark}
 
-\textbf{Required reading:}
+$\mathbf{textbf{Required reading:}}$
 
 $\bullet$ Spectrum of the harmonic oscillator 
   
@@ -1249,7 +1299,7 @@ $\bullet$ Measure Theory
 
 $\bullet$ Equi-partition theorem(law of equi-partition of Energy)  
 
-$\bullet$ Electromagnetic Theory of light. 
+$\bullet$ Electromagnetic theory of light. 
 
 \end{remark}
 
@@ -1336,9 +1386,9 @@ between different parties; Exploring applications based on sending information, 
 
 Quantum Fourier Transform\index{Quantum Fourier Transform} $\longrightarrow$
 \begin{equation}
-\phi = \sum_{k = 0}^{n - 1} y_k \mid k> = \frac{1}{\sqrt 2} \sum_{k = 0}^{n - 1} e^{ \frac{2 \pi {ijk}}{N}} \mid k> = 
-\frac{1}{\sqrt 2} \sum_{k = 0}^{N - 1} \omega^{jk} \mid k> \text{\quad For N = 2, \quad k = 0,1 \quad and} \quad \omega 
-= e^{\frac{2 \pi}{N}})
+\phi = \sum_{k = 0}^{N - 1} y_k \mid k> = \frac{1}{\sqrt N} \sum_{k = 0}^{N - 1} e^{ \frac{2 \pi {ijk}}{N}} \mid k> = 
+\frac{1}{\sqrt N} \sum_{k = 0}^{N - 1} \omega^{jk} \mid k> \text{\quad For N = 2, \quad k = 0,1 \quad and} \quad \omega 
+= e^{\frac{2 \pi i}{N}}
 \end{equation}
 
   
@@ -1371,7 +1421,7 @@ S_G = - k_B \sum_i {P_i \ln P_i}, where \quad k_B \text{is the Boltzmann Constan
 Shannon entropy(classical information theory) $\longrightarrow$
 
 \begin{equation}
-H(X) = \mathbf E(\log_b P(X)) = - \sum_x P(x) \log_b P(x),
+H(X) = -\mathbf E(\log_b P(X)) = - \sum_x P(x) \log_b P(x),
 \end{equation}
 
 where H is for Shannon, $\mathbf{E}$ is the expectation/average value, (X) is a variable, and (P) is probabilities.
@@ -1387,7 +1437,7 @@ this Hamiltonian also generates a non-unitary dynamics $e^{- i \hbar_{eff}(t)}$ 
 
 Measurement--of--a--state\index{Measurement--of--a--state}(indicates a loss of Energy) $\longrightarrow$
 \begin{equation}
-\langle \psi \mid \psi \rangle = \langle \psi_0 \mid e^{- i \hat H_{eff}(t)} e^{i \hat H_{eff}(t)} \mid \psi_0 \rangle 
+\langle \psi \mid \psi \rangle = \langle \psi_0 \mid e^{i \hat H^\dagger_{eff} t} e^{- i \hat H_{eff} t} \mid \psi_0 \rangle 
 \rightarrow e^{- \Gamma(t)}
 \end{equation}
 \noindent
@@ -1596,7 +1646,7 @@ $\hat {\mathbf {r}_c}$.
 
 Dirac equation $\longrightarrow$
 \begin{equation}
-i \hbar \frac{\partial \psi}{\partial t} =  \left[ c {\mathbf \alpha} \cdot \hat {\mathbf p} + \frac{e}{c} {\mathbf A} 
+i \hbar \frac{\partial \psi}{\partial t} =  \left[ c {\mathbf \alpha} \cdot \left( \hat {\mathbf p} + \frac{e}{c} {\mathbf A} \right) 
 + {\beta m} {c^2} + V(r) \right] \psi
 \end{equation}
 
@@ -1623,7 +1673,7 @@ operator\index{operator} defining a mixed state.
 Differentiable-function\index{Differentiable-function} $\psi$ [Schr\"odinger's equation] $\longrightarrow$
 \begin{equation}
 \frac{\partial^2 \psi}{\partial x^2} + \frac{\partial^2 \psi}{\partial y^2} + \frac{\partial^2 \psi}{\partial z^2} + 
-\frac{2m}{\hbar^2} \left(\mathbf E + \frac{e^2}{\sqrt{x^2 + y^2 + z^2}}\right) = 0, with \quad \hbar = \mathbf K.
+\frac{2m}{\hbar^2} \left(\mathbf E + \frac{e^2}{\sqrt{x^2 + y^2 + z^2}}\right) \psi = 0, with \quad \hbar = \mathbf K.
 \end{equation}
 
 Canonical-commutation-relation\index{Canonical-commutation-relation} $\longrightarrow$ [$\hat X, \hat P$] = $i \hbar 
@@ -1779,7 +1829,7 @@ Potential-Energy function:
 V(x) = \begin{cases}
 0 & \text{when } x < 0 \\
 V_0 & \text{when } 0 \leq x \leq L \\
-0 & \text{when } x > 0
+0 & \text{when } x > L
 \end{cases}
 \]
 
@@ -2013,9 +2063,9 @@ $\hat{\mathbf Q}$ time independent.
 
 $\bullet$ (6) Uncertainty:  
 
-Consider Schwarz Inequality. Since $[\sigma^2_Q, \sigma^2_R]$ $\geq$ $(\frac{1}{2i} \langle [\hat{Q}, \hat{R}])^2$,
+Consider Schwarz Inequality. Since $\sigma^2_Q \sigma^2_R$ $\geq$ $(\frac{1}{2i} \langle [\hat{Q}, \hat{R}] \rangle)^2$,
 \begin{equation}
-[\sigma^2_x, \sigma^2_p] = \left( \frac{1}{2i} \langle i \hbar \rangle \right)^2 \implies \left( \frac{[i \hbar]}{2i} \right)^2
+\sigma^2_x \sigma^2_p \geq \left( \frac{1}{2i} \langle i \hbar \rangle \right)^2 = \left( \frac{\hbar}{2} \right)^2
 \end{equation}
 
  Resulting to [$\frac{\hbar^2}{4}$] 
@@ -2603,7 +2653,7 @@ dissipative effects from the operators $L_k$
 
 \begin{equation}
 \frac{\partial \rho} {\partial t} = \frac{1} {i \hbar} [ \mathbf H, \rho ] +  \sum_k ( \mathbf L_k \rho \mathbf 
-L^\dagger_k - \frac{1} {2}[ \mathbf L^\dagger_k \mathbf L_k, \rho])
+L^\dagger_k - \frac{1} {2}\{ \mathbf L^\dagger_k \mathbf L_k, \rho\})
 \end{equation}
 
 \medskip
@@ -2800,7 +2850,7 @@ This is the partial-wave expansion of a plane wave traveling along the z-axis,
  expressed using spherical harmonics $Y_{\ell 0}$, and spherical Bessel functions $j_\ell$
 
 \begin{equation} \label{eq:Rayleigh Wave Scaterring}
-e^{ikz} = {\sqrt 4 \pi} \sum_{\ell = 0}^\infty {\sqrt{2 \ell + 1}} i^\ell \mathbf Y_{\ell 0}(\theta) j_\ell(kr)
+e^{ikz} = \sqrt{4 \pi} \sum_{\ell = 0}^\infty {\sqrt{2 \ell + 1}} i^\ell \mathbf Y_{\ell 0}(\theta) j_\ell(kr)
 \end{equation}
 
 \medskip
@@ -4583,7 +4633,7 @@ right hand side of the equation.
 
 Energy-operator\index{Energy-operator}($\hat E$) $\rightarrow$
 \begin{equation}
-i \hbar \frac{\partial}{\partial t} \psi(x,t) = i \hbar(-i) \omega \psi(x,t) = \hbar \psi(x,t)
+i \hbar \frac{\partial}{\partial t} \psi(x,t) = i \hbar(-i) \omega \psi(x,t) = \hbar \omega \psi(x,t)
 \end{equation}
 
 \medskip
@@ -4740,8 +4790,8 @@ with an exact solution of E $\approx$ $\frac{\hbar}{2}$ - $\frac{\hbar \lambda}{
 Perturbation-Theory\index{Perturbation-Theory} $\rightarrow$ 
 \begin{equation}
 E = E^{(0)} + \langle \psi^{(0)} \mid \lambda \hat w \mid \psi^{(0)} \rangle = \frac{\hbar \omega}{2} + \langle 
-\psi^{(0)} \mid {-(\frac{\lambda}{2}) x^2} \mid  \psi^{(0)} \rangle =  \frac{\hbar \omega}{2} - \lambda \frac{\lambda 
-\hbar}{4m \omega} =  - \frac{\lambda}{2} \langle x^2 \rangle =  - \frac{\lambda}{2} \sigma^2.
+\psi^{(0)} \mid {-(\frac{\lambda}{2}) x^2} \mid  \psi^{(0)} \rangle =  \frac{\hbar \omega}{2} - \frac{\lambda 
+\hbar}{4m \omega} = \frac{\hbar \omega}{2} - \frac{\lambda}{2} \langle x^2 \rangle = \frac{\hbar \omega}{2} - \frac{\lambda}{2} \sigma^2.
 \end{equation}
 
 Note that $\psi^{(0)}$(x) = c$e^{- \frac{x^2}{4 \sigma^2}}$ and $\sigma^2$ = $\frac{\hbar}{2m \omega}$. 
@@ -6246,7 +6296,7 @@ In this representation, the Canonical Operators act as
 \qquad
 \hat{p}_j
 =
-\frac{1}{i\sqrt{2}}\left(z_j-\hbar\frac{\partial}{\partial z_j}\right),
+\frac{i}{\sqrt{2}}\left(z_j-\hbar\frac{\partial}{\partial z_j}\right),
 \]
 for the convention in which $z_j=(x_j-ip_j)/\sqrt{2}$, and $[\hat{x}_j,\hat{p}_k]=i\hbar\delta_{jk}\mathbb{I}$. These 
 operators are generally Unbounded, and are defined on suitable Dense Domains in $\mathcal{H}_{\mathrm{SB}}$.
@@ -6576,10 +6626,10 @@ term Quadratic in $\mathbf{B}$, the Hamiltonian is
 \[
 \hat{H}
 \simeq
-\hat{H}_0+\frac{q}{2m}\mathbf{B}\cdot\hat{\mathbf{L}},
+\hat{H}_0-\frac{q}{2m}\mathbf{B}\cdot\hat{\mathbf{L}},
 \]
 where $\hat{\mathbf{L}}$ is the Orbital Angular Momentum. This Field-Dependent term, is equivalent to the Rotational 
-contribution $-\boldsymbol{\Omega}_{\mathrm{L}}\cdot\hat{\mathbf{L}}$, in the Rotating Frame. The result assumes a 
+contribution $+\boldsymbol{\Omega}_{\mathrm{L}}\cdot\hat{\mathbf{L}}$, which is removed in the Rotating Frame. The result assumes a 
 Uniform Field, and applies to the Linear (First-Order) Magnetic-Field contribution.
 
 \paragraph{Noether's Theorem}
@@ -9058,7 +9108,7 @@ diagonal matrix.
 Let $\lambda_1$ = $a + b$. Then the Eigenvector is normalized as: $x_1$ = $\frac{1}{\sqrt(2)}$ $\begin{pmatrix}1 \cr 1 
 \end{pmatrix}$; \\
 
-$\lambda_2$ = $a - b$, $x_2$ = $\frac{1}{srt{2}}$ $\begin{pmatrix}1 \cr -1 \end{pmatrix}$. So, the matrix S 
+feyn$\lambda_2$ = $a - b$, $x_2$ = $\frac{1}{srt{2}}$ $\begin{pmatrix}1 \cr -1 \end{pmatrix}$. So, the matrix S 
 =$\frac{1}{\sqrt{2}}$ $\begin{pmatrix}1\quad 1 \cr 1 \quad -1 \end{pmatrix}$, and $\Lambda$ = $S^{-1}$ A S, hence 
 \textbf{orthonormal}. \\
 
@@ -9076,10 +9126,10 @@ matrices of all other Physical quantities having definite values, in the Station
 
 Product rule $\rightarrow$ Let f(x) and g(x) be differential functions. Then,  
 \begin{equation}
-\boxed{\frac{d}{dx}f(x)g(x) = \frac{d}{dx} [ f(x) \cdot g(x) ] + \frac{d}{dx} [ g(x) \cdot f(x) ]}
+\boxed{\frac{d}{dx}[f(x)g(x)] = f'(x)g(x) + f(x)g'(x)}
 \end{equation}
 
-That is, if [ f(x) = f(x) g(x) ], then [ f(x) = $f^{'}(x) g(x) + g^{'}(x) f(x)$ ].  
+That is, if $h(x) = f(x) g(x)$, then $h'(x) = f'(x) g(x) + g'(x) f(x)$.  
 
 This means that the derivative of a product of two functions is the derivative of the first function times the second 
 function, plus, the derivative of the second function times the first function.
@@ -9091,9 +9141,9 @@ function, plus, the derivative of the second function times the first function.
 \end{enumerate}
 
 Chain rule $\rightarrow$ Let f and g be functions. $\forall$ x in the domain of g, for which g is differentiable at x, 
-and f is differentiable at g(x), the derivative of the composite function h(x) = f(g(x) is given by
+and f is differentiable at g(x), the derivative of the composite function h(x) = f(g(x)) is given by
 \begin{equation}
-h'(x) = f'(g(x) g'(x)
+h'(x) = f'(g(x))\, g'(x)
 \end{equation}
 
 Alternatively, if (y) is a function of (u), and (u) is a function of (x), then $\frac{dy}{dx}$ = $\frac{dy}{du}$ 
@@ -9825,7 +9875,7 @@ and
 \gamma
 =\int_0^1
 \left(
-\frac{1}{\ln(1/t)}-\frac{1}{1-t}
+\frac{1}{1-t}-\frac{1}{\ln(1/t)}
 \right)dt.
 \]
 The apparent Singularities, in these expressions are interpreted by taking the corresponding improper Integrals.
@@ -10051,7 +10101,11 @@ for the Constant term, and
 \[
 \bigl(a-(2n)^2\bigr)A_{2n}
 -q\bigl(A_{2n-2}+A_{2n+2}\bigr)=0,
-\qquad n\geq 1.
+\qquad n\geq 2,
+\]
+and, for $n=1$,
+\[
+(a-4)A_2-q\bigl(2A_0+A_4\bigr)=0.
 \]
 These recurrence relations determine the Fourier coefficients of the
 even Mathieu solution. Requiring the series to converge to a periodic
@@ -12828,11 +12882,11 @@ and accepting it if it lies below the curve \(y=f(x)\). The accepted
 
 Suppose that
 \[
-f(x)=\frac{3}{2}x(2-x),
+f(x)=\frac{3}{4}x(2-x),
 \qquad 0\leq x\leq2.
 \]
-The maximum value of \(f\) occurs at \(x=1\), where \(f(1)=3/2\). Hence we
-may take \(M=3/2\), \(a=0\), and \(b=2\).
+The maximum value of \(f\) occurs at \(x=1\), where \(f(1)=3/4\). Hence we
+may take \(M=3/4\), \(a=0\), and \(b=2\).
 
 Generate
 \[
@@ -17512,7 +17566,7 @@ As \(L\to\infty\),
 \to
 \begin{cases}
 0, & p<p_c, \\
-\theta(p), & p>p_c.  \\
+1, & p>p_c.  \\
 \end{cases}
 \]
 
@@ -18149,10 +18203,10 @@ conditions are
 \frac12\,\Psi^{\mathrm{A}}(0),
 \label{eq:ee-opposite}\\[4pt]
 \left.
-\frac{\partial \Psi^{\mathrm{S}}}{\partial r}
+\frac{\partial}{\partial r}\left(\frac{\Psi^{\mathrm{S}}}{r}\right)
 \right|_{r=0}
 &=
-\frac14\,\Psi^{\mathrm{S}}(0).
+\frac14\left.\frac{\Psi^{\mathrm{S}}}{r}\right|_{r=0}.
 \label{eq:ee-parallel}
 \end{align}
 Equivalently,
@@ -18163,7 +18217,7 @@ Equivalently,
 &=\frac12,
 \\[4pt]
 \left.
-\frac{\partial\ln\Psi^{\mathrm{S}}}{\partial r}
+\frac{\partial\ln(\Psi^{\mathrm{S}}/r)}{\partial r}
 \right|_{r=0}
 &=\frac14.
 \end{align}
@@ -18178,7 +18232,7 @@ which vanishes linearly at coalescence.
 For two Electrons near coalescence, the relevant radial Hamiltonian is
 \[
 \left[
--\frac12\frac{1}{r^2}\frac{d}{dr}
+-\frac{1}{r^2}\frac{d}{dr}
 \left(r^2\frac{d}{dr}\right)
 +\frac{1}{r}
 \right]\Psi(r)
@@ -18193,14 +18247,14 @@ Let
 \]
 As before,
 \[
--\frac12\frac{1}{r^2}\frac{d}{dr}
+-\frac{1}{r^2}\frac{d}{dr}
 \left(r^2\frac{d\Psi}{dr}\right)
 =
--\frac{a_1}{r}+O(1).
+-\frac{2a_1}{r}+O(1).
 \]
 The $1/r$ terms must cancel:
 \[
--\frac{a_1}{r}+\frac{a_0}{r}=0.
+-\frac{2a_1}{r}+\frac{a_0}{r}=0.
 \]
 Therefore
 \[
@@ -18216,33 +18270,36 @@ which gives the opposite-spin condition
 \]
 
 For parallel-spin Electrons, antisymmetry under particle exchange requires
-the spatial wavefunction to vanish at $r=0$:
+the spatial wavefunction to vanish at $r=0$. The leading channel is $\ell=1$,
+whose radial function $R(r)$ obeys
 \[
-\Psi^{\mathrm{S}}(r)=b_1r+O(r^2).
+\left[
+-\frac{1}{r^2}\frac{d}{dr}
+\left(r^2\frac{d}{dr}\right)
++\frac{2}{r^2}
++\frac{1}{r}
+\right]R(r)
+=
+E_{ij}R(r).
 \]
-Substituting this form into the radial equation gives
+Let
 \[
-b_1=\frac14b_0',
+R(r)=b_1r+b_2r^2+O(r^3).
 \]
-where $b_0'$ is the coefficient of the next term in the expansion.
-Equivalently, the derivative condition is
+Cancelling the terms of order $r^0$ gives
+\[
+-4b_2+b_1=0,
+\qquad
+b_2=\frac14b_1.
+\]
+Therefore
 \[
 \left.
-\frac{\partial\Psi^{\mathrm{S}}}{\partial r}
+\frac{\partial}{\partial r}\left(\frac{R}{r}\right)
 \right|_{r=0}
 =
-\frac14\Psi^{\mathrm{S}}_{\mathrm{linear}}(0),
+\frac14\left.\frac{R}{r}\right|_{r=0}.
 \]
-which is conventionally written as
-\[
-\left.
-\frac{\partial\Psi^{\mathrm{S}}}{\partial r}
-\right|_{r=0}
-=
-\frac14\Psi^{\mathrm{S}}(0)
-\]
-in the logarithmic derivative form, with the understanding that the
-right-hand side refers to the appropriate nonzero limiting amplitude.
 
 \subsection{Jastrow wavefunctions}
 
@@ -18321,8 +18378,7 @@ A standard choice is the Pad\'e--Jastrow form
 \begin{equation}
 \chi_{iI}(\riI)
 =
--\frac{Z_I}{2}
-\frac{1}{1+b_I\riI},
+-\frac{Z_I\riI}{1+b_I\riI},
 \qquad b_I>0.
 \label{eq:pade-en}
 \end{equation}
@@ -18330,7 +18386,7 @@ Indeed,
 \[
 \frac{\partial\chi_{iI}}{\partial\riI}
 =
-\frac{Z_Ib_I}{2(1+b_I\riI)^2},
+-\frac{Z_I}{(1+b_I\riI)^2},
 \]
 so
 \[
@@ -18338,27 +18394,9 @@ so
 \frac{\partial\chi_{iI}}{\partial\riI}
 \right|_{\riI=0}
 =
-\frac{Z_Ib_I}{2}.
+-Z_I,
 \]
-To satisfy \eqref{eq:jastrow-en-cusp}, choose
-\[
-b_I=-\frac{2}{Z_I},
-\]
-or, more commonly, absorb the sign into the definition of $\chi_{iI}$:
-\[
-\chi_{iI}(\riI)
-=
-\frac{Z_I}{2}
-\frac{1}{1+b_I\riI},
-\qquad
-\left.
-\frac{\partial\chi_{iI}}{\partial\riI}
-\right|_{\riI=0}
-=
--\frac{Z_I}{2}.
-\]
-A factor of $2$ may then be included in the Electron--Nucleus Jastrow term
-to obtain the full Kato slope $-Z_I$.
+which satisfies \eqref{eq:jastrow-en-cusp} for any $b_I>0$.
 
 \section{Jastrow Electron--Electron cusp}
 
