@@ -1610,7 +1610,7 @@ operator\index{operator} defining a mixed state.
 Differentiable-function\index{Differentiable-function} $\psi$ [Schr\"odinger's equation] $\longrightarrow$
 \begin{equation}
 \frac{\partial^2 \psi}{\partial x^2} + \frac{\partial^2 \psi}{\partial y^2} + \frac{\partial^2 \psi}{\partial z^2} + 
-\frac{2m}{\hbar^2} \left(\mathbf E + \frac{e^2}{\sqrt{x^2 + y^2 + z^2}}\right) \psi = 0, with \quad \hbar = \mathbf K.
+\frac{2m}{\hbar^2} \left(\mathbf E + \frac{e^2}{\sqrt{x^2+y^2+z^2}}\right)\psi=0.
 \end{equation}
 
 Canonical-commutation-relation\index{Canonical-commutation-relation} $\longrightarrow$ [$\hat X, \hat P$] = $i \hbar 
@@ -1961,7 +1961,7 @@ $\bullet$ (3) Schr\"odinger-equation\index{Schr\"odinger-equation}: Describes ho
 
 \medskip
 
-i $\hbar$ $\frac{\partial \psi}{\partial(t)}$ (x,t) =  $(\frac{- i \hbar^2}{2 m}$ $\nabla^2$ + V (x,t)) $\psi (x,t)$,  
+i $\hbar$ $\frac{\partial \psi}{\partial t}(x,t)$ = $\left(-\frac{\hbar^2}{2m}\nabla^2 + V(x,t)\right)\psi(x,t)$,
 $\frac{\partial}{\partial(t)}$ $\rho (x,t)$ + $\nabla$ $\cdot$ $\mathbf J$ (x,t) = 0,   
 $\rho$ (x,t) = | $\Psi (x,t) |^2$,  
 $\mathbf J$ (x,t) = $\frac{\hbar} {m}$ Im $[\psi^*$ $\nabla \psi]$. 
@@ -2007,14 +2007,14 @@ Consider Schwarz Inequality. Since $\sigma^2_Q \sigma^2_R$ $\geq$ $(\frac{1}{2i}
 
  Resulting to [$\frac{\hbar^2}{4}$] 
 
-So, $\boxed{[\sigma^2_x, \sigma^2_p$] = $\frac{\hbar}{2}}$  
+So, $\boxed{\Delta x\,\Delta p \geq \frac{\hbar}{2}}$
 
 $\vartriangle{A} \equiv \vert {A} - \langle \hat{A} \rangle \mathbf{1} \psi \vert$  
 
 $(\vartriangle{A})^2$ = $\langle \hat{A}^2 \rangle - \langle \hat{A} \rangle^2 \geq$ 0.  
 
-$\vartriangle{A} \vartriangle{B}$ $\geq$ $\langle \psi$ $\mid$ $\frac{1}{2i}$ $[\hat{A},\hat{B}]$  $\mid$ 
-$\psi$ $\rangle$  
+$\vartriangle A\,\vartriangle B
+\geq \frac{1}{2}\left|\left\langle[\hat A,\hat B]\right\rangle\right|$.
 
 \medskip
 
@@ -2091,10 +2091,11 @@ $\text{This is Hadamard's Lemma using Taylor's expansion, with}$
 (ad_A) \text{as an adjoint action;}\quad (ad_A(X) = [A,X])
 \end{equation}
 
-Note that $e^A$ $e^B$ $\neq$ $e^{A + B}$ = $e^C$, with C = A + B + $\frac{1}{2}$[A,B] + $\frac{1}{12}$([A,[A,B]] - 
-$\frac{1}{12}$[B[A,B]]) + ...,
-It's not evident what the higher terms(...) refer to, although it's been expanded and expressed in terms of 
-commutators. 
+Note that $e^A e^B \neq e^{A+B}$. The Baker--Campbell--Hausdorff formula is
+$e^A e^B=e^C$, where
+\[
+C=A+B+\frac12[A,B]+\frac1{12}[A,[A,B]]-\frac1{12}[B,[A,B]]+\cdots.
+\]
  
 $e^A Be^{-A}$ = B + [A,B], if  [A,[A,B]] = 0, 
 
@@ -2253,9 +2254,9 @@ $\bullet$ (29) Heisenberg picture:
 
 $\hat{A}_H(t)$ $\equiv$ $U^\dagger(t,0) \hat{A}_S U(t,0)$,  
 
-$i \hbar \frac{d \hat{A}_H(t)}{dt}$ = $[\hat{A_\mathbf H}(t)]$,   
-
-$\hat{H}_H(t)]$ + $i \hbar$ $\frac{\partial \hat{A}_H(t)}{dt}$.
+$i\hbar\frac{d\hat A_H(t)}{dt}
+=[\hat A_H(t),\hat H_H(t)]
++i\hbar\left(\frac{\partial\hat A_S}{\partial t}\right)_H$.
 
 \medskip  
 
@@ -2374,8 +2375,8 @@ $\bullet$ (33) Central Potentials\index{Central Potentials}:
 
 $\psi(r, \theta, \phi)$ = $\frac{u(r)}{r}$ $Y_{\ell m}(\theta, \phi)$,  
 
-$ (- {\frac{\hbar^2}{2m}}$ $ \frac{d^2}{dr^2}$ + V(r) + $\frac{\hbar^2 \ell (\ell + 1)} {2mr^2}) u(r) $ = u(r), u(r) 
-$\approx$ $r^{\ell + 1}$, as r $\longrightarrow$ 0.  
+$\left(-\frac{\hbar^2}{2m}\frac{d^2}{dr^2}+V(r)+\frac{\hbar^2\ell(\ell+1)}{2mr^2}\right)u(r)=Eu(r),
+\quad u(r)\approx r^{\ell+1}\ \text{as }r\longrightarrow0$.
 
 \medskip
 
@@ -2410,18 +2411,21 @@ $\mid \mathbf n \rangle$ $\equiv$ $\mid \mathbf n ; + \rangle$,
 
  $\langle \mathbf n \mid  \hat{\mathbf S} \mid \mathbf n \rangle$ = $\frac{\hbar}{2} \mathbf n$,  
 
-$\mid \mathbf n; _ \rangle$ = $\cos \frac{\theta}{2} \mid + \rangle + \sin \frac{\theta}{2} \mathbf{e}^{\mathbf{i} 
-\theta} \mid - \rangle$, 
+$\mid \mathbf n;+ \rangle
+=\cos\frac{\theta}{2}\mid+\rangle
++e^{i\phi}\sin\frac{\theta}{2}\mid-\rangle$,
 
-$\mid \mathbf n; - \rangle$ = $- \sin \frac{\theta}{2} \mathbf{e}^- {\mathbf{i} \theta} \mid + \rangle$ + $\cos 
-\frac{\theta}{2} \mid - \rangle$, 
+$\mid \mathbf n;- \rangle
+=-e^{-i\phi}\sin\frac{\theta}{2}\mid+\rangle
++\cos\frac{\theta}{2}\mid-\rangle$,
 
 $\hat{R_n} (\alpha)$ $\equiv$ $\exp(- \frac{i}{\hbar} \alpha \hat{S_n})$, 
 
-$\hat{R_n} (\alpha) \mid \mathbf n' \rangle$ = $\mid n'' \rangle$, with $ \mathbf n''$ = $\mathcal{R_\mathbf n} 
-(\alpha) \mathbf n'$ 
+$\hat R_{\mathbf n}(\alpha)\lvert\mathbf n'\rangle=\lvert\mathbf n''\rangle$,
+with $\mathbf n''=\mathcal R_{\mathbf n}(\alpha)\mathbf n'$.
 
-$\hat{R_n}(\alpha) \hat{\mathbf S} \hat{R_n}(\alpha)$ = ${\mathcal{R}}$ ($\alpha$) $\hat{\mathbf{S}}$ 
+$\hat R_{\mathbf n}(\alpha)\hat{\mathbf S}\hat R_{\mathbf n}^{\dagger}(\alpha)
+=\mathcal R_{\mathbf n}(\alpha)\hat{\mathbf S}$.
 
 \medskip
 
@@ -2453,8 +2457,9 @@ $[\hat{\mathbf J^2}, \hat{\mathbf J_\pm}]$ = 0,
 $\hat{\mathbf J^2}$ = $\hat{\mathbf J_+} \hat{\mathbf J_-}$ + $\hat{\mathbf J^2_z}$ - $\hbar$ $\hat{\mathbf J_z}$ = 
 $\hat{\mathbf J_-} \hat{\mathbf J_+}$ + $\hat{\mathbf J^2_z}$ + $\hbar$ $\hat{\mathbf J_z}$.  
 
-$\hat{\mathbf J^2} |{\mathbf {jm}} \rangle$ = $\hbar^2 \mathbf j(\mathbf j + 1) | \mathbf {jm} \rangle$ = $ \hbar 
-\mathbf m | \mathbf {jm} \rangle$,  
+$\hat{\mathbf J}^{\,2}|\mathbf{j m}\rangle
+=\hbar^2\mathbf j(\mathbf j+1)|\mathbf{j m}\rangle,\qquad
+\hat J_z|\mathbf{j m}\rangle=\hbar\mathbf m|\mathbf{j m}\rangle$,
 
 $\mathbf m$ = $ - \mathbf j,...,\mathbf j$  
 
@@ -2890,8 +2895,8 @@ $\omega_{21} = (E_2 - E_1)/\hbar$. This is the Mechanism behind Quantum Beats, a
 
 Stationary, and Static aren't the same! 
 
-In general, $\Psi(x,t)$ = $\sum_{n = 1}^\infty$ $C_n$ $\Psi(x,t)$ = $\sum_{n = 1}^\infty$ $\psi(x) e^{\frac{i 
-E}{\hbar}t}$, with Constant ($C_n$ = $a_n + i b_n$). The Evolution of the Wave-Function is Linear, and 
+In general, $\Psi(x,t)=\sum_{n=1}^{\infty}C_n\psi_n(x)e^{-iE_nt/\hbar}$,
+with constant coefficients $C_n=a_n+i b_n$. The Evolution of the Wave-Function is Linear, and
 \emph{Collapses}, when there's a Measurement.  
 
 At $t = 0$, the \emph{Initial-state}\index{Initial-state}, $\psi(x,0)$ = $\sum_{n = 1}^\infty$ $C_n$ $\psi_{n} (x)$.  
@@ -4562,9 +4567,10 @@ $\psi(x,t)$ = $e^{(ikx - i\omega t)}$; we then differentiate this function to ob
 Energy, and Momentum operator, using the Chain rule...and applying Planck's rule\index{Planck's rule}(multiplying by 
 i$\hbar$).  
 
-$i \hbar \frac{\partial}{\partial t} \psi(x,t)$ = $i \omega e^{(ikx - i \omega t)}$ = $i \omega \psi(x,t)$, seeing the 
-eigenfunction on the left side of the equation(taking the derivative), and the resulting Constant eigenvalue on the 
-right hand side of the equation. 
+$i\hbar\frac{\partial}{\partial t}\psi(x,t)
+=\hbar\omega\,e^{i(kx-\omega t)}
+=\hbar\omega\,\psi(x,t)$,
+as the plane wave is an energy eigenfunction.
 
 \medskip 
 
@@ -4759,8 +4765,10 @@ Time evolution Hamiltonian operator\index{Time evolution Hamiltonian operator} \
 Time evolution Hamiltonian operator}, form a complete basis $\rightarrow$  
 
 \begin{equation}
-i \frac{d}{dt} \mid \psi \rangle(t) = i \frac{d}{dt} \hat U (t) \mid \psi (0) \rangle = \hat H \hat U(t) \mid \psi(0) 
-\rangle = \hat H \mid \psi (t) \rangle
+i\hbar\frac{d}{dt}\lvert\psi(t)\rangle
+=i\hbar\frac{d\hat U(t)}{dt}\lvert\psi(0)\rangle
+=\hat H\hat U(t)\lvert\psi(0)\rangle
+=\hat H\lvert\psi(t)\rangle
 \end{equation}
 \noindent
 
@@ -4838,7 +4846,7 @@ E_1 = \frac{- \hbar^2}{2m_e a^2_B}
 
 Relativistic velocity of the Electron $\rightarrow$  
 
- v = $\sqrt{\frac{2E_1}{m_e}}$ = $\frac{\hbar}{m_e a_B}$ = $\frac{e^2}{4 \pi \epsilon_0 \hbar}$ = $\alpha$c 
+ v = $\sqrt{\frac{-2E_1}{m_e}}$ = $\frac{\hbar}{m_e a_B}$ = $\frac{e^2}{4 \pi \epsilon_0 \hbar}$ = $\alpha c$
 
 Velocity-operator\index{Velocity-operator} $\langle \hat{v} \rangle$ $\rightarrow$ 
 
@@ -5914,9 +5922,8 @@ state(i), to the final state(f), is given by:
 P_{fi} = \left| - \frac{i}{\hbar} \int_{0}^t \langle \psi_f \mid \hat V (t^{\prime}) \mid \psi_i \rangle e^{i 
 \omega_{fi} (t^{\prime})} dt^{\prime} \right|^2
 \end{equation}
-Where $\hat V(t)$, is a time-dependent operator, and $\omega_{fi}$ = $\frac{E_f -  E_i}{\hbar}$ = $\frac{i}{\hbar}$ 
-$\left[\langle \psi_f \mid \hat H_0 \mid \psi_f \rangle - \langle \psi_i \mid \hat H_0 \mid \psi_i \rangle \right]$ = 
-Transition frequency. As a function of $\omega_{fi}$, the transition probability has a diffraction pattern.
+Where $\hat V(t)$ is a time-dependent operator, and the transition frequency is
+$\omega_{fi}=(E_f-E_i)/\hbar$.
 
 The Transition Probability of finding the System in a state $\mid \psi_f \rangle$, of Energy ($E_f$), is \emph{maximum 
 only when} $E_i$ = $E_f$, or $\omega_{fi} \simeq 0$. The central peak becomes narrower, and higher as time increases(A 
@@ -5962,7 +5969,10 @@ the rate of change ($\hat V$), and hence ($\hat H(t)$) is very small, then $\fra
 \emph{transition}. Approximation is applicable only for transitions between discrete states.
 So,
 \begin{equation}
-p_{fi} (t) = \frac{\Big| \langle \psi_f \mid \hat V (t) \mid \psi_i \rangle \Big|^2}{\hbar^2 \omega_{(fi)^2}}
+p_{fi}(t)
+=\frac{4\left|\langle\psi_f\mid\hat V\mid\psi_i\rangle\right|^2
+\sin^2(\omega_{fi}t/2)}
+{\hbar^2\omega_{fi}^2}.
 \end{equation}
 
 \chapter{Related Theorems}
@@ -9015,8 +9025,9 @@ Theory.
 Let the matrix (B) =  $\begin{pmatrix}0 \quad 1 \cr 0 \quad 0 \end{pmatrix}$, and [B(x) = $\lambda$(x)], is an 
 Eigenvalue problem.  \\
 
-Let (B - $\lambda$I = 0); So, the det(B -$\lambda$I) = $\begin{pmatrix} - \lambda \quad 0 \cr 0 \quad - \lambda 
-\end{pmatrix}$ = $\lambda^2$ = $0$; Making it the characteristic polynomial equation. This results to, $\lambda$ = $0$. 
+Let $B-\lambda I=0$. Then
+$B-\lambda I=\begin{pmatrix}-\lambda&1\cr0&-\lambda\end{pmatrix}$, and
+$\det(B-\lambda I)=\lambda^2=0$, so $\lambda=0$.
  \\
 
 For the Eigenvector, [B(x) = 0]. Its matrix becomes \ldots. $\begin{pmatrix}0 \quad 1 \cr 0 \quad 0 \end{pmatrix}$ 
@@ -9165,13 +9176,15 @@ nearly equal to the Electron mass $m_e$, so $\mu$ $\approx$ $m_e$ can be made.
 
 The hydrogenic radial wave-function is:
 
-$\phi$(r) = $R_{nl}$(r) = $N_{nl}$ $(\frac{2Zr}{na_0})^l$ $e^{\frac{-Zr}{na_0}}$ $\mathbf{\textbf{L}}^{2l + 1}_{n + l}$ 
-$(\frac{2Zr}{na_0})$, where   
+$\phi(r)=R_{nl}(r)=N_{nl}\left(\frac{2Zr}{na_0}\right)^l
+e^{-Zr/(na_0)}L^{2l+1}_{n-l-1}\left(\frac{2Zr}{na_0}\right)$, where
 
-$a_0$ = $\frac{\hbar^2}{m_e e^2}$, and $N_{nl}$ = $\left[\frac{4Z^3(n - l - 1)!}{n^4a^3_0[(n + l]!]^3} 
-\right]^\frac{1}{2}$, and 
-
-$L^{2l + 1}_{n + l}$ is an associated \emph{Laguerre polynomial}. The Quantum Numbers in this case have the values l = 
+$a_0=\frac{\hbar^2}{m_e e^2}$ and
+\[
+N_{nl}=\left[\left(\frac{2Z}{na_0}\right)^3
+\frac{(n-l-1)!}{2n(n+l)!}\right]^{1/2}.
+\]
+The Quantum Numbers in this case have the values l =
 0, 1, \ldots, n - 1, and n = 1, 2, \ldots, $\infty$.  
 
 Energy eigenvalues for the Hydrogen Atom are given by: $E_n$ = - $\frac{Z^2}{2n^2}$ $\frac{e^2}{a_0}$.  
@@ -9436,7 +9449,7 @@ the limit of the integrals (1).
         color=blue,
         domain=0:5,
         samples=100
-    ] {1 * exp(-10*(x-1)^2)};
+    ] {(1/sqrt(pi))*exp(-((x-1)/1)^2)};
     \addlegendentry{$f_1(t)$ (Area = 1)}
 
     % f_2(t): Narrower bump centered near 2, height = 2
@@ -9445,7 +9458,7 @@ the limit of the integrals (1).
         color=red,
         domain=0:5,
         samples=150
-    ] {2 * exp(-40*(x-2)^2)};
+    ] {(2/sqrt(pi))*exp(-(2*(x-2))^2)};
     \addlegendentry{$f_2(t)$ (Area = 1)}
 
     % f_3(t): Very narrow spike centered near 3, height = 4
@@ -9454,7 +9467,7 @@ the limit of the integrals (1).
         color=purple,
         domain=0:5,
         samples=200
-    ] {4 * exp(-160*(x-3)^2)};
+    ] {(4/sqrt(pi))*exp(-(4*(x-3))^2)};
     \addlegendentry{$f_3(t)$ (Area = 1)}
 
     % Pointwise Limit f(t) = 0: Drawn heavily on the x-axis
@@ -11930,7 +11943,7 @@ The Metropolis acceptance rule is
 $
 P(\text{accept})=
 \begin{cases}
-1, & \Delta f\le0,\$4pt]
+1, & \Delta f\le0,\\[4pt]
 \exp\!\left(-\dfrac{\Delta f}{T}\right), & \Delta f>0.
 \end{cases}
 $
@@ -11963,7 +11976,7 @@ double objective(const Vector& x) {
 
 \medskip
 
-The global minimum is then $(1,-2)$, with objective value $0$.
+The global minimum is $(0,0)$, with objective value $0$.
 
   \textbf{Tuning}
 
@@ -12191,8 +12204,9 @@ only on the Density:
 It follows that
 \begin{align}
 E_v[n]
-&=F[n]+\int v(\mathbf r)n(\mathbf r)\,d\mathbf r
-&\leq \langle\Psi_n|\hat H_v|\Psi_n\rangle
+&=\inf_{\Psi\to n}\langle\Psi|\hat H_v|\Psi\rangle
+\\
+&=F[n]+\int v(\mathbf r)n(\mathbf r)\,d\mathbf r.
 \end{align}
 for a minimizing choice in the constrained search, with the same
 statement understood using an infimum if a minimizer is not attained.
@@ -14621,7 +14635,8 @@ K(x,\mathrm dx')
 \]
 and it leaves the target distribution \(\pi\) invariant.
 
-The central update rule is $x_j^{(t)}$ $\approx$ $\pi$ $\left( x_j \vert x_{-j}^(t) \right)$, 
+The central update rule is $x_j^{(t)}\sim
+\pi\!\left(x_j\mid x_{-j}^{(t)}\right)$,
 where [$x_{-j}^{(t)}$] contains the newest values of coordinates before [j] and the previous values of coordinates 
 after [j].
 
@@ -18515,9 +18530,12 @@ $
 =
 \frac12\Psi^{\mathrm{A}}(0),
 \qquad
-\left.\frac{\partial\Psi^{\mathrm{S}}}{\partial r_{ij}}\right|_{r_{ij}=0}
+\left.
+\frac{\partial}{\partial r_{ij}}
+\left(\frac{\Psi^{\mathrm{S}}}{r_{ij}}\right)
+\right|_{r_{ij}=0}
 =
-\frac14\Psi^{\mathrm{S}}(0),
+\frac14\left.\frac{\Psi^{\mathrm{S}}}{r_{ij}}\right|_{r_{ij}=0},
 $
 
 and, for a cusp less reference determinant,
