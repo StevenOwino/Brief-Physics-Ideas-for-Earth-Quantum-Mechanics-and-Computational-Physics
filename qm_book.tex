@@ -1125,39 +1125,18 @@ and is realized only for very low temperature Kelvin scales, not for Classical c
 Light pulses have been slowed down, and even stored, in special media (slow light); the speed of light $c$ in vacuum is unchanged. 
 Beginning in 1972, John Clauser and collaborators tested Bell's inequalities, and found correlations that no local hidden-variable theory can reproduce. The idea of 
 measurement of the wave-function, with any apparatus(alters the azimuthal Quantum number/Angular Momentum of the 
-orbital plane. Measuring the component of angular momentum along a chosen axis can resolve a \(j\) multiplet into states with definite \(m_j\), where \(m_j=-j,-j+1,\ldots,j\). This gives \(2j+1\) possible projection values. The measurement may change the state, but it does not necessarily change \(j\). 
-
-\medskip
-
-Faraday’s law relates the circulation of the electric field around a closed curve \(C\) 
-to the rate of change of magnetic flux through a surface \(S\) bounded by \(C\):
-\[
- \oint_C \mathbf E\cdot d\boldsymbol{\ell}
- =
--\frac{d}{dt}\int_S \mathbf B\cdot \hat{\mathbf n}\,dS.
-\]
-In differential form, this is
- \[
- \nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}.
- \]
- Thus, a time-varying magnetic field is associated with a circulating electric field; 
-The electric field is not generally constant. For example, the field
-\[
- \mathbf B(\mathbf r,t)=\langle tx,ty,-2tz\rangle
- \]
-is divergence-free, since \(\nabla\cdot\mathbf B=0\). 
-Its time derivative is \(\partial\mathbf B/\partial t=\langle x,y,-2z\rangle\), 
-so Faraday’s law requires \(\nabla\times\mathbf E=\langle -x,-y,2z\rangle\). 
-The surface and line integrals in Faraday’s law are integrals of the field dotted with the relevant direction elements;
- they are not generally equal in the form \(\iint_S\mathbf F\,dS=\int_C\mathbf F\,dt\).
-
-In Quantum Mechanics, the \(z\)-component of angular momentum has eigenvalues \(L_z=m\hbar\).
- A measurement yields a particular value with probability \(1\) only if the system is already in the corresponding \(L_z\) eigenstate;
-Otherwise, the possible outcomes have probabilities determined by the state. 
-The Stern–Gerlach experiment with silver atoms demonstrates the splitting of a beam into two components 
-associated with the two possible projections of the atoms’ spin along the measurement axis. 
-In the double-slit experiment, the detection pattern builds up an interference intensity distribution when the paths are not distinguished. 
-Schrödinger’s equation describes the evolution of a Quantum State. 
+orbital plane - resulting to a breakup of Eigenvalues into a one-dimensional unitary representation cylindrical 
+symmetry of 2j + 1, from spherical symmetry of j. Considering Faraday's Law, knowing the Fourier 
+transform, invoke a linear, and orthogonal transformation of Stokes' theorem, generalizing how the Electric Field 
+remains Constant, the Magnetic Field too (curl$\mathbf E$) = - ($\frac{\partial \mathbf B}{\partial t}$), with $\iint_s 
+\mathbf F dS$ = $\int_c \mathbf F dt$, where (C) is a closed curve, and $\mathbf F$ is a Vector Field defined in 
+$\mathbb C$. It can be calculated, by making the Electric Field Constant, and varying the Magnetic Field e.g.
+$\mathbf B(t)$ = $\langle tx, ty, -2tz \rangle$, $0<t<\infty$. Note that in general, the z component of Angular 
+Momentum is $\hbar$m, with probability 1, and (m) is the state of the Magnetic Quantum number.
+This analysis is fiducial, and is based on the Theory of Complex Numbers, Maxwell's equations, Fourier transform, 
+homogeneous linear differential equations, the double-slit experiment(the results on the screen is a transmitted split 
+beam intensity profile), Stern-Gerlach experiment(a beam of Silver atoms splits into two, showing the quantization of the Spin Magnetic moment), and 
+Schr\"odinger's equation.
 
 \begin{tikzpicture}[
   >=Stealth,
@@ -1191,21 +1170,13 @@ Schrödinger’s equation describes the evolution of a Quantum State.
 
 \medskip
 
-Some physical quantities have no directly visible source; they are abstract concepts represented by Mathematical models. 
-Force, momentum, energy, mass, work, acceleration, length, time, and velocity are defined and measured operationally.
- Their measured values have uncertainty, and models may be approximate, but the quantities themselves are not all merely approximations.
-
-In Quantum Mechanics, the probability distributions of observables describe the possible outcomes of measurements. 
-A state assigns distributions to observables, while the Schrödinger equation describes how the state—and therefore those
- distributions—evolves over time. Joint probability distributions apply only to observables that can be jointly measured,
- such as compatible observables.
-
-Our descriptions of motion also depend on the reference frame. 
-Earth-centered and Sun-centered coordinate systems can both describe the motions of celestial bodies, 
-although the equations are generally simpler in an appropriate near-inertial frame.
-
-A stationary quantum state is not necessarily static: its wavefunction can change by an overall phase,
- while its probability density and the probabilities of measurements of time-independent observables remain constant.
+There are no visible sources of some forms though,
+they're(strange, and arbitrary) schematic representation of Physical ideas(Force, Momentum, Energy,
+Mass, Work, Acceleration. Length Of Interval, Time, and Velocity)...which are all approximations!
+The simultaneous probability distributions of various observables,
+given differential equations, which may be integrated, show how these observables change in time.
+Keep in mind, we've evolved from thinking the Earth was static, with the Sun revolving around it, to the opposite picture; 
+both are descriptions in different reference frames. (A Stationary state is \textbf{NOT} static: it's only its \emph{probabilities} that don't change!!)
 
 \begin{figure}
 \begin{center}
@@ -1227,38 +1198,30 @@ A stationary quantum state is not necessarily static: its wavefunction can chang
 \caption{Vector pointing towards the Sun}
 \end{figure}
 
-\subsection{Some Conceptual Frameworks; \texttt{An example of names in color are some Nobel prize recipients, and nominees.}}
+
+\subsection{Some Conceptual Frameworks: 50-year confidentiality period; \texttt{An example of names in color 
+		are some Nobel prize recipients, and nominees.}}
 
 $\bullet$ Copenhagen interpretation(s) - $\color{blue}{\text{Bohr, Heisenberg, Pauli}}$,  
 Peierls, von Weizs$\ddot{a}$cker.
 
-$\bullet$ Non-local Hidden Variables - $\color{blue}{\text{de Broglie}}$, Bohm, Maudlin, Goldstein, Hardy.
-
-$\bullet$ Convivial Solipsism - Zwirn  
-
-$\bullet$ Modal Interpretations - Kochen, Dieks, van Fraassen, Bub, Sipe.  
+$\bullet$ Non-local Hidden Variables - $\color{blue}{\text{de Broglie}}$, Bohm.
 
 $\bullet$ Consciousness-induced Collapse - $\color{blue}{\text{Wigner}}$, von Neumann, $\color{blue}{\text{Josephson}}$.
 
-$\bullet$ Objective Collapse Models - Ghirardi-Rimini-Weber, Pearl, $\color{blue}{\text{Penrose}}$, Tumulka.
+$\bullet$ Black-hole formation is a robust prediction of general relativity - $\color{blue}{\text{Penrose}}$.
 
-$\bullet$ Consistent/Decoherent Histories - Griffiths, Omn$\acute{e}$s, $\color{blue}{\text{Gell-Mann}}$, Hartle.
+$\bullet$ Theory and classification of elementary particles - $\color{blue}{\text{Gell-Mann}}$, Hartle.
 
-$\bullet$ Super-determinism - $\color{blue}{\text{t'Hooft}}$
-                                                
-$\bullet$ Rational Interpretations(LQG) - Rovelli (emph{ Approximates the curvature of Space, using the geometry of a 
-Tetrahedron}) 
-                                                
-$\bullet$ Ensemble Interpretations - Ballentine, $\color{blue}{\text{Einstein}}$
-                                                
+$\bullet$ Elucidating the Quantum structure of electroweak interactions- $\color{blue}{\text{t'Hooft}}$
+
+$\bullet$ Discovery of the law of the photoelectric effect. - $\color{blue}{\text{Einstein}}$
+
 $\bullet$ Informational Interpretation - $\color{blue}{\text{Zellinger}}$
-                                                
-$\bullet$ Many-Worlds Interpretation - Everett, Hawking
-
 
 \begin{remark}
 
-$\mathbf{\textbf{Required reading:}}$
+$\mathbf{textbf{Required reading:}}$
 
 $\bullet$ Spectrum of the harmonic oscillator 
   
@@ -12352,7 +12315,7 @@ and minimizing it.
 For large $\ell$, accumulated numerical error prevents accurate inward integration all the way to extremely small radii.
  We introduce a method tailored to second-order equations, without a first-derivative term.  
 
-Numerov's method\index{Numerov's method} is designed for equations of the form  $x^n$ = f(t)x + q(t), 
+Numerov's method\index{Numerov's method} is designed for equations of the form  $x''$ = f(t)x + q(t), 
 and achieves high accuracy using a three-point recurrence by expanding the series solution one step forward and one 
 step backward. 
 
@@ -17435,7 +17398,7 @@ A cluster\index{cluster} is a connected set of open vertices. Two open vertices 
 same cluster\index{cluster} if there is a path between them consisting entirely of open
 vertices.
 
-For the hexagonal Lattice, critical Site Percolation\index{Percolation} occurs at
+For Site Percolation\index{Percolation} on the triangular Lattice (equivalently, coloring the hexagons of a hexagonal tiling), the critical probability is
 \[
 p_c=\frac12.
 \]
@@ -17553,10 +17516,10 @@ Percolation\index{Percolation} can be defined on any graph \(G=(V,E)\). Given \(
 form the random subgraph \(G_p\) by retaining each edge independently with
 probability \(p\).
 
-For a finite graph with \(n\) vertices and bounded maximum degree \(d\), the
+For a finite graph with \(n\) vertices and maximum degree \(d\), the
 subcritical regime occurs for
 \[
-p=\frac{1-\varepsilon}{d},
+p=\frac{1-\varepsilon}{d-1},
 \qquad
 \varepsilon>0.
 \]
@@ -17564,10 +17527,11 @@ In this regime, the largest component is typically of order \(O(\log n)\).
 
 In the supercritical regime,
 \[
-p=\frac{1+\varepsilon}{d},
+p=\frac{1+\varepsilon}{d-1},
 \]
-a giant component emerges, while all remaining components are typically of order
-\(O(\log n)\). [64]
+a giant component emerges for expander-like graphs, such as random \(d\)-regular graphs
+(not for every bounded-degree graph: a long path never has one), while all remaining components
+are typically of order \(O(\log n)\). [64]
 
 This is analogous to the phase transition in the Erd\H{o}s--R\'enyi random
 graph \(G(n,p)\).
@@ -18970,23 +18934,14 @@ supported-element data,
 such as its basis sets, or pseudopotentials. Radial spacing, $R_{\max}$, Energy Mesh, and Density Mixing are numerical, 
 or Convergence settings.
 
-The limitation of the Periodic Table (specifically in the context of Nuclear Physics, and the Hartree-Fock-Bogoliubov,
- or similar mean-field calculations used to map the "nuclear landscape") is typically the \textbf{Energy 
-Mesh\index{Energy Mesh}}.
-
-While the other factors mentioned are critical parameters for the Convergence, and Accuracy of a specific calculation, 
-the Energy Mesh determines the resolution, and stability of the \emph{quasiparticle Spectrum}. If the Mesh is too 
-coarse, 
-the model cannot accurately capture the shell effects, and pairing correlations necessary to determine the drip lines, 
-and \emph{Stability of Isotopes}, which are the primary constraints, when attempting to complete a theoretical Periodic 
-Table of Nuclei.
+In nuclear mean-field calculations (e.g., Hartree-Fock-Bogoliubov) used to map the "nuclear landscape", no single one of these settings is the limitation either: the extent of the table is set by nuclear stability (the drip lines), and by the model's treatment of shell effects and pairing, while the mesh, basis, and mixing settings only control the numerical accuracy.
 
 \begin{table}[h]
 \centering
 \begin{tabular}{|l|p{8cm}|}
 \hline
 \textbf{Parameter} & \textbf{Impact as a Limitation} \\ \hline
-Energy Mesh & The primary limitation; determines the resolution of the quasiparticle spectrum. 
+Energy Mesh & A numerical setting; determines the resolution of the quasiparticle spectrum. 
 A coarse mesh leads to numerical instability and inaccurate shell effects. \\ \hline
 Radial Spacing & Affects the spatial accuracy of the wave functions, particularly for halo nuclei with extended 
 distributions. \\ \hline
@@ -19707,7 +19662,7 @@ V_{\mathrm H}(r)
 \]
 
 The equation above is positive, because it represents repulsion between Electrons.
-In Atomic Units, where \(e=\varepsilon_0=1\) under the usual Coulomb-unit convention,
+In Atomic Units, where \(e=4\pi\varepsilon_0=1\) (so that \(e^2/\varepsilon_0=4\pi\)),
 
 \[
 V_{\mathrm H}(r)
