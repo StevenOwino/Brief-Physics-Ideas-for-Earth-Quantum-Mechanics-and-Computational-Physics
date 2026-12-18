@@ -1,3 +1,5 @@
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -678,65 +680,15 @@ NOTE: $\frac{\hbar}{i}$ = -i$\hbar$ (Multiplying by -i is the same as dividing b
 
 \medskip
 
-(e) $\int (a_0 x^4 + 4a_1 x^3 + 6a_2 x^2 + 4a_3 x + a_4)^{- \frac{1}{2}}$ dx $\rightarrow$ NO ANTIDERIVATIVE.
+(e) $\int (a_0 x^4 + 4a_1 x^3 + 6a_2 x^2 + 4a_3 x + a_4)^{- \frac{1}{2}}$ dx $\rightarrow$ NO ELEMENTARY ANTIDERIVATIVE (for a quartic with distinct roots). It is an \textbf{elliptic integral} of the first kind: a suitable substitution (Legendre or Weierstrass reduction) brings it to the incomplete elliptic integral $F(\varphi,k)=\int_0^{\varphi}\frac{d\theta}{\sqrt{1-k^2\sin^2\theta}}$, e.g. $\int_0^{x}\frac{dt}{\sqrt{(1-t^2)(1-k^2t^2)}} = F(\arcsin x,\,k)$. If the quartic has a repeated root, the integral is elementary.
 
-PS: Many functions don't have anti-derivatives. The above example is a "purple fluorescence hair dye, it's BOGUS! -- 
+PS: Many functions don't have \emph{elementary} anti-derivatives (they are defined by new special functions instead). The above example is a "purple fluorescence hair dye, it's BOGUS! -- 
 E.T.Jaynes"
 
 \medskip
 
 (f) $\int_{\theta=0}^{2 \pi}$ $\int_{\phi=0}^{\frac{\pi}{3}}$ $\int_{\rho=1}^{2 \cos \phi}$ $p^2 \sin \phi$ d$\rho$ 
 d$\phi$ d$\theta$ = $\frac{11 \pi}{12}$
-
-To solve the triple integral, we evaluate it step-by-step from the innermost integral outward.
-
-1. Inner integral (with respect to $\rho$):
-
-$\int_{1}^{2 \cos \phi} \rho^2 \sin \phi \, d\rho = \sin \phi \left[ \frac{\rho^3}{3} \right]_{1}^{2 \cos \phi} = \frac{\sin \phi}{3} (8 \cos^3 \phi - 1)$
-
-Distributing the $\sin \phi$, we get:
-$\frac{8}{3} \cos^3 \phi \sin \phi - \frac{1}{3} \sin \phi$
-
-\medskip
-
-2. Middle integral (with respect to $\phi$):
-
-We integrate the result from the first step from $0$ to $\pi/3$:
-
-$\int_{0}^{\pi/3} \left( \frac{8}{3} \cos^3 \phi \sin \phi - \frac{1}{3} \sin \phi \right) d\phi$
-
-For the first term, use substitution $u = \cos \phi$, $du = -\sin \phi \, d\phi$. When $\phi=0, u=1$; when $\phi=\pi/3, u=1/2$.
-
-$\int \frac{8}{3} \cos^3 \phi \sin \phi \, d\phi = -\frac{8}{3} \int u^3 \, du = -\frac{8}{3} \left( \frac{u^4}{4} \right) = -\frac{2}{3} \cos^4 \phi$
-
-Evaluating the whole expression from $0$ to $\pi/3$:
-
-$\left[ -\frac{2}{3} \cos^4 \phi + \frac{1}{3} \cos \phi \right]_{0}^{\pi/3}$
-
-Substitute $\phi = \pi/3$ ($\cos(\pi/3) = 1/2$):
-
-$\left( -\frac{2}{3}(\frac{1}{16}) + \frac{1}{3}(\frac{1}{2}) \right) = -\frac{1}{24} + \frac{1}{6} = \frac{-1 + 4}{24} = \frac{3}{24} = \frac{1}{8}$
-
-Substitute $\phi = 0$ ($\cos(0) = 1$):
-
-$\left( -\frac{2}{3}(1) + \frac{1}{3}(1) \right) = -\frac{1}{3}$
-
-Subtract the lower limit from the upper limit:
-
-$\frac{1}{8} - (-\frac{1}{3}) = \frac{1}{8} + \frac{1}{3} = \frac{3 + 8}{24} = \frac{11}{24}$
-
-\medskip
-
-3. Outer integral (with respect to $\theta$):
-
-$\int_{0}^{2\pi} \frac{11}{24} \, d\theta = \frac{11}{24} \cdot [ \theta ]_{0}^{2\pi} = \frac{11}{24} \cdot 2\pi = \frac{11\pi}{12}$
-
-
-\medskip
-
-\textbf{Final Answer}:
-
-$\frac{11\pi}{12}$
 
 \medskip
 
@@ -965,12 +917,12 @@ to the Time-Dependent Schr\"odinger Equation $\longrightarrow$
 
 $\bullet$ Integral form, time-dependent $\longrightarrow$
 \begin{equation}
-\psi(x,t) = \int \mathbf K[x,t:q_0,t_0]\psi(q_0,t_0)dx_0, \mathbf{\textbf{where K is the kernel or propagator}}.
+\psi(x,t) = \int \mathbf K[x,t:q_0,t_0]\psi(q_0,t_0)\,dq_0, \mathbf{\textbf{where K is the kernel or propagator}}.
 \end{equation}
 
 Schr\"odinger Time Independent Equation
 \begin{equation}
-\boxed{E \psi_0 (x) = - \frac{\hbar^2}{2m} \frac{\partial^2 \psi}{\partial x^2}  + V \psi_0 (x)}
+\boxed{E \psi (x) = - \frac{\hbar^2}{2m} \frac{d^2 \psi}{d x^2}  + V \psi (x)}
 \end{equation}
 
 
@@ -1010,15 +962,15 @@ $\implies$
 
 Angular-Momentum\index{Angular-Momentum} \text{identity/Discrete orientation, with 
 Quantum-number}\index{Quantum-number}.
-\quad (In units of $\frac{\hbar}{2\pi}$).
+\quad (In units of $\hbar$).
   
-A(t) = $e^{+ \frac{iHt}{h}} \mathbf {A}e^{- \frac{iHt}{h}}$
+A(t) = $e^{+ \frac{iHt}{\hbar}} \mathbf {A}e^{- \frac{iHt}{\hbar}}$
   
 $\hat{\mathbf{H}}$ = $p \hat q - \mathbf L$
  
 ct' = $ \gamma(ct - \beta x)$
  
-E = $ ( \mathbf {p^2} c^2 + m^2 c^2)^ \frac{1}{2}$
+E = $ ( \mathbf {p^2} c^2 + m^2 c^4)^ \frac{1}{2}$
 
 $ \mathbf E$ = -$ \frac{\mathbf {\dot A}}{c} - \nabla \varphi$
  
@@ -1433,7 +1385,7 @@ $\hat H_{eff}$ = $\begin{pmatrix}0 & \Omega \cr \Omega & \vartriangle - i \frac{
 dissipating via spontaneous emission, during "measurement", included in the dynamics(A Quantum trajectory is NOT 
 reversible).
 Note that $[\hat H_{eff}, \hat H^\dagger_{eff}]$ $\neq$ 0,
-this Hamiltonian also generates a non-unitary dynamics $e^{- i \hbar_{eff}(t)}$ $\neq$ $e^{i \hat H^\dagger_{eff}(t)}$
+this Hamiltonian also generates a non-unitary dynamics: since $\hat H_{eff} \neq \hat H^\dagger_{eff}$, $(e^{- i \hat H_{eff} t/\hbar})^\dagger = e^{i \hat H^\dagger_{eff} t/\hbar} \neq (e^{- i \hat H_{eff} t/\hbar})^{-1}$
 
 Measurement--of--a--state\index{Measurement--of--a--state}(indicates a loss of Energy) $\longrightarrow$
 \begin{equation}
@@ -1490,11 +1442,11 @@ For j,k,l $\in$ {1,2,3} $\text{we define}$ $\epsilon_{j,k,l}$ $\text{by the form
 \right.
 \end{equation}
 
-e.g $epsilon_{3,2,1}$ = -1 and $epsilon _{2,1,2}$ = 0.  
+e.g $\epsilon_{3,2,1}$ = -1 and $\epsilon_{2,1,2}$ = 0.  
 
 The commutation relations for the basis ${F_1,F_2,F_3}$ for SO(3) may be written(using the summation convention!) as:
 
-$[F_j,F_k]$ = $epsilon_{j,k,l}F_l$  
+$[F_j,F_k]$ = $\epsilon_{j,k,l}F_l$  
 
 i.e. if we take j=1 and k=2, then the sum on $ell$ gives a nonzero value only when $ell$ = 3, and we recover the 
 relation $[F_1,F_2]$ = $F_3$  
@@ -1622,8 +1574,8 @@ stable innermost orbit/lowest Energy state(most negative), and cannot fall into 
 
 Equilibrium Position $\longrightarrow$ An Electron in a stable innermost orbit/lowest Energy state(most negative), and 
 cannot fall into the nucleus.
-(Its positive definite at its local minimum, hence its Energy is $\frac{\hbar \omega}{2 \pi}$ at 0). The equality 
-$\frac{\hbar \omega}{2 \pi}$ is the Minimum Energy. $\psi_0$(x) = $(2 \pi \sigma^2)^{- \frac{1}{4}}$ $e^{- \frac{x^2}{4 
+(Its positive definite at its local minimum, hence its Energy is $\frac{\hbar \omega}{2}$ at 0). The equality 
+$\frac{\hbar \omega}{2}$ is the Minimum Energy. $\psi_0$(x) = $(2 \pi \sigma^2)^{- \frac{1}{4}}$ $e^{- \frac{x^2}{4 
 \sigma^2}}$, with $\sigma^2$ = $\frac{\hbar}{2m \omega}$, and E = $\frac{\hbar \omega}{2}$. 
  
 Pauli-exclusion-principle\index{Pauli-exclusion-principle} $\longrightarrow$ No two or more Electrons in an 
@@ -1727,7 +1679,7 @@ Collision-broadening\index{Collision-broadening} $\longrightarrow$ Distortion of
 smearing the spectral line. 
  
 See Eq. \eqref{eq:adjoint-action} \quad \textcolor{blue}{Inner-product}\index{Inner-product} $\longrightarrow$ <A|B> = 
-$\frac{1}{2}tr(A,B^\dagger)$ 
+$\frac{1}{2}\mathrm{tr}(A^\dagger B)$ 
 
 A matrix changes  a derivative, so A = $frac{d}{dt}$. To find the transpose of this (A) we need to define
 the Inner Product between two functions x(t) and y(t). 
@@ -1799,7 +1751,7 @@ $\hat {a}^\dagger$ = ${\sqrt \frac{m \omega}{2 \hbar}}$ $\left( \hat x - \frac{i
 $\hat N$ = $\hat {a}^\dagger \hat a$ = $\frac{m \omega}{2 \hbar}$ $\left(\hat x - \frac{i}{m \omega} \hat p \right)$ $ 
 \left( \hat x + \frac{i}{m \omega} \hat p \right)$  
  
-Flux-quantum\index{Flux-quantum}(a dimensionless quantity) $\longrightarrow$ $\Phi$ = $\frac{\hbar}{2e}$, where 2e is 
+Flux-quantum\index{Flux-quantum}(units of Weber) $\longrightarrow$ $\Phi_0$ = $\frac{h}{2e}$, where 2e is 
 the Charge of the Electron(Cooper pairs). 
      
 Von Neumann-equation\index{Von Neumann-equation} $\longrightarrow$ $\partial_t$ $\rho(t)$ = $- {\frac{i}{\hbar}}$ 
@@ -1991,7 +1943,7 @@ $\bullet$  (1) Relativity: Relates momentum (p) and Energy (E) to an objects' re
 \medskip
 
  p = mv$\gamma$, E = $\gamma$ m $c^2$, $E^2$ = $p^2$ * $c^2$ + $m^2$ $c^4$, $\gamma$ = 
-$\frac{1}{\sqrt1 - \beta^2}$,
+$\frac{1}{\sqrt{1 - \beta^2}}$,
 $\beta$ = $\frac{v}{c}$  
 
 \medskip
@@ -2008,7 +1960,7 @@ Compton:  The wavelength shift depends on the scattering angle, and the particle
 
 \medskip
 
-$\lambda_C$ = $\frac{2 \pi h}{mc}(1 - \cos \theta)$,  
+$\Delta \lambda$ = $\frac{h}{mc}(1 - \cos \theta)$ = $\lambda_C (1 - \cos \theta)$, where $\lambda_C$ = $\frac{h}{mc}$ is the Compton wavelength.  
 
 \noindent
 $\hat{p}$ = $\frac{h}{i}$ $\frac{\partial}{\partial x}$,  
@@ -2037,7 +1989,7 @@ They preserve its total probability (Parseval's Theorem),
 
 \medskip
 
-$\psi x$ = $\frac{1}{\sqrt2 \pi}$ $\int{dk}$ $\phi$ (k) $e^{ikx}$, $\Phi (k)$ = $\frac{1}{\sqrt2\pi}$ $\int{dx}$ $\Psi$ 
+$\psi x$ = $\frac{1}{\sqrt{2 \pi}}$ $\int{dk}$ $\phi$ (k) $e^{ikx}$, $\Phi (k)$ = $\frac{1}{\sqrt{2 \pi}}$ $\int{dx}$ $\Psi$ 
 (x) $e^{-ikx}$, 
 $\int${dx}| $\Psi (x) |^2$ = $\int {dk}$ | $\Phi k |^2$. 
 $\frac{1}{2\pi}$ $\int_ {-\infty}^{\infty}$ $e^{ikx}{dx}$ = $\delta(k)$, 
@@ -2163,7 +2115,7 @@ $e^A Be^{-A}$ = B + [A,B], if  [A,[A,B]] = 0,
 
 $[B,e^A]$ = [$B,A]e^A$, if [ [A,[A,B]] = 0, 
  
-$e^{A + B}$ = $e^A e^B e^{-\frac{1}{2}|A,B|}$ = $e^B e^A e^{\frac{1}{2}[A,B]}$ if [[A,B],A] = [[A,B],B] = 0.
+$e^{A + B}$ = $e^A e^B e^{-\frac{1}{2}[A,B]}$ = $e^B e^A e^{\frac{1}{2}[A,B]}$ if [[A,B],A] = [[A,B],B] = 0.
 
 \medskip 
 
@@ -2178,7 +2130,7 @@ $\bullet$ (15) Index-Manipulation\index{Index-Manipulation}:
 $\mathbf a \cdot \mathbf b$ = $a_i b_i$,  
 $\delta_{ij} B_j$ = $B_i$, $\delta_{ii}$ = 3, 
 ${(\mathbf a \times \mathbf b)}_i$ = $\epsilon_{ijk} \mathbf a_j \mathbf b_k$, $\epsilon$ 123 = 1  
-$\epsilon_{ijk} \epsilon_{ipq}$ = $\delta_{jp} \delta_{kq}$ - $\delta_{jp} \delta_{kp}$,
+$\epsilon_{ijk} \epsilon_{ipq}$ = $\delta_{jp} \delta_{kq}$ - $\delta_{jq} \delta_{kp}$,
 \begin{equation}
 \epsilon_{ijk} \epsilon_{ijq} = 2 \delta_{kq}
 \end{equation}
@@ -2354,7 +2306,7 @@ $ \hat{\mathbf N} \varphi_n$ = $n \varphi_n$,
 
 $\langle \varphi{m}, \varphi{n} \rangle$ = $\delta_{mn}$, 
 
-$\hat{a}^\dagger \varphi_n$ = $\sqrt{n + 1} \varphi_n + 1$,  
+$\hat{a}^\dagger \varphi_n$ = $\sqrt{n + 1} \varphi_{n + 1}$,  
 
 $\hat{a} \varphi_n$ = $\sqrt{n} \varphi_{n - 1}$, 
 
@@ -2408,13 +2360,13 @@ r^2}$ $\frac{\hat L^2} {\hbar^2}$,
 $\hat{L}^2$ = $- \hbar^2$ $(\frac{\partial^2}{\partial \theta^2}$ + $\cot$ $\theta$ $\frac{\partial}{\partial \theta}$ 
 + $\frac{1}{\sin^2 \theta}$ $\frac{\partial^2}{\partial \phi^2})$,  
 
-$\hat{L}_z$ = $\frac{\hbar}{\mathbb i}$ $\frac{\partial}{\partial \theta}$,  
+$\hat{L}_z$ = $\frac{\hbar}{\mathbb i}$ $\frac{\partial}{\partial \phi}$,  
 
 $\hat{L}_\pm$ = $\hbar e^{\pm i \phi}$ $(\pm\frac{\partial}{\partial \theta}$ + i $\cot \theta$ 
-$\frac{\partial}{\partial \theta})$.  
+$\frac{\partial}{\partial \phi})$.  
 
 $Y_{\ell m}$ $(\theta, \phi)$ = $\langle \theta \phi$ $\mid$  ${\ell m}$ $\rangle$ = $Y_{\ell m}$ $(\Omega)$ $\equiv$ 
-$\mathcal N_{\ell m}$ $P^m_\ell$ $(\cos$ $\theta)$ $e^{i m \theta}$.  
+$\mathcal N_{\ell m}$ $P^m_\ell$ $(\cos$ $\theta)$ $e^{i m \phi}$.  
 
 $L_z Y_{\ell m}$ = $\hbar$ $\mathbf m$ $\mathbf Y_{\ell m}$, 
 
@@ -3645,7 +3597,7 @@ state, and its Energy is given by:
 \begin{equation}
 E_n = \hbar \omega (n + \frac{1}{2})
 \end{equation}
-$\therefore$ $(\vartriangle x)^2_n$ = $L^2_0$ $(n + \frac{1}{2})$ $\approx$ $L_0 \sqrt{n}$, comparable to the amplitude 
+$\therefore$ $(\vartriangle x)^2_n$ = $L^2_0$ $(n + \frac{1}{2})$, i.e. $\vartriangle x_n$ = $L_0 \sqrt{n + \frac{1}{2}}$ $\approx$ $L_0 \sqrt{n}$, comparable to the amplitude 
 of the Classical oscillation of a particle with Energy $\hbar \omega n$. Only for the ground state $\phi_0$, does the 
 product of uncertainties saturate the lower bound given by the Heisenberg uncertainty inequality:
 \begin{equation} \label{eq:Heisenberg uncertainty inequality}
@@ -4122,7 +4074,7 @@ $\sum_{k=0}^\infty$ $\frac{ ({-i} * {\frac{\theta}{2} * {X} )^k}} {k!}$
 
 $\bullet$ Airy equation $\longrightarrow$ $\frac{d^2 \psi} {dU^2}$ - $u \psi (u) = 0$  
 
-$\bullet$ Jacobi identity $\longrightarrow$ $[X,[Y,Z]] + [Y,[X,Z]] + [Z, [X,Y]] = 0$  
+$\bullet$ Jacobi identity $\longrightarrow$ $[X,[Y,Z]] + [Y,[Z,X]] + [Z, [X,Y]] = 0$  
 
 $\bullet$ Stokes theorem(Line-Integrals\index{Line-Integrals})  
 
@@ -4163,7 +4115,7 @@ $\bullet$ Rayleigh formula $\longrightarrow$
 
 Wien's formula $\longrightarrow$ 
 
-$\frac{A \nu^3 e^{-b \nu}}{T \vartriangle \nu}$, where A and b are Constants(does not fit experimental facts for small 
+$A \nu^3 e^{-b \nu / T} \vartriangle \nu$, where A and b are Constants(does not fit experimental facts for small 
 $\frac{ \nu}{T}$, although it avoids the paradox of infinite total Energy.  
 
 
@@ -4235,7 +4187,7 @@ $\omega_j$ = $\left( \omega - \frac{\delta}{2} \right) j$ + $\frac{\delta}{2} j^
 
 $\bullet$ Pure Density operator, and state\index{state} $\longrightarrow$ 
 \begin{equation}
-\mathbf{tr} \rho^2 = tr \rho = \mathbf{1} ; \frac{1}{N} < \mathbf{tr} \rho < \mathbf{1}
+\mathbf{tr} \rho^2 = \mathbf{tr} \rho = \mathbf{1} \text{ (pure)}; \quad \frac{1}{N} \leq \mathbf{tr} \rho^2 \leq \mathbf{1}
 \end{equation}
 
 $\rightarrow$  
@@ -4285,7 +4237,7 @@ Q4. Particle in a Box Energies $\longrightarrow$
 
 $E_n$ = $\frac{n^2 \pi^2 \hbar^2}{{2m}{L^2}}$, n = 1,2,3,..  
     
-$\bullet$ $\hbar$: reduced Planck's Constant($\frac{\hbar}{2 \pi}$) [$\text{h is the Planck's Constant}$].  
+$\bullet$ $\hbar$: reduced Planck's Constant($\frac{h}{2 \pi}$) [$\text{h is the Planck's Constant}$].  
   
 $\bullet$ i: Imaginary Unit/Lateral--Unit\index{Lateral--Unit}  
       
@@ -4691,17 +4643,17 @@ Each discrete signal becomes a vector component with (N) components.
 
 $E_K \cdot E_k$ = $\sum_{j=0}^{N-1} \overline{E_{kj}} \cdot E_{sj}$ = 
 
-$\frac{1}{N}$ $\sum_{j=0}^{N-1}$ $e^\frac{-2 Pi i kj}{N}$ $\cdot$ $e^\frac{2 Pi sj}{N}$ = $\frac{1}{N}$ 
-$\sum_{j=0}^{N-1}$ $\left(e^\frac{2 Pi i(s-k)}{N} \right)^j$ 
+$\frac{1}{N}$ $\sum_{j=0}^{N-1}$ $e^\frac{-2 \pi i kj}{N}$ $\cdot$ $e^\frac{2 \pi i sj}{N}$ = $\frac{1}{N}$ 
+$\sum_{j=0}^{N-1}$ $\left(e^\frac{2 \pi i(s-k)}{N} \right)^j$ 
 
-= $\frac{1}{N}$ $\frac{\left(e^{2 \pi \imath(s-k)} - 1 \right)}{\left(\frac{e^{2 \pi \imath(s-k)}}{N} - 1 \right)}$ =
+= $\frac{1}{N}$ $\frac{\left(e^{2 \pi \imath(s-k)} - 1 \right)}{\left(e^{\frac{2 \pi \imath(s-k)}{N}} - 1 \right)}$ =
 $\left\{
 \begin{array}{ll}
 0 
 1  
 \end{array}  
 \right\}$  
-\ldots (Recall the Geometric Series $1 + a + a^2 +a^{N-1}$ = $\frac{a^{N} - 1}{a - 1}$ if a $\neq$ 1.) 
+\ldots (Recall the Geometric Series $1 + a + a^2 + \ldots + a^{N-1}$ = $\frac{a^{N} - 1}{a - 1}$ if a $\neq$ 1.) 
 
 Note that $C_k$ = $<E_k \mid f>$ = $\sum_{j = 0}^{N-1}$ $\overline {E_{kj}}$ $f_{j}$, where N is the  number of 
 samples.  
@@ -4782,8 +4734,8 @@ For a complete derivation, see Dynkin's analysis of Lie groups, and
 
 Perturbed-System\index{Perturbed-System} $\rightarrow$  
 
-$\hat H$ = $\frac{\hat p^2}{2m}$ + $\frac{1}{2} m^2 \omega^2 x^2$ - $\frac{\lambda}{2} x^2$,
-with an exact solution of E $\approx$ $\frac{\hbar}{2}$ - $\frac{\hbar \lambda}{4m \omega}$ 
+$\hat H$ = $\frac{\hat p^2}{2m}$ + $\frac{1}{2} m \omega^2 x^2$ - $\frac{\lambda}{2} x^2$,
+with an exact solution of E $\approx$ $\frac{\hbar \omega}{2}$ - $\frac{\hbar \lambda}{4m \omega}$ 
 
 \medskip 
 
@@ -5877,7 +5829,7 @@ where $\mathbf{q} = \mathbf{k}_i - \mathbf{k}_f$ is the Momentum Transfer.
   @{}>{\bfseries}p{2.6cm}@{\hspace{0.5em}}X@{}
 }
 Unitarity:           & $\sum_f |S_{fi}|^2 = 1$, ensuring probability conservation. \\
-Time Reversal:       & If the system is time-reversal invariant, $S_{fi} = S_{if}^*$. \\
+Time Reversal:       & If the system is time-reversal invariant, $S_{fi} = S_{\tilde i \tilde f}$ (the time-reversed states; $S_{fi} = S_{if}$ for spinless particles). \\
 Energy Conservation: & $S_{fi}$ is nonzero only if $E_i = E_f$. \\
 Cross Section:       & The differential cross section $\frac{d\sigma}{d\Omega}$ is directly proportional to 
 $|T_{fi}|^2$. \\
@@ -8996,7 +8948,7 @@ by exploiting Josephson junctions(A
 Transmon device for Quantum Computation)). 
 
 Referring to Euler-Lagrange equation, Electrons of superconducting Energy devices comes in pairs($\Phi_0$ = 
-$\frac{\hbar}{2e}$), known as \emph{COOPER PAIRS}. This represents the fundamental Constants(Planck's Constant, and the 
+$\frac{h}{2e}$), known as \emph{COOPER PAIRS}. This represents the fundamental Constants(Planck's Constant, and the 
 Charge of the Electron).  
 
 %Proceeding to the Classical Legendre tranform(H = Q$\dot{\Phi}$ - $\mathcal{L}$ = $\frac{c \Phi^2}{2}$ - $\frac{I_0 
@@ -9105,10 +9057,10 @@ An [m by n] matrix, with $\mathbb{R}$ Eigenvalues, and \textbf{linear independen
 If [A S = S $\Lambda$], [A = S $\Lambda$ $S^{-1}$], and hence [$\Lambda$ = $S^{-1}$ A S], then $\Lambda$, is the 
 diagonal matrix.  
 
-Let $\lambda_1$ = $a + b$. Then the Eigenvector is normalized as: $x_1$ = $\frac{1}{\sqrt(2)}$ $\begin{pmatrix}1 \cr 1 
+Let $\lambda_1$ = $a + b$. Then the Eigenvector is normalized as: $x_1$ = $\frac{1}{\sqrt{2}}$ $\begin{pmatrix}1 \cr 1 
 \end{pmatrix}$; \\
 
-feyn$\lambda_2$ = $a - b$, $x_2$ = $\frac{1}{srt{2}}$ $\begin{pmatrix}1 \cr -1 \end{pmatrix}$. So, the matrix S 
+feyn$\lambda_2$ = $a - b$, $x_2$ = $\frac{1}{\sqrt{2}}$ $\begin{pmatrix}1 \cr -1 \end{pmatrix}$. So, the matrix S 
 =$\frac{1}{\sqrt{2}}$ $\begin{pmatrix}1\quad 1 \cr 1 \quad -1 \end{pmatrix}$, and $\Lambda$ = $S^{-1}$ A S, hence 
 \textbf{orthonormal}. \\
 
@@ -9156,11 +9108,11 @@ $(f,z_{k})$
 
 \section{Hermite Polynomials}
 
-A polynomial multiplying $e^{\frac{(-u)^2}{2}}$ could be a solution of a differential equation. The solution could take 
-the form $\psi$(u) = h(u)$e^{\frac{(-u)^2}{{2}}}$, where h(u) is a polynomial in (u). 
+A polynomial multiplying $e^{-\frac{u^2}{2}}$ could be a solution of a differential equation. The solution could take 
+the form $\psi$(u) = h(u)$e^{-\frac{u^2}{2}}$, where h(u) is a polynomial in (u). 
 
 An Energy parameter $\epsilon$, takes special values. Any function $\phi$(u) can be written as some other function, 
-times $e^{\frac{(-u)^(2)}{2}}$; if h(u), then we've found $\phi$(u), leading to a second-order linear differential 
+times $e^{-\frac{u^2}{2}}$; if h(u), then we've found $\phi$(u), leading to a second-order linear differential 
 equation for h(u):The polynomial solutions $h_n(u)$ is normalized with a specific choice of the
 leading coefficient, and satisfy a differential equation. The first few Hermite polynomials are:  
 
@@ -9234,7 +9186,7 @@ $(\frac{2Zr}{na_0})$, where
 $a_0$ = $\frac{\hbar^2}{m_e e^2}$, and $N_{nl}$ = $\left[\frac{4Z^3(n - l - 1)!}{n^4a^3_0[(n + l]!]^3} 
 \right]^\frac{1}{2}$, and 
 
-$L^{2l + 1}_{n + !}$ is an associated \emph{Laguerre polynomial}. The Quantum Numbers in this case have the values l = 
+$L^{2l + 1}_{n + l}$ is an associated \emph{Laguerre polynomial}. The Quantum Numbers in this case have the values l = 
 0, 1, \ldots, n - 1, and n = 1, 2, \ldots, $\infty$.  
 
 Energy eigenvalues for the Hydrogen Atom are given by: $E_n$ = - $\frac{Z^2}{2n^2}$ $\frac{e^2}{a_0}$.  
@@ -18917,7 +18869,7 @@ The transition rates may be chosen as
 W(\sigma\to\sigma')
 =
 \nu
-\exp[-\beta_{\alpha}\Delta E]_{+},
+\exp\!\left(-\beta_{\alpha}[\Delta E]_{+}\right),
 \]
 where \(\alpha=e,o\) depends on the sublattice being updated, and
 \[
