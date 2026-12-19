@@ -399,11 +399,8 @@ DP@rint:#1\endcsname\relax\phantom
     %\vfill % Pushes the remaining text/publisher info to the bottom
     %{\large S\\ 2026}  %Publisher Name\\ Year
     %\clearpage
-    These notes were typeset using \LaTeX{}
-    \date{May, 18, 2026}
-    %\version{1.0}
-    \bioinfo{Bio}{https://github.com/StevenOwino}
-    \extrainfo{}
+    These notes were typeset using \LaTeX{}\\
+    May 18, 2026
 \end{titlepage}
 %\makecoverpage % This prints the cover with the equation
 
@@ -414,7 +411,6 @@ DP@rint:#1\endcsname\relax\phantom
 %\hypertarget{toc}{}
 
 %\setcounter{page}{1}
-\maketitle
 
 %\thispagestyle{empty}
 %\clearpage
@@ -425,7 +421,7 @@ DP@rint:#1\endcsname\relax\phantom
 %\pagenumbering{arabic}
 
 %\frontmatter
-%\tableofcontents
+\tableofcontents
 
 %Table of Contents
 %Redefine headings for table of contents and index
@@ -490,7 +486,7 @@ This exposition is relying on an understanding of the following Principles:
  Poisson Brackets, Jacobi Identity, Summation/Product Laws, Constraint Equations,
  Gauge Transformation(Corresponding to the same state), Heaviside Units,
  Maxwell Theory(Illustration of the general ideas of constraints), Fermi's Theory,
- Schr\"odinger Equation($i \hbar \frac{d \psi}{dt} H^\prime \psi$,
+ Schr\"odinger Equation(\(i\hbar\,\frac{\partial\psi}{\partial t}=H^\prime\psi\)),
  Wave Function, Scalar/Vector/Tensor/Spinor Fields, Curvilinear/Flat coordinates, Energy Density, 
 Commutation and Ordering Factors, Electrodynamics, and ReNormalization Group.
 
@@ -1023,8 +1019,10 @@ continuous on H $\odot$ H' (with the set of all finite sums($\sum_{1}^n$ ($x_k$ 
 
 Feynman Path-Integral\index{Path-Integral} $\longrightarrow$
 \begin{equation}
-e^{- \frac{i t \hat {H}}{\hbar}} \psi (X_0) = C \int_{\text{paths with} \\ X(0)=X_0} exp\left\{ 
-\frac{i}{\hbar}(x(\cdot),0,t) \right\} \psi(x(t)) Dx
+e^{- \frac{i t \hat {H}}{\hbar}} \psi(x_0)
+= C \int_{x(0)=x_0} \exp\left\{
+\frac{i}{\hbar}S[x(\cdot)]
+\right\} \psi(x(t))\,\mathcal{D}x
 \end{equation}
  
 Gauge-transformation $\longrightarrow$
@@ -1914,7 +1912,7 @@ $\mathbf{\textbf{A few Constants:}}$
 $\hbar$*c $\simeq$197.327 MeV $ \cdot$ fm  
 
 Coupling/Fine structure Constant\index{Coupling/Fine structure Constant} $\alpha$ $\rightarrow$ $\frac{e^2}{4 \pi 
-\epsilon_0 \hbar c}$ $\simeq$ $\frac{1}{137.036}$, $m_e$ $c^2$ $\simeq$ 0.511 MeV, $m_p$ $c^2$ $\simeq$ 9.38 MeV.
+\epsilon_0 \hbar c}$ $\simeq$ $\frac{1}{137.036}$, $m_e$ $c^2$ $\simeq$ 0.511 MeV, $m_p$ $c^2$ $\simeq$ 938 MeV.
 Described as deviations in the Electron Spin/removal of Energy degeneracy of the orbital quantum number $\ell$:
 E = $E_{n,\ell}$[Energy shifts, and splitting of spectral lines]. 
 
@@ -4860,7 +4858,8 @@ P\mathbf{\textbf{(b,c)}}$
 
 Klein-Gordon equation $\rightarrow$ 
 
-$\frac{1}{c^2}$ $\frac{\partial^2}{\partial t^2}$ - $\nabla^2$ +  $ ( {\frac{m_e c}{\hbar}})^2$] $\psi$ = 0  
+$\left[\frac{1}{c^2}\frac{\partial^2}{\partial t^2}-\nabla^2+
+\left(\frac{m_e c}{\hbar}\right)^2\right]\psi=0$
     
 Note that $\partial^\mu \partial_\mu = \frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2$ (signature $(+,-,-,-)$): one upper and one lower index are contracted. The matching-index-height 
 rule\index{matching-index-height rule} is satisfied.  
@@ -5411,7 +5410,7 @@ $ Y_\ell^m(\theta, \phi) = \sqrt{\frac{(2\ell+1)}{4\pi} \frac{(\ell-m)!}{(\ell+m
 Where:  
   $\ell$ is the \textbf{Orbital Quantum Number} ($\ell = 0, 1, 2, \dots$).  
   $m$ is the \textbf{Magnetic Quantum Number} ($m = -\ell, -\ell+1, \dots, 0, \dots, \ell-1, \ell$).  
-  $P_\ell^m(\cos \theta)$ are the \textbf{Associated Legendre Polynomials}. See (\pageref{ssec:Legendre Polynomials}).  
+  $P_\ell^m(\cos \theta)$ are the \textbf{Associated Legendre Polynomials}. See (\pageref{Legendre Polynomials}).
 
 
 
@@ -6613,9 +6612,9 @@ on the Boundary term $F$.
 
 \chapter{Time-Dependent Problems}
 
-There's no possible state with E = 0, as illustrated by Figure \ref{fig:Ground state search.png}; Thus, it is 
-convenient to adopt Periodic Boundary Conditions\index{Periodic Boundary Conditions}, which require that the 
-Wave-Function is unaffected by a translation of any of the Three Cartesian Coordinates.  
+For a free-particle Hamiltonian on a finite periodic domain, the ground state has \(E=0\) in the absence of an
+energy offset. In a confined or otherwise bounded problem the spectrum and boundary conditions determine whether
+a zero-energy state is allowed; one therefore cannot make the claim that no state can have \(E=0\) in general.
 
 Depending on the context (Physics, Mathematics, or Engineering), "Time-Dependent Problems" refers to Systems where the 
 state Variables change over Time, governed by Differential Equations.  
