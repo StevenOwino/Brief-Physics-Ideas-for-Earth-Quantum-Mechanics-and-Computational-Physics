@@ -382,6 +382,49 @@ DP@rint:#1\endcsname\relax\phantom
 \pagenumbering{arabic}
 
 %\setlength{\emergencystretch}{2em}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TABLE OF CONTENTS SPACING
+%% Each level's number column starts where its parent's title starts, wrapped
+%% titles hang under their own first word, and page numbers get a fixed column.
+%% Tweak the lengths below if you want it tighter or looser.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newlength{\tocchapnum} \setlength{\tocchapnum}{2.4em} % "43"      width of chapter-number column
+\newlength{\tocsecind}  \setlength{\tocsecind}{2.4em}  % section number starts under chapter title
+\newlength{\tocsecnum}  \setlength{\tocsecnum}{3.2em}  % "43.12"    width of section-number column
+\newlength{\tocsubind}  \setlength{\tocsubind}{5.6em}  % subsection number starts under section title
+\newlength{\tocsubnum}  \setlength{\tocsubnum}{4.2em}  % "43.12.10" width of subsection-number column
+\newlength{\tocparind}  \setlength{\tocparind}{\tocsubind}\addtolength{\tocparind}{\tocsubnum} % \paragraph number starts under subsection title
+\newlength{\tocparnum}  \setlength{\tocparnum}{5.4em}  % "22.0.0.0.10" width of paragraph-number column
+
+\newcommand*\toc@numberline[1]{\hb@xt@\@tempdima{#1\hfil}}
+\newcommand*\toc@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \addvspace{0.9em \@plus 0.2em}%
+    \begingroup\bfseries\emergencystretch=4em
+      \@dottedtocline{0}{0em}{\tocchapnum}{#1}{#2}%
+    \endgroup
+    \penalty\@highpenalty
+  \fi}
+\newcommand*\toc@section{\emergencystretch=4em \@dottedtocline{1}{\tocsecind}{\tocsecnum}}
+\newcommand*\toc@subsection{\emergencystretch=4em \@dottedtocline{2}{\tocsubind}{\tocsubnum}}
+\newcommand*\toc@subsubsection{\emergencystretch=4em \@dottedtocline{3}{\tocparind}{\tocparnum}}
+\newcommand*\toc@paragraph{\emergencystretch=4em \@dottedtocline{4}{\tocparind}{\tocparnum}}
+
+\AtBeginDocument{%
+  \renewcommand*\@pnumwidth{2.4em}% room for 4-digit page numbers
+  \renewcommand*\@tocrmarg{3.4em}% wrapped titles stop before the page-number column
+  \renewcommand*\@dotsep{2.2}%    leader dots, a bit tighter than the default 4.5
+  \let\numberline\toc@numberline
+  \let\l@chapter\toc@chapter
+  \let\l@section\toc@section
+  \let\l@subsection\toc@subsection
+  \let\l@subsubsection\toc@subsubsection
+  \let\l@paragraph\toc@paragraph
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \begin{document}
 \let\cleardoublepage\clearpage
 \begin{titlepage}
@@ -552,6 +595,60 @@ Gravity, and High Energy Physics.
 \emph{Suggested reading approach:} Begin with the topic or question that interests you most, follow the relevant
 equations and references, and move back and forth between sections as needed. The author recommends not reading
 this text linearly.
+
+\medskip
+\noindent\textbf{What this text covers.}
+The notes are organized in two parts. \emph{Part I, Theory} builds the subject
+from the ground up. It opens with units and constants, the motivation for
+quantum mechanics, and a glossary of the equations, terms and physical ideas
+used throughout, together with a historical timeline of the quantization of
+light. It then develops the standard machinery: stationary states, special
+potentials (the infinite and finite square wells, barriers and tunneling),
+the decay of states (including beta decay and neutrino mixing and
+oscillations), the magnetic dipole moment of the electron, the energy of a
+recoil nucleus, and the simple harmonic oscillator with its ladder operators,
+coherent states and thermal behavior. Angular momentum, spin and spherical
+harmonics follow, along with a short chapter on the Atiyah--Singer index
+theorem and the holomorphic Euler characteristic, which is where the preface's
+remark on spin is made precise.
+
+The later theory chapters turn to interactions and applications:
+Raman scattering and the absorption of radiation in a bound system, the Born
+approximation, S-matrix elements, energy transitions and time-dependent
+perturbations, and allowed energies in materials at finite temperature.
+A collection of named results (Bloch, Stone--von Neumann, Wigner--Eckart,
+the virial, optical, Wick, Parseval and Noether theorems, among others) is
+gathered in one chapter for quick reference. The Aharonov--Bohm effect, path
+integrals in quantum field theory, and a self-contained chapter on quantum
+chaos (spectral statistics, the Gutzwiller trace formula, scars, the kicked
+rotor, the Loschmidt echo) carry the discussion toward field theory and
+semiclassical physics. Worked problems (estimating Planck's constant,
+Lagrange multipliers, Gauss' law, Green's functions, symmetry breaking) and an
+appendix of mathematical tools (matrices, Hermite, Laguerre and Legendre
+polynomials, Fourier's theorem, residues and the Runge--Lenz vector, the
+canonical commutation relations, and charge, parity and time reversal) close
+the first part.
+
+\emph{Part II, Computational Physics} is hands-on, with C++ and Python code
+available from the repository named at the start of that part. It covers
+numerical work on the Mandelbrot set, the generalized eigenvalue problem,
+spherical Bessel functions and the radial Schr\"odinger equation for hydrogenic
+atoms and neutron bound states, the Numerov algorithm, and a treatment of
+numerical error. It also covers simulated annealing, density functional
+theory (including the relation to Kohn--Sham), Monte Carlo and Markov-chain
+methods, the Ising and Potts models, lattice gases, percolation, Langevin
+dynamics and stochastic differential equations, Bayesian parameter
+estimation, statistical ensembles and thermodynamics, the Kato and Jastrow cusp
+conditions, automatic windowing for autocorrelation times, and molecular
+dynamics. A second appendix (a Dirac-equation solver and the Poisson equation)
+and short case studies (the double pendulum, the damped oscillator, cubic
+splines, and the Millikan oil-drop experiment) finish the book.
+
+\emph{A note on scope.} As stated above, this is a reference sheet and not a
+textbook. Derivations are often condensed, historical figures are named
+without being treated fully, and citations to the original papers are
+omitted. The chapters are largely self-contained, so they can be read out of
+order, starting with whatever topic interests you most.
 
 \chapter{Why Quantum Mechanics?}
 
@@ -1094,7 +1191,7 @@ z^2}$
 \subsection{Structure Of The Text}
 
 \begin{lstlisting}
-The content in this text is based on spaced structuring, and iterative deepening.
+The content in the text is based on spaced structuring, and iterative deepening.
 \end{lstlisting}
 
 I would like to appreciate \LaTeX{} ,  and
