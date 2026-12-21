@@ -4406,8 +4406,8 @@ Q7. Commutator and Uncertainty
                                                                                                 
  General relation:
  
-       $\vartriangle \mathbf A \vartriangle \mathbf B$ $\geq$ $\frac{1}{2}$ $\mid \langle [ \mathbf A, \mathbf B] 
-\rangle \mid$ 
+       $\vartriangle \mathbf A \vartriangle \mathbf B$ $\geq$ $\frac{1}{2}$ $\vert \langle [ \mathbf A, \mathbf B] 
+\rangle \vert$ 
   
  Substitute:
  
@@ -4441,7 +4441,7 @@ $\bullet$ Before measurement, we have superPosition
   
 $\bullet$ Measurement leads to a definite state  
 
-A collapse = Transition from probability to reality$\mathbb R$
+A collapse = Transition from probability to $\mathbb R$
 
 
 \paragraph{Additional Notes}
@@ -10440,153 +10440,6 @@ Python programming languages. All the relevant code of this material can be foun
 Matters of the sections can be computed, and constructed fast considerably. A background of any programming language shall 
 suffice.
 
-\section{GNU Compiler Collection(GCC) Compilation Time, and Runtime of a Compiled Program}
-
-\noindent
-
-This Paragraph explains how to measure \textbf{GCC’s Compilation Time} and, separately, the \textbf{Runtime of a 
-Compiled Program} on terminals.
-
-
-\lstset{
-  basicstyle=\ttfamily\small,
- breaklines=true,
- frame=single,
- columns=fullflexible,
- keepspaces=true
-}
-
-\subsection{What is being measured?}
-
-There are two different durations to consider:
-
-\begin{enumerate}
-  \item \textbf{Compilation time}: how long GCC takes to translate source
-        code into an executable.
-  \item \textbf{Program runtime}: how long the resulting executable takes
-        to run.
-\end{enumerate}
-
-These measurements should be performed separately. Timing the GCC command
-measures compilation; timing the executable measures the program's runtime.
-
-\subsection{Example source file}
-
-Save the following as \texttt{hello.c}:
-
-\begin{lstlisting}[language=C]
-#include <stdio.h>
-
-int main(void) {
-    puts("Hello, world!");
-    return 0;
-}
-\end{lstlisting}
-
-\subsection{Measure compilation time on Linux or macOS}
-
-\noindent
-
-Open a terminal, change to the directory containing \texttt{hello.c}, and run:
-
-\begin{lstlisting}
-time gcc hello.c -o hello
-\end{lstlisting}
-
-The \texttt{time} utility reports durations such as:
-
-\begin{lstlisting}
-real    0m0.120s
-user    0m0.080s
-sys     0m0.030s
-\end{lstlisting}
-
-The \texttt{real} value is elapsed wall-clock time. It is usually the most
-useful value when asking how long the command took from the user's
-perspective. The \texttt{user} and \texttt{sys} values report CPU time spent
-in user code and in the operating system, respectively.  
-
-To request a simple elapsed-time display in Bash, use:
-
-\begin{lstlisting}
-TIMEFORMAT='Elapsed: %3R seconds'
-time gcc hello.c -o hello
-\end{lstlisting}
-
-\subsection{Measure compilation time on Windows}
-
-\medskip
-
-In PowerShell, run:
-
-\begin{lstlisting}
-Measure-Command { gcc hello.c -o hello.exe }
-\end{lstlisting}
-
-PowerShell prints a time span with fields such as days, hours, minutes,
-seconds, and milliseconds. The \texttt{TotalSeconds} property gives the
-elapsed time in seconds:
-
-\begin{lstlisting}
-(Measure-Command { gcc hello.c -o hello.exe }).TotalSeconds
-\end{lstlisting}
-
-This assumes that GCC is installed and that \texttt{gcc} is available on
-the command search path.
-
-\subsection{Measure the compiled programs' runtime}
-
-Compilation creates an executable. Run and time that executable separately.
-
-On Linux:
-
-\begin{lstlisting}
-time ./hello
-\end{lstlisting}
-
-On macOS:
-
-\begin{lstlisting}
-time ./hello
-\end{lstlisting}
-
-On Windows PowerShell:
-
-\begin{lstlisting}
-Measure-Command { .\hello.exe }
-\end{lstlisting}
-
-These commands measure program execution, not GCC compilation.
-
-\subsection{A note on very short commands}
-
-\medskip
-
-A small compilation or program may finish too quickly for a single timing
-to be very informative. Repeat the operation several times and compare
-the results, or time a larger workload. Keep the test conditions similar:
-use the same source files, compiler options, machine, and background
-workload.  
-
-For a more stable estimate over \(n\) runs, let \(t_i\) be the elapsed time
-for run \(i\). The arithmetic mean is
-
-\[
-\bar{t} = \frac{1}{n}\sum_{i=1}^{n} t_i.
-\]
-
-Report the units and specify whether the measured quantity is compilation
-time or program runtime.
-
-\begin{itemize}
-  \item Linux/macOS compilation: \texttt{time gcc hello.c -o hello}
-  \item Windows PowerShell compilation:
-        \texttt{Measure-Command \{ gcc hello.c -o hello.exe \}}
-  \item Linux/macOS program runtime: \texttt{time ./hello}
-  \item Windows PowerShell program runtime:
-        \texttt{Measure-Command \{ .\textbackslash hello.exe \}}
-\end{itemize}
-
 \section{The Mandelbrot Set}
 
 \medskip
@@ -11523,7 +11376,7 @@ We then define a \emph{shooting residual} at the origin, locate bound-state ener
 and introduce \emph{Numerov's method}, which exploits the absence of a first-derivative term in the radial equation.
 (Assumes no such delta-function exists at $\Psi^{prime}$ (x = 0) = $0$) 
 
-We finally \emph{NORMALIZE}; see \pageref{ch:Special Potentials}; 
+We finally \emph{NORMALIZE}; see Page \pageref{ch:Special Potentials}; 
 The radial orbitals, 
 and construct a spherically averaged Density by filling each subshell with up to  $2(2 \ell + 1)$ Electrons.  
 
