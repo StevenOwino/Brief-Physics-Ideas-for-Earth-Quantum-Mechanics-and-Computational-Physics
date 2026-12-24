@@ -441,7 +441,7 @@ DP@rint:#1\endcsname\relax\phantom
     \includegraphics[width=12.0cm]{Hydrogen_Spectrum.pdf}
     %\vspace*{\fill}
     %\vspace*{1cm} % Adjust to push text down from the top
-    {\Huge \textbf{Brief Physics Ideas For Earth}}\\[2cm]
+    {\Huge \textbf{Brief Physics Consistent Ideas For Earth}}\\[2cm]
     {\Large OWINO STEVE}\\[0.5cm]
     %\vfill % Pushes the remaining text/publisher info to the bottom
     %{\large S\\ 2026}  %Publisher Name\\ Year
@@ -588,7 +588,7 @@ to carry over to QM(Quantum Mechanics)...this is one of the most striking featur
 the correspondence between observables, and one-parameter groups of symmetries. We hereby have a Mathematical model
 capable in principle, of supplying the answer to any Physical question we might ask. The fact that the eigenvalues 
 check with
-the observed spectrum of the Hydrogen Atom, when one takes $\hbar$ = $\frac{h}{2 \pi}$, which provides a 
+the observed spectrum of the Hydrogen Atom, when one takes $\mathbf K$ = $\frac{h}{2 \pi}$, which provides a 
 confirmation
 of the identity of $\hbar$, with $\frac{h}{2 \pi}$. Your objective, reader, is to show in theorems of analysis, 
 providing
@@ -753,7 +753,22 @@ regardless of the history of the Electron, prior to the first \emph{measurement}
 \item Classical vs. Quantum Oscillator
 \item Limitations of Nuclear Mean-Field Calculations for the Periodic Table
 \item Symptoms Inherent on the Periodic Table, and its limitation
-
+\item Accuracy of Stirling’s approximation
+\item Thermodynamic potentials, their variables and the conditions under which each is minimized at
+equilibrium.
+\item States of a periodic Ising chain
+\item Comparison of Ensembles(An isolated system, a system in thermal
+Equilibrium with a heat bath, a system in Thermal and Chemical Equilibrium
+with a reservoir)
+\item Ising model for binary Lattice data, and Potts model for categorical
+Lattice data
+\item Lattice gases, occupation-number versions of Lattice Spin models
+\item Length and time scales of a dilute gas
+\item Nitrogen at 300 K and 1 atm
+\item Percolation threshold
+\item Kinetic Monte Carlo "Advantages and Limitations"
+\item A non-Equilibrium steady state (NESS)
+\item Simulated Annealing, finding the global minimum of a function in C++
 \end{enumerate}
 
 \subsection{Diagnostic}
@@ -4104,7 +4119,6 @@ $\left\{
 \label{ch:spin}
 \RelatedChapters{Chapter~\ref{ch:angular-momentum} (angular momentum), Chapter~\ref{ch:magnetic-dipole} (magnetic dipole of the electron), Chapter~\ref{ch:Atiyah-Singer Index Theorem} (index theorem and the Dirac operator), Chapter~\ref{ch:appendix-part2} (Dirac-equation solver)}
 
-This is a property of the universe.  
 A two-particle wave-function is a difficult proPosition, calculated with $\hat H$, integrated on all dimensions of an 
 indistinguishable particle! See Eq.~ \eqref{eq:Hamiltonian}, and page (\pageref{ch:Atiyah-Singer Index Theorem}). 
 Electrons are confined, and DON'T interact.  
@@ -4171,7 +4185,7 @@ The concept of Spin is a one-to-one correlation, and precisely define Mathematic
 
 \section{Self-rotation of the Electron}
 
-Spin is an Abstract Property()Classically, it's a small Rigid Particle, Rotating about an Axis), exceeding the speed of 
+Spin is an Abstract Property(Classically, it's a small Rigid Particle, Rotating about an Axis), exceeding the speed of 
 light (C)).  
 
 The concept of the \textbf{Self-Rotation of the Electron} is the Classical Intuition used to explain \textbf{Electron 
@@ -6414,7 +6428,7 @@ Predictions}, remain Gauge Invariant.
 
 \chapter{Classical Mechanics and the Variational Principle}
 \label{ch:classical-mechanics}
-\RelatedChapters{Chapter~\ref{ch:path-integrals} (path integrals), Chapter~\ref{ch:qft-foundations} (field theory foundations), Chapter~\ref{ch:double-pendulum} (the double pendulum)}
+\RelatedChapters{Chapter~\ref{ch:path-integrals} (path integrals), Chapter~\ref{ch:qft-foundations} (field theory foundations), Chapter~\ref{ch:double-pendulum} (the double pendulum), Chapter~\ref{ch:kinetic-theory} (kinetic theory)}
 
 \section{Lagrangian Formalism and Stationary Action}
 \label{sec:Lagrangian Formalism and Stationary Action}
@@ -6983,7 +6997,7 @@ For $\psi^{*}$, \quad $\frac{\partial \mathscr{L}}{\partial \psi}$ - $\partial_\
 
 \chapter{Quantum Chaos}
 \label{ch:quantum-chaos}
-\RelatedChapters{Chapter~\ref{ch:part2-computational} (Part II: iterated maps and the Mandelbrot set), Chapter~\ref{ch:double-pendulum} (the double pendulum), Chapter~\ref{ch:statistical-physics} (statistical physics and ensembles)}
+\RelatedChapters{Chapter~\ref{ch:part2-computational} (Part II: iterated maps and the Mandelbrot set), Chapter~\ref{ch:double-pendulum} (the double pendulum), Chapter~\ref{ch:statistical-physics} (statistical physics and ensembles), Chapter~\ref{ch:kinetic-theory} (kinetic theory)}
 
 Classical chaos means that two trajectories that start almost on top of
 each other separate exponentially fast. The Schr\"odinger equation, by
@@ -9166,7 +9180,7 @@ quantization within a superconducting loop, cooled by liquid nitrogen at $77\,\m
 
 \chapter{Physical Ideas That Captivate}
 \label{ch:physical-ideas}
-\RelatedChapters{Chapter~\ref{ch:why-qm} (Why quantum mechanics), Chapter~\ref{ch:physics-of-the-universe} (physics of the universe)}
+\RelatedChapters{Chapter~\ref{ch:why-qm} (why quantum mechanics), Chapter~\ref{ch:physics-of-the-universe} (physics of the universe)}
 
 \section{Characteristics of describing Energy}
 \label{sec:Characteristics of describing Energy}
@@ -13269,7 +13283,7 @@ or Convergence settings.
 
 In nuclear mean-field calculations (e.g., Hartree-Fock-Bogoliubov) used to map the "nuclear landscape", no single one of these settings is the limitation either: the extent of the table is set by nuclear stability (the drip lines), and by the model's treatment of shell effects and pairing, while the mesh, basis, and mixing settings only control the numerical accuracy.
 
-\begin{table}[h]
+\begin{table}[htbbp]
 \centering
 \begin{tabular}{|l|p{8cm}|}
 \hline
@@ -13287,16 +13301,16 @@ shapes. \\ \hline
 \end{table}
 
 There is no single inherent “Periodic Table limitation”; these are \textbf{numerical or model limits}, 
-and the symptom usually identifies which one is active. Check them in this order
+and the symptom usually identifies which one is active. Check them in this order.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \begin{tabularx}{\linewidth}{|p{0.22\linewidth}|X|X|}
 \hline
 \textbf{Possible limitation} & \textbf{Typical symptom} & \textbf{How to test} \\
 \hline
 \textbf{Radial spacing \(dr\)} &
-Orbitals or densities change noticeably when the grid is refined; sharp near-nucleus features look poorly resolved. &
+Orbitals or densities change noticeably when the grid is refined; sharp near-nucleus features look inaccurately resolved. &
 Reduce \(dr\), keeping the radial extent fixed, and compare orbital energies and integrated Electron counts. \\
 \hline
 \textbf{Radial extent \(r_{\max}\)} &
@@ -13317,6 +13331,7 @@ SCF iterations oscillate, diverge, or stall, even though individual orbital solv
 Reduce the mixing fraction or use a more stable mixing method; monitor both Density and Energy changes per iteration. \\
 \hline
 \end{tabularx}
+\caption{Symptoms Inherent on the Periodic Table, and its limitation}
 \end{table}
 
 A decisive diagnosis requires Convergence tests: varying \textbf{one setting at a time}, and tracking total Electron 
@@ -13329,7 +13344,7 @@ and heavy elements may require \emph{Relativistic treatment}.
 
 \chapter{Statistical Physics}
 \label{ch:statistical-physics}
-\RelatedChapters{Chapter~\ref{ch:stat-stoch-methods} (stochastic methods), Chapter~\ref{ch:mc-lattice} (Monte Carlo of lattice systems), Chapter~\ref{ch:non-equilibrium} (non-equilibrium statistical mechanics), Section~\ref{sec:ising-methods} (Ising model by Monte Carlo), Chapter~\ref{ch:auto-windowing} (autocorrelation analysis), Chapter~\ref{ch:molecular-dynamics} (molecular dynamics), Chapter~\ref{ch:sho} (thermal oscillator), Chapter~\ref{ch:materials-temperature} (temperature in materials), Chapter~\ref{ch:quantum-chaos} (random-matrix ensembles)}
+\RelatedChapters{Chapter~\ref{ch:stat-stoch-methods} (stochastic methods), Chapter~\ref{ch:mc-lattice} (Monte Carlo of lattice systems), Chapter~\ref{ch:non-equilibrium} (non-equilibrium statistical mechanics), Section~\ref{sec:ising-methods} (Ising model by Monte Carlo), Chapter~\ref{ch:auto-windowing} (autocorrelation analysis), Chapter~\ref{ch:molecular-dynamics} (molecular dynamics), Chapter~\ref{ch:sho} (thermal oscillator), Chapter~\ref{ch:materials-temperature} (temperature in materials), Chapter~\ref{ch:quantum-chaos} (random-matrix ensembles), Chapter~\ref{ch:kinetic-theory} (kinetic theory)}
 
 \section{Statistical Ensembles and Thermodynamics}
 
@@ -13386,7 +13401,7 @@ S(E, V,N)
 =
 k_B\ln \Omega(E,V,N),
 \]
-where \(k_B\) is Boltzmann's Constant. [24][29]
+where \(k_B\) is Boltzmann's Constant.
 
 Temperature is defined Thermodynamically by
 \[
@@ -13551,7 +13566,7 @@ limit theorem.
   \item The formula is an \emph{asymptotic} series for $N\gg1$, not a
         convergent one. It fails at $N=0$, where $\ln0!=0$ but
         $N\ln N-N$ does not give $0$ without a limiting argument, and it
-        is poor for $N\lesssim10$.
+        is inaccurate for $N\lesssim10$.
   \item For non-integer arguments use $\Gamma(z+1)\simeq\sqrt{2\pi z}\,
         (z/\mathrm{e})^z$, valid for large $|z|$ away from the negative
         real axis.
@@ -13751,17 +13766,17 @@ the independent variable, and gives
   \mathrm{d}F=-S\,\mathrm{d}T-p\,\mathrm{d}V+\mu\,\mathrm{d}N,
   \label{eq:helmholtz-diff}
 \end{equation}
-so that $T$, $V$ and $N$ are the natural variables of $F$. Table~\ref{tab:potentials} lists the other thermodynamic potentials in the same way.
+so that $T$, $V$ and $N$ are the variables of $F$. Table~\ref{tab:potentials} lists the other thermodynamic potentials in the same way.
 
 \begin{table}[ht]
 \centering
-\caption{Thermodynamic potentials, their natural variables and the
+\caption{Thermodynamic potentials, their variables and the
 conditions under which each is minimized at equilibrium.}
 \label{tab:potentials}
 \small
 \begin{tabular}{@{}llll@{}}
 \toprule
-Potential & Natural variables & Differential & Minimal at fixed\\
+Potential & Variables & Differential & Minimal at fixed\\
 \midrule
 $U$ & $S,V,N$ & $T\mathrm{d}S-p\mathrm{d}V+\mu\mathrm{d}N$ & $S,V,N$ (energy)\\
 $F=U-TS$ & $T,V,N$ & $-S\mathrm{d}T-p\mathrm{d}V+\mu\mathrm{d}N$ & $T,V,N$\\
@@ -14227,7 +14242,7 @@ Grand canonical & \(\mu,V,T\) & \(E,N\) & \(\Omega(\mu,V,T)\) \\
 The microcanonical ensemble represents an isolated system; the canonical
 ensemble represents a system in thermal Equilibrium with a heat bath; and the
 grand canonical ensemble represents a system in thermal and Chemical Equilibrium
-with a reservoir. [28][29]
+with a reservoir.
 
 \section*{Thermodynamic Potentials}
 
@@ -14286,7 +14301,7 @@ F=-k_BT\ln Z,
 and all Equilibrium Thermodynamic quantities follow from derivatives of \(F\).
 In the Thermodynamic limit, where \(N\to\infty\) and \(V\to\infty\) with
 \(N/V\) fixed, the different ensembles often give equivalent predictions for
-bulk Thermodynamic quantities. [21][24]
+bulk Thermodynamic quantities.
 
 \newpage
 
@@ -14710,7 +14725,7 @@ z^{N(\eta)}.
 
 In graph-theoretic language, occupied sites form an independent set: no two
 occupied sites are adjacent. The hard-core Lattice gas is therefore equivalent
-to the independent-set model. [42]
+to the independent-set model.
 
 \section{Relation to the Ising Model}
 
@@ -14860,7 +14875,7 @@ such as temperature or Chemical Potential crosses a critical value.
 For Lattice gases\index{Lattice gases}, a common transition is between a low-Density gas phase and a
 high-Density liquid or ordered phase. For the hard-core Lattice gas, increasing
 the fugacity \(z\) increases the Density, and on certain Lattices the model can
-exhibit multiple extremal Gibbs measures at high activity. [42][47]
+exhibit multiple extremal Gibbs measures at high activity.
 
 \section*{Dynamical Lattice Gases}
 
@@ -14943,13 +14958,1038 @@ simple local structure makes them especially useful for studying how microscopic
 interaction rules produce macroscopic Thermodynamics, phase transitions, and
 fluid-like collective behavior.
 
-\newpage
+\chapter{Kinetic Theory of Gases}
+\label{ch:kinetic-theory}
+\RelatedChapters{Chapter~\ref{ch:statistical-physics} (ensembles, entropy and free energy), Chapter~\ref{ch:stat-stoch-methods} (Monte Carlo sampling), Chapter~\ref{ch:non-equilibrium} (non-equilibrium statistical mechanics), Chapter~\ref{ch:molecular-dynamics} (molecular dynamics), Chapter~\ref{ch:quantum-chaos} (Liouville measure, ergodicity and mixing), Chapter~\ref{ch:classical-mechanics} (Hamiltonian formalism)}
 
+Statistical mechanics (Chapter~\ref{ch:statistical-physics}) describes a gas
+in equilibrium. Kinetic theory asks a harder question: how does a gas of
+$N\sim10^{23}$ molecules, each obeying Hamilton's equations, \emph{reach}
+equilibrium, and how do the laws of viscosity, heat conduction and diffusion
+follow from molecular motion? The answer is built in three steps, each a
+different level of description.
 
+\begin{enumerate}
+  \item \textbf{Liouville's equation.} Exact and reversible, for the
+        probability density in the $6N$-dimensional phase space
+        (Section~\ref{sec:kt-liouville}).
+  \item \textbf{The BBGKY hierarchy.} Exact as well, but written for
+        distributions of one, two, three, $\dots$ molecules. It does not
+        close by itself (Section~\ref{sec:kt-bbgky}).
+  \item \textbf{The Boltzmann equation.} An approximate closure for a dilute
+        gas, valid when collisions are rare, binary and uncorrelated before
+        they occur. It is irreversible and leads to the H-theorem, to
+        Maxwell's distribution and, by moments, to hydrodynamics
+        (Sections~\ref{sec:kt-boltzmann}--\ref{sec:kt-transport}).
+\end{enumerate}
+
+Table~\ref{tab:kt-scales} lists the length scales that make the last step
+possible.
+
+\begin{table}[htbp]
+\centering
+\caption{Length and time scales of a dilute gas. The Boltzmann equation
+needs $\tau_c\ll\tau_x$, that is $nd^3\ll1$.}
+\label{tab:kt-scales}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Scale & Symbol & Typical value (air, 1~atm, 300~K)\\
+\midrule
+molecular diameter & $d$ & $0.4$~nm\\
+mean spacing & $n^{-1/3}$ & $3$~nm\\
+mean free path & $\lambda$ & $70$~nm\\
+collision duration & $\tau_c\sim d/\bar v$ & $10^{-12}$~s\\
+mean free time & $\tau_x=\lambda/\bar v$ & $10^{-10}$~s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ratio $\mathrm{Kn}=\lambda/L$ of the mean free path to the size $L$ of the
+container or flow is the \emph{Knudsen number}. By convention, $\mathrm{Kn}<0.01$
+is the continuum regime described by the Navier--Stokes equations,
+$0.01<\mathrm{Kn}<0.1$ is slip flow, $0.1<\mathrm{Kn}<10$ is the transition
+regime, and $\mathrm{Kn}>10$ is free molecular flow. The Boltzmann equation
+covers all of them.
+
+% ---------------------------------------------------------------------
+\section{Phase Space and Liouville's Theorem\index{Liouville's theorem}}
+\label{sec:kt-liouville}
+
+\subsection{The Liouville equation}
+
+A classical system of $N$ particles has the phase-space point
+$\Gamma=(\bm q_1,\dots,\bm q_N,\bm p_1,\dots,\bm p_N)$ and obeys
+\begin{equation}
+  \dot{\bm q}_i=\frac{\partial H}{\partial\bm p_i},\qquad
+  \dot{\bm p}_i=-\frac{\partial H}{\partial\bm q_i}.
+  \label{eq:kt-hamilton}
+\end{equation}
+Let $\rho(\Gamma,t)$ be the probability density of the state, normalized to
+$\int\rho\,\mathrm{d}\Gamma=1$. Probability is neither created nor destroyed,
+so $\rho$ obeys the continuity equation
+\begin{equation}
+  \frac{\partial\rho}{\partial t}+\nabla_\Gamma\!\cdot(\rho\,\dot\Gamma)=0 .
+\end{equation}
+The phase-space velocity field has zero divergence,
+\begin{equation}
+  \nabla_\Gamma\!\cdot\dot\Gamma=\sum_i\Bigl[
+  \frac{\partial}{\partial\bm q_i}\!\cdot\frac{\partial H}{\partial\bm p_i}
+  -\frac{\partial}{\partial\bm p_i}\!\cdot\frac{\partial H}{\partial\bm q_i}\Bigr]=0,
+\end{equation}
+because mixed partial derivatives commute. The continuity equation therefore
+becomes $\partial_t\rho+\dot\Gamma\cdot\nabla_\Gamma\rho=0$, which in terms of
+the Poisson bracket
+$\{A,B\}=\sum_i\bigl(\partial_{\bm q_i}A\cdot\partial_{\bm p_i}B
+-\partial_{\bm p_i}A\cdot\partial_{\bm q_i}B\bigr)$ reads
+\begin{equation}
+  \boxed{\;\frac{\partial\rho}{\partial t}=\{H,\rho\}\;}
+  \qquad\Longleftrightarrow\qquad
+  \frac{\mathrm{d}\rho}{\mathrm{d}t}\Big|_{\text{along a trajectory}}=0 .
+  \label{eq:kt-liouville}
+\end{equation}
+The density is constant \emph{along} each trajectory: it is transported
+without change, like an incompressible fluid.
+
+\medskip\noindent\textbf{Liouville's theorem.} Let $\Phi_t$ map an initial
+point $\Gamma_0$ to its image $\Gamma_t$ at time $t$. Then
+$\det(\partial\Gamma_t/\partial\Gamma_0)=1$, so the flow preserves the volume
+of every region of phase space.
+
+\medskip\noindent\emph{Proof} Write $J=\partial\Gamma_t/\partial\Gamma_0$.
+It obeys $\dot J=(\partial\dot\Gamma/\partial\Gamma)\,J$, and Jacobi's formula
+gives $\frac{\mathrm d}{\mathrm dt}\det J=\det J\;\mathrm{tr}\bigl(\partial\dot\Gamma/\partial\Gamma\bigr)
+=\det J\;\nabla_\Gamma\!\cdot\dot\Gamma=0$. Since $J=\mathbb 1$ at $t=0$,
+$\det J=1$ for all $t$. $\square$
+
+A region can change shape, but not volume. Figure~\ref{fig:kt-shear} shows the
+simplest case, a free particle, for which $q\to q+pt/m$ and $p\to p$. A square
+is sheared into a parallelogram of the same area.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[->] (-0.3,0) -- (3.2,0) node[right] {$q$};
+  \draw[->] (0,-0.3) -- (0,2.0) node[above] {$p$};
+  \filldraw[fill=gray!25, draw=black, thick] (0,0.5) -- (1,0.5) -- (1,1.5) -- (0,1.5) -- cycle;
+  \filldraw[fill=gray!10, draw=black, thick, dashed]
+    (0.5,0.5) -- (1.5,0.5) -- (2.5,1.5) -- (1.5,1.5) -- cycle;
+  \node at (0.5,1.0) {$t=0$};
+  \node at (1.5,1.0) {$t>0$};
+\end{tikzpicture}
+\caption{Free streaming, $q\to q+pt/m$ with $t/m=1$, shears a square of phase
+space into a parallelogram of equal area}
+\label{fig:kt-shear}
+\end{figure}
+
+\subsection{What the Theorem does and does not say}
+
+\begin{itemize}
+  \item \textbf{Stationary densities.} If $\rho$ depends on phase space only
+        through conserved quantities, then $\{H,\rho\}=0$ and $\rho$ is
+        stationary. The microcanonical density $\delta(E-H)$ and the
+        canonical density $\mathrm{e}^{-H/k_BT}/Z$ are examples
+        (Chapter~\ref{ch:statistical-physics}).
+  \item \textbf{No entropy production} Because $\rho$ is carried along the
+        flow and the flow preserves volume, the Gibbs entropy
+        $-k_B\int\rho\ln\rho\,\mathrm{d}\Gamma$ is constant in time
+        (Exercise~2). Liouville's equation alone can never describe the
+        approach to equilibrium.
+  \item \textbf{Filamentation} In a chaotic or mixing system an initially
+        compact region is stretched into thin filaments that spread over the
+        energy surface (Chapter~\ref{ch:quantum-chaos}). The fine-grained
+        density never relaxes, while the \emph{coarse-grained} density, the
+        average over small cells, does. Irreversibility enters through the
+        coarse graining or, as below, through a statistical assumption.
+  \item \textbf{Recurrence} If phase space has finite volume, Poincar\'e's
+        theorem says that almost every trajectory returns arbitrarily close to
+        its starting point. For a macroscopic gas the recurrence time is
+        far beyond any observable time.
+\end{itemize}
+
+\medskip\noindent\textbf{Quantum remark} The quantum analogue is the von
+Neumann equation $\mathrm{i}\hbar\,\partial_t\hat\rho=[\hat H,\hat\rho]$. For a
+Hamiltonian that is at most quadratic in $q$ and $p$ (free particle, harmonic
+oscillator of Chapter~\ref{ch:sho}) the Wigner function obeys exactly the
+classical equation \eqref{eq:kt-liouville}; for other Hamiltonians there are
+corrections of order $\hbar^2$.
+
+% ---------------------------------------------------------------------
+\section{Reduced Distributions and the BBGKY Hierarchy\index{BBGKY hierarchy}}
+\label{sec:kt-bbgky}
+
+\subsection{Reduced distribution functions}
+
+Consider $N$ identical particles with
+\begin{equation}
+  H=\sum_{i=1}^N\Bigl[\frac{\bm p_i^2}{2m}+U(\bm q_i)\Bigr]
+   +\sum_{i<j}V(|\bm q_i-\bm q_j|),
+\end{equation}
+where $U$ is an external potential (the walls) and $V$ a short-range pair
+interaction. Write $x_i=(\bm q_i,\bm p_i)$. The density $\rho_N(x_1,\dots,x_N,t)$
+is symmetric under permutations of the particles and normalized to one. The
+\emph{$s$-particle distribution function} is
+\begin{equation}
+  f_s(x_1,\dots,x_s,t)=\frac{N!}{(N-s)!}\int\rho_N\,
+  \mathrm{d}x_{s+1}\cdots\mathrm{d}x_N,
+  \qquad
+  \int f_s\,\mathrm{d}x_1\cdots\mathrm{d}x_s=\frac{N!}{(N-s)!}.
+\end{equation}
+Thus $f_1(x,t)\,\mathrm{d}x$ is the expected number of particles in the
+element $\mathrm{d}x$ of the single-particle phase space,
+$n(\bm q,t)=\int f_1\,\mathrm{d}^3p$ is the number density, and
+$f_2(x_1,x_2)\,\mathrm{d}x_1\mathrm{d}x_2$ is the expected number of ordered
+pairs of distinct particles. If the particles were uncorrelated, $f_2$ would
+equal $f_1(x_1)f_1(x_2)$ up to a factor $1-1/N$.
+
+\subsection{Deriving the hierarchy}
+
+Split $H=H_s+H_{N-s}+W$, where $H_s$ contains the first $s$ particles
+(kinetic energy, $U$ and their mutual interactions), $H_{N-s}$ the rest, and
+$W=\sum_{i\le s<j}V(|\bm q_i-\bm q_j|)$ couples the two groups. Insert this
+into $\partial_t\rho_N=\{H,\rho_N\}$, integrate over
+$x_{s+1},\dots,x_N$ and multiply by $N!/(N-s)!$:
+
+\begin{enumerate}
+  \item $\{H_s,\rho_N\}$ involves only derivatives with respect to the first
+        $s$ particles, which commute with the integration. It gives
+        $\{H_s,f_s\}$.
+  \item $\{H_{N-s},\rho_N\}$ is a sum of total derivatives in the integrated
+        variables. It vanishes because $\rho_N\to0$ at large momenta and
+        outside the container.
+  \item In $\{W,\rho_N\}=\sum_k\partial_{\bm q_k}W\cdot\partial_{\bm p_k}\rho_N$,
+        the terms with $k>s$ are again total derivatives in $\bm p_k$ and
+        vanish. The terms with $i\le s$ contain
+        $\sum_{j>s}\partial_{\bm q_i}V(|\bm q_i-\bm q_j|)\cdot\partial_{\bm p_i}\rho_N$.
+        The $N-s$ values of $j$ give equal contributions by symmetry, and
+        $\frac{N!}{(N-s)!}(N-s)=\frac{N!}{(N-s-1)!}$ turns the integral of
+        $\rho_N$ over $x_{s+2},\dots,x_N$ into $f_{s+1}$.
+\end{enumerate}
+
+The result is the \emph{Bogoliubov--Born--Green--Kirkwood--Yvon (BBGKY)
+hierarchy}
+\begin{equation}
+  \boxed{\;
+  \frac{\partial f_s}{\partial t}=\{H_s,f_s\}
+  +\sum_{i=1}^s\int\mathrm{d}x_{s+1}\,
+   \frac{\partial V(|\bm q_i-\bm q_{s+1}|)}{\partial\bm q_i}\cdot
+   \frac{\partial f_{s+1}}{\partial\bm p_i}\;}
+  \label{eq:kt-bbgky}
+\end{equation}
+It is exactly equivalent to Liouville's equation; nothing has been
+approximated. For $s=1$, with $\bm F=-\nabla U$ the external force,
+\begin{equation}
+  \Bigl[\frac{\partial}{\partial t}+\frac{\bm p}{m}\cdot\nabla_{\bm q}
+  +\bm F\cdot\nabla_{\bm p}\Bigr]f_1(x_1,t)
+  =\int\mathrm{d}\bm q_2\,\mathrm{d}\bm p_2\;
+   \frac{\partial V(|\bm q_1-\bm q_2|)}{\partial\bm q_1}\cdot
+   \frac{\partial f_2(x_1,x_2,t)}{\partial\bm p_1}.
+  \label{eq:kt-bbgky1}
+\end{equation}
+The left side is free streaming under the external force; the right side is
+the force exerted on particle 1 by all others, averaged with the pair
+distribution. The equation for $f_2$ contains $f_3$, and so on up to $f_N$.
+To obtain a closed equation for $f_1$ one must \emph{approximate} $f_2$ in
+terms of $f_1$. Two closures matter.
+
+\subsection{Closure 1: Mean field and the Vlasov equation}
+
+Assume the particles are uncorrelated, $f_2(x_1,x_2)\simeq f_1(x_1)f_1(x_2)$.
+Then the right side of \eqref{eq:kt-bbgky1} becomes
+$\partial_{\bm p_1}f_1\cdot\int\mathrm{d}\bm q_2\,\partial_{\bm q_1}V\,n(\bm q_2)$
+and \eqref{eq:kt-bbgky1} turns into the \emph{Vlasov equation}
+\begin{equation}
+  \frac{\partial f}{\partial t}+\frac{\bm p}{m}\cdot\nabla_{\bm q}f
+  +\bigl[\bm F+\bm F_{\mathrm{mf}}\bigr]\cdot\nabla_{\bm p}f=0,
+  \qquad
+  \bm F_{\mathrm{mf}}(\bm q,t)=-\nabla_{\bm q}\!\int V(|\bm q-\bm q'|)\,n(\bm q',t)\,
+  \mathrm{d}\bm q'.
+  \label{eq:kt-vlasov}
+\end{equation}
+Each particle moves in the smooth potential created by all the others. This is
+correct when the interaction is long-ranged and weak, so that each particle
+feels many others at once and the correlations are small. Examples are
+plasmas and self-gravitating systems. The Vlasov equation has no collisions,
+conserves the entropy and is invariant under time reversal.
+
+\subsection{Closure 2: The dilute gas}
+
+For a gas of molecules with short-range forces the interaction is felt only
+at close range, so the right side of \eqref{eq:kt-bbgky1} is nonzero only
+when two molecules are within the range $d$ of each other, that is during a
+collision. Two time scales control the problem (Table~\ref{tab:kt-scales}):
+the collision duration $\tau_c\sim d/\bar v$ and the mean free time
+$\tau_x=\lambda/\bar v$, with $\tau_c/\tau_x\sim nd^3\ll1$. The following
+picture then emerges:
+
+\begin{itemize}
+  \item collisions are almost always \emph{binary}, since three molecules
+        within range $d$ of each other are rare;
+  \item two molecules that are about to collide have had no previous
+        contact, so their velocities are \emph{uncorrelated} before the
+        collision, $f_2\simeq f_1f_1$ for pre-collision pairs;
+  \item after the collision the velocities are correlated, but that
+        correlation is destroyed by later collisions with other molecules
+        long before the pair meets again.
+\end{itemize}
+
+The formal statement is the \emph{Boltzmann--Grad limit}
+$N\to\infty$, $d\to0$ with $Nd^2/V$ (that is, $1/\lambda$) held fixed.
+For hard spheres Lanford proved (1975) that in this limit the solution of the
+BBGKY hierarchy converges to the solution of the Boltzmann equation below, but
+only for a time that is a fraction of the mean free time. Extending the proof
+to longer times is an open problem. The practical content of the closure is
+developed next.
+
+% ---------------------------------------------------------------------
+\section{The Boltzmann Equation\index{Boltzmann equation}}
+\label{sec:kt-boltzmann}
+
+\subsection{An elastic binary collision}
+
+Two molecules of equal mass $m$ with velocities $\bm v,\bm v_1$ collide
+elastically and leave with $\bm v',\bm v_1'$. Conservation of momentum and
+energy gives
+\begin{equation}
+  \bm v+\bm v_1=\bm v'+\bm v_1',\qquad
+  v^2+v_1^2=v'^2+v_1'^2 .
+\end{equation}
+Introduce the centre-of-mass velocity $\bm V=\tfrac12(\bm v+\bm v_1)$ and the
+relative velocity $\bm g=\bm v-\bm v_1$, so that
+$\bm v=\bm V+\tfrac12\bm g$ and $\bm v_1=\bm V-\tfrac12\bm g$. Momentum
+conservation says $\bm V'=\bm V$; energy conservation then says
+$|\bm g'|=|\bm g|=g$. The collision only \emph{rotates} the relative velocity,
+\begin{equation}
+  \bm v'=\bm V+\tfrac12 g\,\hat{\bm\omega},\qquad
+  \bm v_1'=\bm V-\tfrac12 g\,\hat{\bm\omega},
+  \label{eq:kt-collision-rule}
+\end{equation}
+where the unit vector $\hat{\bm\omega}$ is fixed by the interaction and the
+impact parameter. It is described by the \emph{differential cross-section}
+$\sigma(g,\Omega)$ for scattering into the solid angle $\mathrm{d}\Omega$
+about $\hat{\bm\omega}$. For hard spheres of diameter $d$ one finds
+$\sigma=d^2/4$, independent of angle (Exercise~4), and the total
+cross-section is $\int\sigma\,\mathrm{d}\Omega=\pi d^2$. The \emph{inverse}
+collision $(\bm v',\bm v_1')\to(\bm v,\bm v_1)$ has the same cross-section, a
+consequence of time-reversal invariance and rotational symmetry.
+
+\subsection{Streaming and collisions}
+
+Write $f(\bm r,\bm v,t)$ for the number of molecules per unit volume of the
+$(\bm r,\bm v)$ space, that is $f=m^3f_1$ in the notation of the previous
+section. Without collisions each molecule streams freely and
+$f$ obeys the one-body Liouville equation. With collisions,
+\begin{equation}
+  \boxed{\;
+  \frac{\partial f}{\partial t}+\bm v\cdot\nabla_{\bm r}f
+  +\frac{\bm F}{m}\cdot\nabla_{\bm v}f=C[f]\;}
+  \label{eq:kt-boltzmann}
+\end{equation}
+The collision term is found by counting. In a time $\mathrm{d}t$ a molecule
+of velocity $\bm v$ meets molecules of velocity $\bm v_1$ at the rate
+$f(\bm v_1)\,\mathrm{d}^3v_1\,g\,\sigma\,\mathrm{d}\Omega$ for scattering into
+$\mathrm{d}\Omega$.
+
+\begin{itemize}
+  \item \emph{Loss:} molecules leave $\mathrm{d}^3v$ at the rate
+        $f(\bm v)\int\mathrm{d}^3v_1\,\mathrm{d}\Omega\,g\sigma f(\bm v_1)$.
+  \item \emph{Gain:} molecules enter $\mathrm{d}^3v$ from inverse collisions
+        $(\bm v',\bm v_1')\to(\bm v,\bm v_1)$ at the rate
+        $\int\mathrm{d}^3v_1\,\mathrm{d}\Omega\,g\sigma\,f(\bm v')f(\bm v_1')$,
+        using $|\bm g'|=g$ and the fact that the map
+        $(\bm v,\bm v_1)\to(\bm v',\bm v_1')$ has unit Jacobian.
+\end{itemize}
+
+Both rates multiply two one-particle distributions. That is the
+\emph{molecular chaos} assumption (Boltzmann's \emph{Stosszahlansatz}): the
+pair distribution of molecules about to collide factorizes. Hence
+\begin{equation}
+  C[f]=\int\mathrm{d}^3v_1\int\mathrm{d}\Omega\;g\,\sigma(g,\Omega)\,
+  \bigl[f(\bm v')f(\bm v_1')-f(\bm v)f(\bm v_1)\bigr],
+  \label{eq:kt-collision}
+\end{equation}
+with $\bm v',\bm v_1'$ given by \eqref{eq:kt-collision-rule}. The equation
+\eqref{eq:kt-boltzmann}--\eqref{eq:kt-collision} is nonlinear (quadratic in
+$f$), an integro-differential equation, and no longer invariant under time
+reversal.
+
+\medskip\noindent\textbf{Where irreversibility enters} Factorization is
+assumed for pairs \emph{before} a collision and not after it. Reversing all
+velocities after a collision would produce a correlated pre-collision pair,
+which is not allowed by the Ansatz. The asymmetry is built into the
+closure, not into the microscopic dynamics.
+
+\medskip\noindent\textbf{Quantum version} For identical quantum particles
+the bracket becomes $f'f_1'(1\pm f)(1\pm f_1)-ff_1(1\pm f')(1\pm f_1')$, with the
+upper sign for bosons and the lower for fermions and $f$ the occupation
+number (Uehling--Uhlenbeck). Its equilibrium solutions are the Bose--Einstein
+and Fermi--Dirac distributions.
+
+\subsection{Collision invariants and moment equations}
+
+A function $\psi(\bm v)$ is a \emph{collision invariant} if
+$\psi+\psi_1=\psi'+\psi_1'$ in every collision. Examples are $1$, $m\bm v$
+and $\tfrac12mv^2$, and one can show that every invariant is a linear
+combination of these five. For any $\psi$,
+$\int\psi\,C\,\mathrm{d}^3v=\int\mathrm{d}^3v\,\mathrm{d}^3v_1\,\mathrm{d}\Omega\,g\sigma\,
+\psi\,(f'f_1'-ff_1)$. Exchanging the labels $\bm v\leftrightarrow\bm v_1$, and
+then exchanging primed and unprimed velocities (a change of variables with
+unit Jacobian under which $g\sigma\,\mathrm{d}\Omega$ is unchanged), gives
+\begin{equation}
+  \int\psi\,C[f]\,\mathrm{d}^3v=\frac14\int\mathrm{d}^3v\,\mathrm{d}^3v_1\,
+  \mathrm{d}\Omega\;g\sigma\,
+  \bigl(\psi+\psi_1-\psi'-\psi_1'\bigr)\bigl(f'f_1'-ff_1\bigr).
+  \label{eq:kt-sym}
+\end{equation}
+The right side vanishes for every collision invariant. Multiplying the
+Boltzmann equation by $\psi$ and integrating over $\bm v$, with an integration
+by parts in the force term, gives the exact \emph{moment equation}
+\begin{equation}
+  \frac{\partial}{\partial t}\!\int\psi f\,\mathrm{d}^3v
+  +\nabla_{\bm r}\!\cdot\!\int\bm v\,\psi f\,\mathrm{d}^3v
+  -\frac{\bm F}{m}\cdot\!\int f\,\nabla_{\bm v}\psi\,\mathrm{d}^3v
+  =\int\psi\,C[f]\,\mathrm{d}^3v,
+  \label{eq:kt-moment}
+\end{equation}
+which is zero on the right for the five invariants.
+
+\subsection{Conservation laws}
+
+Define the number density $n=\int f\,\mathrm{d}^3v$, the flow velocity
+$\bm u=n^{-1}\int\bm vf\,\mathrm{d}^3v$ and, with the peculiar velocity
+$\bm c=\bm v-\bm u$, the temperature, pressure tensor and heat flux,
+\begin{equation}
+  \tfrac32nk_BT=\int\tfrac12mc^2f\,\mathrm{d}^3v,\qquad
+  P_{ij}=m\!\int c_ic_jf\,\mathrm{d}^3v,\qquad
+  q_i=\int\tfrac12mc^2c_i\,f\,\mathrm{d}^3v .
+\end{equation}
+Taking $\psi=m$, $mv_i$ and $\tfrac12mv^2$ in \eqref{eq:kt-moment} gives the
+equations of mass, momentum and energy conservation:
+\begin{align}
+  \frac{\partial n}{\partial t}+\nabla\!\cdot(n\bm u)&=0,\\
+  mn\Bigl(\frac{\partial}{\partial t}+\bm u\cdot\nabla\Bigr)u_i
+    &=nF_i-\partial_jP_{ij},\\
+  \tfrac32nk_B\Bigl(\frac{\partial}{\partial t}+\bm u\cdot\nabla\Bigr)T
+    &=-P_{ij}\,\partial_ju_i-\nabla\!\cdot\bm q .
+\end{align}
+These are exact consequences of the Boltzmann equation, but they are not
+closed, because $P_{ij}$ and $\bm q$ depend on the full $f$. Sections
+\ref{sec:kt-equilibrium} and \ref{sec:kt-transport} close them.
+
+% ---------------------------------------------------------------------
+\section{The H-Theorem and Irreversibility\index{H-theorem}}
+\label{sec:kt-htheorem}
+
+\subsection{Boltzmann's H-theorem}
+
+Define the functional
+\begin{equation}
+  H[f]=\int\mathrm{d}^3r\,\mathrm{d}^3v\;f\ln f .
+\end{equation}
+Using $\partial_tf$ from \eqref{eq:kt-boltzmann}, the streaming and force terms
+are total derivatives in $\bm r$ and $\bm v$ and integrate to zero for a gas
+in a closed container with reflecting walls (the term $\int\ln f\,\bm F\cdot
+\nabla_{\bm v}f=\bm F\cdot\int\nabla_{\bm v}(f\ln f-f)=0$). What remains is
+\begin{equation}
+  \frac{\mathrm{d}H}{\mathrm{d}t}=\int\mathrm{d}^3r\,\mathrm{d}^3v\,(1+\ln f)\,C[f]
+  =\int\mathrm{d}^3r\,\int\ln f\;C[f]\,\mathrm{d}^3v ,
+\end{equation}
+since $\psi=1$ is an invariant. Apply \eqref{eq:kt-sym} with $\psi=\ln f$. Then
+$\psi+\psi_1-\psi'-\psi_1'=\ln(ff_1)-\ln(f'f_1')$, and with $a=ff_1$, $b=f'f_1'$,
+\begin{equation}
+  \int\ln f\;C\,\mathrm{d}^3v=-\frac14\int\mathrm{d}^3v\,\mathrm{d}^3v_1\,
+  \mathrm{d}\Omega\;g\sigma\,(a-b)(\ln a-\ln b)\;\le\;0,
+\end{equation}
+because $(a-b)(\ln a-\ln b)\ge0$ for $a,b>0$. Therefore
+\begin{equation}
+  \boxed{\;\frac{\mathrm{d}H}{\mathrm{d}t}\le0,\qquad
+  \frac{\mathrm{d}H}{\mathrm{d}t}=0\iff f(\bm v)f(\bm v_1)=f(\bm v')f(\bm v_1')
+  \text{ for all collisions}\;}
+  \label{eq:kt-htheorem}
+\end{equation}
+
+\subsection{The equilibrium distribution}
+
+If $ff_1=f'f_1'$ in every collision, then $\ln f$ is a collision invariant.
+Hence $\ln f=\alpha+\bm\beta\cdot\bm v+\gamma v^2$, which after completing
+the square is the Maxwell--Boltzmann distribution (Exercise~5)
+\begin{equation}
+  f_0(\bm r,\bm v)=n\Bigl(\frac{m}{2\pi k_BT}\Bigr)^{3/2}
+  \exp\Bigl[-\frac{m(\bm v-\bm u)^2}{2k_BT}\Bigr].
+  \label{eq:kt-maxwell}
+\end{equation}
+Any state with $\mathrm{d}H/\mathrm{d}t=0$ is a \emph{local} Maxwellian, with
+$n$, $\bm u$ and $T$ allowed to vary in space. Equilibrium with a uniform $T$
+and $\bm u=0$ (or a rigid rotation) is reached when the streaming term also
+balances.
+
+\subsection{H and the entropy}
+
+For a Maxwellian, $-k_BH$ reproduces the entropy of the ideal gas. Counting
+phase-space cells of size $h^3$ (the factor $m^3$ converts the velocity-space
+density $f$ to momentum space), take
+$S=-k_B\int\mathrm{d}^3r\,\mathrm{d}^3v\,f\bigl[\ln(h^3f/m^3)-1\bigr]$. With
+\eqref{eq:kt-maxwell}, $h^3f/m^3=n\lambda_T^3\,\mathrm{e}^{-mc^2/2k_BT}$ and
+\begin{equation}
+  \frac SV=-k_Bn\Bigl[\ln\bigl(n\lambda_T^3\bigr)-\tfrac52\Bigr]
+  \;\;\Longrightarrow\;\;
+  S=Nk_B\Bigl[\ln\frac{V}{N\lambda_T^3}+\frac52\Bigr],
+\end{equation}
+with $\lambda_T=h/\sqrt{2\pi mk_BT}$: this is the Sackur--Tetrode entropy found
+from the free energy in Section~\ref{sec:helmholtz}. The H-theorem is then the
+statement $\mathrm{d}S/\mathrm{d}t\ge0$ for an isolated dilute gas.
+
+\subsection{The paradoxes}
+
+\begin{itemize}
+  \item \textbf{Loschmidt (reversibility)} The microscopic equations are
+        invariant under $\bm v\to-\bm v$, so for every state in which $H$
+        decreases there is a reversed state in which it increases.
+        \emph{Reply:} the reversed states exist but are exceptional. They carry
+        precisely the correlations among velocities that the molecular chaos
+        assumption rules out. The statement is statistical: for the
+        overwhelming majority of microstates compatible with a
+        non-equilibrium macrostate, $H$ decreases.
+  \item \textbf{Zermelo (recurrence).} By Poincar\'e's Theorem a bounded gas
+        returns arbitrarily close to its initial state, so $H$ cannot
+        decrease forever. \emph{Reply:} the recurrence time grows
+        exponentially with $N$ and is unobservably long for $N\sim10^{23}$.
+  \item \textbf{Boltzmann's resolution.} The macrostate occupies a phase-space
+        volume $\Omega$, and $S=k_B\ln\Omega$. The equilibrium macrostate
+        has a volume exponentially larger than any other. A typical
+        microstate of a non-equilibrium macrostate evolves toward larger
+        $\Omega$ not because the dynamics prefers it, but because there are
+        overwhelmingly more such microstates.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Equilibrium: the Maxwell Distribution\index{Maxwell distribution}}
+\label{sec:kt-equilibrium}
+
+\subsection{Velocity and speed distributions}
+
+In equilibrium the velocity components are independent Gaussians with
+variance $k_BT/m$. The distribution of the speed $v=|\bm v|$ is therefore
+\begin{equation}
+  F(v)=4\pi\Bigl(\frac{m}{2\pi k_BT}\Bigr)^{3/2}v^2\,
+  \mathrm{e}^{-mv^2/2k_BT},\qquad\int_0^\infty F\,\mathrm{d}v=1 .
+\end{equation}
+Three characteristic speeds are used:
+\begin{equation}
+  v_p=\sqrt{\frac{2k_BT}{m}},\qquad
+  \bar v=\sqrt{\frac{8k_BT}{\pi m}}=\frac{2}{\sqrt\pi}\,v_p,\qquad
+  v_{\mathrm{rms}}=\sqrt{\frac{3k_BT}{m}}=\sqrt{\tfrac32}\,v_p ,
+\end{equation}
+the most probable, mean, and root-mean-square speeds. Their ratios are
+$v_p:\bar v:v_{\mathrm{rms}}=1:1.128:1.225$. The equipartition result
+$\langle\tfrac12mv_x^2\rangle=\tfrac12k_BT$ follows at once from the Gaussian.
+
+\begin{table}[htbp]
+\centering
+\caption{Characteristic speeds at $300$~K}
+\label{tab:kt-speeds}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Gas & $v_p$ (m/s) & $\bar v$ (m/s) & $v_{\mathrm{rms}}$ (m/s)\\
+\midrule
+Nitrogen, $\mathrm{N_2}$ & 422 & 476 & 517\\
+Argon & 353 & 399 & 433\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pressure}
+
+Insert \eqref{eq:kt-maxwell} into the definition of $P_{ij}$. In a Maxwellian
+$\langle c_ic_j\rangle=(k_BT/m)\delta_{ij}$, so
+\begin{equation}
+  P_{ij}=nk_BT\,\delta_{ij}\equiv p\,\delta_{ij},\qquad p=nk_BT,\qquad
+  \bm q=0 .
+\end{equation}
+This is the ideal-gas law, derived here from the momentum flux and not
+postulated. With $P_{ij}=p\delta_{ij}$ and $\bm q=0$ the conservation laws
+of the previous section become the Euler equations of an ideal fluid.
+
+\subsection{Effusion}
+
+Let a small hole of area $A$ in the wall of a container connect it with a
+vacuum. The number of molecules that cross it per unit area and time is
+\begin{equation}
+  \Phi=\int_{v_z>0}v_zf_0\,\mathrm{d}^3v
+  =n\sqrt{\frac{k_BT}{2\pi m}}=\frac14\,n\bar v
+  =\frac{p}{\sqrt{2\pi mk_BT}} .
+  \label{eq:kt-effusion}
+\end{equation}
+The condition is $\mathrm{Kn}\gg1$, that is, the hole is much smaller than the
+mean free path, so that molecules leave without colliding in the hole. Then
+the rate is proportional to $m^{-1/2}$: lighter molecules escape faster
+(Graham's law), a principle used in isotope separation (Exercise~7).
+
+% ---------------------------------------------------------------------
+\section{Collisions and Transport\index{Mean free path}}
+\label{sec:kt-transport}
+
+\subsection{Collision frequency and mean free path}
+
+A molecule moving through a gas of density $n$ with relative speed $g$ sweeps
+the volume $\sigma_{\mathrm t}g$ per unit time, where $\sigma_{\mathrm t}=\pi d^2$
+is the total cross-section of hard spheres. The collision frequency is
+therefore $\nu=n\sigma_{\mathrm t}\langle g\rangle$. In a Maxwellian the
+relative velocity of two molecules is itself Gaussian, with variance
+$2k_BT/m$ per component, so $\langle g\rangle=\sqrt2\,\bar v$ (Exercise~9).
+Hence
+\begin{equation}
+  \nu=\sqrt2\,n\sigma_{\mathrm t}\bar v,\qquad
+  \lambda=\frac{\bar v}{\nu}=\frac{1}{\sqrt2\,n\sigma_{\mathrm t}},\qquad
+  \tau=\frac1\nu=\frac{\lambda}{\bar v}.
+\end{equation}
+The mean free path is independent of temperature at fixed density and, with
+$n=p/k_BT$, scales as $\lambda\propto T/p$.
+
+\begin{table}[htbp]
+\centering
+\caption{Nitrogen at $300$~K and $1$~atm, taking $d=0.37$~nm.}
+\label{tab:kt-air}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value\\
+\midrule
+number density $n=p/k_BT$ & $2.45\times10^{25}\ \mathrm{m^{-3}}$\\
+cross-section $\sigma_{\mathrm t}=\pi d^2$ & $4.3\times10^{-19}\ \mathrm{m^2}$\\
+mean free path $\lambda$ & $67$~nm\\
+mean speed $\bar v$ & $476$~m/s\\
+collision frequency $\nu$ & $7.1\times10^{9}\ \mathrm{s^{-1}}$\\
+mean free time $\tau$ & $1.4\times10^{-10}$~s\\
+diluteness $nd^3$ & $1.2\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The relaxation-time (BGK) model}
+
+The collision integral \eqref{eq:kt-collision} is hard to handle. The
+Bhatnagar--Gross--Krook model replaces it by a simple relaxation toward the
+local Maxwellian,
+\begin{equation}
+  C[f]\to-\frac{f-f_0}{\tau},
+  \label{eq:kt-bgk}
+\end{equation}
+where $f_0$ is the Maxwellian \eqref{eq:kt-maxwell} with the same $n$,
+$\bm u$ and $T$ as $f$. Since $f$ and $f_0$ have the same moments for the five
+invariants, the model conserves mass, momentum and energy. It also obeys an
+H-theorem. The time $\tau$ is a free parameter, of the order of the mean free
+time, to be fitted to one measured transport coefficient.
+
+To first order in $\tau$, iterate the equation,
+\begin{equation}
+  f\simeq f_0-\tau\Bigl[\frac{\partial f_0}{\partial t}+\bm v\cdot\nabla f_0
+  +\frac{\bm F}{m}\cdot\nabla_{\bm v}f_0\Bigr].
+  \label{eq:kt-ce}
+\end{equation}
+This is the first step of the Chapman--Enskog expansion in powers of
+$\mathrm{Kn}$: $f_0$ gives the Euler equations, and the first correction gives
+the Navier--Stokes and Fourier laws, as shown now. We need the Gaussian
+moments $\langle c^2\rangle=3k_BT/m$, $\langle c^4\rangle=15(k_BT/m)^2$ and
+$\langle c^6\rangle=105(k_BT/m)^3$.
+
+\medskip\noindent\textbf{Viscosity} Take a steady shear flow
+$\bm u=(\gamma y,0,0)$ with uniform $n$ and $T$. Then
+$\partial_yf_0=f_0\,mc_x\gamma/k_BT$ and \eqref{eq:kt-ce} gives
+$f_1=-\tau v_y\partial_yf_0=-(\tau m\gamma/k_BT)\,c_xc_y\,f_0$. The shear stress
+is
+\begin{equation}
+  P_{xy}=m\!\int c_xc_yf_1\,\mathrm{d}^3v=-\frac{\tau m^2\gamma}{k_BT}\,
+  n\Bigl(\frac{k_BT}{m}\Bigr)^2=-nk_BT\tau\,\gamma,
+\end{equation}
+which is Newton's law $P_{xy}=-\eta\,\partial u_x/\partial y$ with
+\begin{equation}
+  \eta=nk_BT\,\tau=p\,\tau .
+\end{equation}
+Since $\tau\propto1/n$, the viscosity is \emph{independent of the density}, a
+surprising result that Maxwell derived in 1860 and then confirmed by
+experiment.
+
+\medskip\noindent\textbf{Heat conduction} Take $\bm u=0$ and $T=T(y)$ at
+uniform pressure, so $\partial_y\ln n=-\partial_y\ln T$. Differentiating
+$\ln f_0$ gives
+$\partial_yf_0=f_0\,\frac{\partial_yT}{T}\bigl(\frac{mc^2}{2k_BT}-\frac52\bigr)$
+and $f_1=-\tau v_y\partial_yf_0$. The factor $\tfrac52$ makes $f_1$ carry no
+net mass flux. The heat flux is
+\begin{equation}
+  q_y=\int\tfrac12mc^2c_yf_1\,\mathrm{d}^3v
+  =-\frac{\tau\,\partial_yT}{T}\frac m6\int c^4\Bigl(\frac{mc^2}{2k_BT}-\frac52\Bigr)f_0\,\mathrm{d}^3v
+  =-\kappa\,\partial_yT,
+\end{equation}
+using $c_y^2\to c^2/3$ and the moments above, with
+\begin{equation}
+  \kappa=\frac52\,\frac{nk_B^2T}{m}\,\tau=\frac52\,\frac{k_B}{m}\,\eta .
+\end{equation}
+
+\medskip\noindent\textbf{Diffusion.} For a dilute species with a density
+gradient, the flux is $J_y=-\tau\langle v_y^2\rangle\partial_yn$, so
+$D=k_BT\tau/m$ (Exercise~8).
+
+\medskip\noindent\textbf{Prandtl number} For a monatomic gas the specific heat at
+constant pressure per unit mass is $c_p=\frac52k_B/m$, so the BGK model gives
+$\mathrm{Pr}=c_p\eta/\kappa=1$. The full Chapman--Enskog solution of the
+Boltzmann equation for hard spheres gives, in its first approximation,
+\begin{equation}
+  \eta=\frac{5}{16}\,\frac{\sqrt{\pi mk_BT}}{\pi d^2},\qquad
+  \kappa=\frac{15}{4}\,\frac{k_B}{m}\,\eta,\qquad
+  \mathrm{Pr}=\frac23 ,
+\end{equation}
+in agreement with measurements on noble gases. The BGK model has the right
+structure but the wrong Prandtl number, because a single relaxation time cannot
+describe both momentum and heat transport.
+
+\medskip\noindent\textbf{Numbers} For nitrogen at $300$~K, the estimate
+$\eta=p\,\lambda/\bar v$ with the values of Table~\ref{tab:kt-air} gives
+$1.4\times10^{-5}$~Pa\,s, the hard-sphere formula above gives
+$1.8\times10^{-5}$~Pa\,s, and the measured value is
+$1.78\times10^{-5}$~Pa\,s.
+
+\medskip\noindent\textbf{Validity.} The Chapman--Enskog series is an expansion
+in $\mathrm{Kn}$. At higher order (Burnett terms) it becomes unreliable, and
+for $\mathrm{Kn}\gtrsim0.1$ one must solve the Boltzmann equation itself,
+commonly with the Monte Carlo method described in the next section.
+
+% ---------------------------------------------------------------------
+\section{Numerical Experiment: Relaxation to Equilibrium}
+\label{sec:kt-numerics}
+
+The H-theorem can be watched directly. Consider a spatially uniform gas of
+$N$ molecules. A random pair $(i,j)$ is picked and made to collide: the
+centre-of-mass velocity $\bm V$ and the speed $g$ of the relative velocity are
+kept, and the relative velocity receives a uniformly random direction,
+Eq.~\eqref{eq:kt-collision-rule} with $\hat{\bm\omega}$ uniform on the sphere.
+This is the Monte Carlo realization of the Boltzmann collision term
+for isotropic scattering (the ``Maxwell molecule'' limit in which the collision
+rate does not depend on $g$). Momentum and energy are conserved exactly. With
+$c=2\times(\text{number of pair collisions})/N$ the number of collisions per
+molecule, the program below starts from a uniform distribution in a cube of
+unit variance per axis and prints the kurtosis of $v_x$ and its differential
+entropy $S_x=-\int f\ln f\,\mathrm{d}v_x$ estimated from a histogram.
+
+\begingroup
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+        columns=fullflexible,keepspaces=true}
+\begin{lstlisting}[language=C++]
+// kinetic_relaxation.cpp -- relaxation of a homogeneous dilute gas by random binary collisions.
+// Each collision picks a random pair, keeps the centre-of-mass velocity V and the speed g of the
+// relative velocity, and gives the relative velocity a new isotropic direction. Momentum and
+// energy are conserved exactly. Units: <v_x^2> = 1 at equilibrium.
+// Build: g++ -O2 -std=c++17 -o kinetic_relaxation kinetic_relaxation.cpp
+// Run:   ./kinetic_relaxation 0    (isotropic uniform cube start)
+//        ./kinetic_relaxation 1    (beam start, v_x = +-sqrt(3), v_y = v_z = 0)
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <initializer_list>
+#include <random>
+#include <vector>
+
+int main(int argc, char** argv) {
+    const int mode = (argc > 1) ? std::atoi(argv[1]) : 0;
+    const int N = 100000;
+    const double pi = 3.14159265358979323846;
+    std::mt19937_64 rng(12345);
+    std::uniform_real_distribution<double> U(0.0, 1.0);
+    std::vector<double> vx(N), vy(N), vz(N);
+    for (int i = 0; i < N; ++i) {
+        if (mode == 0) {                                   // uniform in a cube, variance 1 per axis
+            vx[i] = std::sqrt(3.0) * (2 * U(rng) - 1);
+            vy[i] = std::sqrt(3.0) * (2 * U(rng) - 1);
+            vz[i] = std::sqrt(3.0) * (2 * U(rng) - 1);
+        } else {                                           // two opposed beams along x
+            vx[i] = (U(rng) < 0.5 ? -1.0 : 1.0) * std::sqrt(3.0);
+            vy[i] = vz[i] = 0.0;
+        }
+    }
+    auto report = [&](double c) {
+        double m2 = 0, m4 = 0, e = 0;
+        for (int i = 0; i < N; ++i) {
+            double x2 = vx[i] * vx[i];
+            m2 += x2; m4 += x2 * x2;
+            e += x2 + vy[i] * vy[i] + vz[i] * vz[i];
+        }
+        m2 /= N; m4 /= N; e /= N;
+        const int bins = 120; const double w = 0.1;       // histogram of v_x on [-6, 6]
+        std::vector<int> h(bins, 0);
+        for (int i = 0; i < N; ++i) {
+            int b = (int)std::floor((vx[i] + 6.0) / w);
+            if (b >= 0 && b < bins) ++h[b];
+        }
+        double S = 0;                                      // S_x = -int f ln f dv
+        for (int b = 0; b < bins; ++b)
+            if (h[b]) { double p = (double)h[b] / N; S -= p * std::log(p / w); }
+        std::printf("%6.2f  %9.5f  %9.5f  %8.4f  %8.5f\n", c, e, m2, m4 / (m2 * m2), S);
+    };
+    std::printf("mode %d, N = %d.  Maxwellian limits: <v^2>=3, <v_x^2>=1, kurtosis=3, S_x=%.5f\n",
+                mode, N, 0.5 * std::log(2 * pi * std::exp(1.0)));
+    std::printf("%6s  %9s  %9s  %8s  %8s\n", "c", "<v^2>", "<vx^2>", "kurt", "S_x");
+    report(0.0);
+    long pairs = 0;
+    for (double target : {0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0}) {
+        const long goal = (long)(target * N / 2.0);        // c = 2 * pairs / N
+        for (; pairs < goal; ++pairs) {
+            int i = (int)(U(rng) * N), j = (int)(U(rng) * N);
+            if (i == j) continue;
+            double Vx = 0.5 * (vx[i] + vx[j]), Vy = 0.5 * (vy[i] + vy[j]), Vz = 0.5 * (vz[i] + vz[j]);
+            double gx = vx[i] - vx[j], gy = vy[i] - vy[j], gz = vz[i] - vz[j];
+            double g = std::sqrt(gx * gx + gy * gy + gz * gz);
+            double ct = 2 * U(rng) - 1, st = std::sqrt(1 - ct * ct), ph = 2 * pi * U(rng);
+            double wx = st * std::cos(ph), wy = st * std::sin(ph), wz = ct;
+            vx[i] = Vx + 0.5 * g * wx; vx[j] = Vx - 0.5 * g * wx;
+            vy[i] = Vy + 0.5 * g * wy; vy[j] = Vy - 0.5 * g * wy;
+            vz[i] = Vz + 0.5 * g * wz; vz[j] = Vz - 0.5 * g * wz;
+        }
+        report(target);
+    }
+    return 0;
+}
+\end{lstlisting}
+\endgroup
+
+A run with $N=10^5$ gives the following results. The energy per molecule
+stays at its initial value ($2.995$, a sampling fluctuation about the exact value $3$),
+the kurtosis rises from $1.81$ to $2.93$ (a Gaussian has $3$), and $S_x$
+rises monotonically to the Maxwellian value $\tfrac12\ln(2\pi\mathrm e)=1.4189$.
+The last entries lie within $10^{-3}$ of that limit, which is the accuracy
+of the histogram estimate. The starting value $1.263$ differs from the
+exact $\ln(2\sqrt3)=1.2425$ because the bin edges do not coincide with the
+edges of the distribution.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.46\linewidth, height=5.2cm, xlabel={collisions per molecule $c$},
+  ylabel={$S_x$}, xmin=0, xmax=8, ymin=1.25, ymax=1.43,
+  legend style={font=\scriptsize,at={(0.97,0.05)},anchor=south east},
+  tick label style={font=\scriptsize}]
+\addplot[thick,mark=*,mark size=1.5pt] coordinates {(0,1.26315) (0.25,1.32325) (0.5,1.35268)
+  (1,1.38777) (1.5,1.40263) (2,1.40933) (3,1.41568) (4,1.41855) (6,1.41893) (8,1.41962)};
+\addplot[dashed,domain=0:8] {1.41894};
+\legend{simulation,$\tfrac12\ln(2\pi\mathrm{e})$}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.46\linewidth, height=5.2cm, xlabel={collisions per molecule $c$},
+  ylabel={kurtosis of $v_x$}, xmin=0, xmax=8, ymin=1.7, ymax=3.1,
+  legend style={font=\scriptsize,at={(0.97,0.05)},anchor=south east},
+  tick label style={font=\scriptsize}]
+\addplot[thick,mark=*,mark size=1.5pt] coordinates {(0,1.8056) (0.25,1.9552) (0.5,2.0787)
+  (1,2.2842) (1.5,2.4228) (2,2.5400) (3,2.6914) (4,2.7785) (6,2.8889) (8,2.9294)};
+\addplot[dashed,domain=0:8] {3};
+\legend{simulation,Gaussian}
+\end{axis}
+\end{tikzpicture}
+\caption{Output of the program for $N=10^5$. Left: the entropy of $v_x$ rises
+monotonically to the Maxwellian value (H-theorem). Right: the kurtosis
+approaches the Gaussian value $3$.}
+\label{fig:kt-relax}
+\end{figure}
+
+Starting instead from two opposed beams ($v_x=\pm\sqrt3$, $v_y=v_z=0$, run
+the program with argument $1$) gives an exact check of the collision
+rule, derived in Exercise~10: $\langle v_x^2\rangle=1+2\mathrm{e}^{-c/2}$.
+The runs give $2.211$, $1.737$, $1.272$ and $1.097$ at $c=1,2,4,6$, against
+the formula's $2.213$, $1.736$, $1.271$ and $1.100$.
+
+% ---------------------------------------------------------------------
+\section{Summary}
+
+\begin{itemize}
+  \item Liouville's equation $\partial_t\rho=\{H,\rho\}$ transports the
+        density without change and preserves phase-space volume, so the Gibbs
+        entropy is constant.
+  \item Integrating it over all but $s$ particles gives the exact BBGKY
+        hierarchy, in which each $f_s$ is driven by $f_{s+1}$. A closure is
+        required: mean field for long-range forces (Vlasov), molecular chaos
+        for a dilute gas (Boltzmann).
+  \item The Boltzmann equation is $\partial_tf+\bm v\cdot\nabla f
+        +(\bm F/m)\cdot\nabla_{\bm v}f=C[f]$ with the gain-loss collision
+        integral. Collision invariants give the conservation laws.
+  \item The H-theorem $\mathrm{d}H/\mathrm{d}t\le0$ shows relaxation to the
+        Maxwell--Boltzmann distribution. The arrow of time comes from the
+        factorization assumed before, and not after, a collision.
+  \item Near equilibrium the distribution is a local Maxwellian plus a small
+        correction. This gives $\eta=nk_BT\tau$, $\kappa=\frac52(k_B/m)\eta$,
+        $D=k_BT\tau/m$ in the relaxation-time model, with $\tau\sim\lambda/\bar v$.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Exercises}
+\label{sec:kt-exercises}
+
+\begin{enumerate}
+  \item \textbf{Area preservation.} (a) Show that the free-particle map
+        $(q,p)\to(q+pt/m,\,p)$ and the harmonic-oscillator map in the
+        variables $(q,\,p/m\omega)$ both have unit Jacobian determinant.
+        (b) A Gaussian cloud of free particles starts uncorrelated, with
+        variances $\Delta q^2$ and $\Delta p^2$. Find its covariance matrix at
+        time $t$ and show that $\Delta q(t)\,\Delta p(t)$ grows while
+        $\det\Sigma$ does not.
+  \item \textbf{Stationarity and entropy.} (a) Show that every
+        $\rho=\rho(H)$ is a stationary solution of Liouville's equation.
+        (b) Show that the Gibbs entropy $-\int\rho\ln\rho\,\mathrm{d}\Gamma$ is
+        independent of time.
+  \item \textbf{Mean field for a contact interaction.} Take
+        $V(\bm q)=g\,\delta^3(\bm q)$ in the Vlasov equation. Find
+        $\bm F_{\mathrm{mf}}$, and show that
+        $f\propto\exp[-(p^2/2m+U+gn)/k_BT]$ is stationary when $n$ satisfies
+        a self-consistent equation. Write that equation.
+  \item \textbf{Hard-sphere collision.} Two equal spheres of diameter $d$
+        collide with the line of centres along the unit vector $\hat{\bm n}$.
+        (a) Show that $\bm v'=\bm v-(\bm g\cdot\hat{\bm n})\hat{\bm n}$ and
+        $\bm v_1'=\bm v_1+(\bm g\cdot\hat{\bm n})\hat{\bm n}$ conserve momentum
+        and energy, and that $\bm g'\cdot\hat{\bm n}=-\bm g\cdot\hat{\bm n}$.
+        (b) Using the impact parameter $b=d\cos(\theta/2)$ for deflection angle
+        $\theta$ in the centre-of-mass frame, show that $\mathrm{d}\sigma/
+        \mathrm{d}\Omega=d^2/4$.
+  \item \textbf{Maxwellian from a collision invariant.} Let
+        $\ln f=\alpha+\bm\beta\cdot\bm v+\gamma v^2$ with $\gamma<0$. Find
+        $n$, $\bm u$ and $T$ in terms of $\alpha$, $\bm\beta$, $\gamma$.
+  \item \textbf{The tail of the Maxwell distribution.} Show that the fraction of
+        molecules with speed above $a\,v_p$ is
+        $\mathrm{erfc}(a)+(2a/\sqrt\pi)\,\mathrm{e}^{-a^2}$ and evaluate it for
+        $a=1,2,3$.
+  \item \textbf{Effusion.} (a) Derive $\Phi=\tfrac14n\bar v$. (b) Find the ratio
+        of effusion rates of hydrogen ($\mathrm{H_2}$, $2.016$~u) and oxygen
+        ($\mathrm{O_2}$, $31.998$~u). (c) A vessel of volume
+        $V=1$~L holds nitrogen at $300$~K and $1$~Pa, and has a hole of diameter
+        $0.1$~mm. Find the time constant $\tau_e$ for the pressure to fall, and
+        check that $\mathrm{Kn}\gg1$.
+  \item \textbf{Diffusion in the BGK model.} Derive $D=k_BT\tau/m$ for a
+        dilute tagged species, and the Schmidt number
+        $\mathrm{Sc}=\eta/(\rho D)$.
+  \item \textbf{Relative speed and mean free path.} (a) Show that
+        $\langle g\rangle=\sqrt2\,\bar v$ in a Maxwellian gas. (b) For argon
+        ($d=0.34$~nm, $39.95$~u) at $300$~K and $1$~atm find $n$, $\lambda$,
+        $\bar v$ and $\nu$. (c) At what pressure is $\lambda=1$~mm?
+  \item \textbf{Anisotropy relaxation.} In the random-collision model of
+        Section~\ref{sec:kt-numerics}, let
+        $Q=\langle v_x^2\rangle-\tfrac13\langle v^2\rangle$. Show that
+        $\mathrm{d}Q/\mathrm{d}c=-Q/2$, and find $\langle v_x^2\rangle(c)$ for
+        the beam start.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\section{Solutions to the Exercises}
+\label{sec:kt-solutions}
+
+\begin{enumerate}
+  \item (a) For $(q,p)\to(q+pt/m,p)$ the Jacobian matrix is
+        $\begin{pmatrix}1&t/m\\0&1\end{pmatrix}$ with determinant $1$. For the
+        oscillator, with $x=q$ and $y=p/m\omega$ the motion is the rotation
+        $\begin{pmatrix}\cos\omega t&\sin\omega t\\-\sin\omega t&\cos\omega t\end{pmatrix}$,
+        with determinant $1$; going back to $(q,p)$ multiplies the area by the
+        constant $m\omega$, so areas in $(q,p)$ are preserved too.
+        (b) With $M=\begin{pmatrix}1&t/m\\0&1\end{pmatrix}$ and initial
+        $\Sigma_0=\mathrm{diag}(\Delta q^2,\Delta p^2)$, the covariance matrix at
+        time $t$ is $\Sigma_t=M\Sigma_0M^{\mathsf T}$, that is
+        $\Delta q(t)^2=\Delta q^2+(\Delta p\,t/m)^2$, $\Delta p(t)=\Delta p$, and
+        $\langle\delta q\,\delta p\rangle=\Delta p^2\,t/m$. So $\Delta q(t)\Delta p(t)$
+        grows like $\Delta p^2t/m$, but $\det\Sigma_t=(\det M)^2\det\Sigma_0
+        =\Delta q^2\Delta p^2$ is constant.
+  \item (a) $\{H,\rho(H)\}=\rho'(H)\{H,H\}=0$, so $\partial_t\rho=0$.
+        (b) Along a trajectory $\rho(\Gamma_t,t)=\rho_0(\Gamma_0)$ and
+        $\mathrm{d}\Gamma_t=\mathrm{d}\Gamma_0$ by Liouville's theorem, so for
+        any function $G$, $\int G(\rho(\Gamma,t))\,\mathrm{d}\Gamma
+        =\int G(\rho_0(\Gamma_0))\,\mathrm{d}\Gamma_0$. Taking $G(\rho)=\rho\ln\rho$
+        gives a constant.
+  \item The mean-field potential is $\int g\delta^3(\bm q-\bm q')n(\bm q')\mathrm{d}\bm q'=g\,n(\bm q)$,
+        so $\bm F_{\mathrm{mf}}=-g\nabla n$ and
+        $\partial_tf+\bm v\cdot\nabla f-(g/m)\nabla n\cdot\nabla_{\bm v}f
+        +(\bm F/m)\cdot\nabla_{\bm v}f=0$. Any function of the effective
+        one-particle Hamiltonian $h_{\mathrm{eff}}=p^2/2m+U(\bm q)+g\,n(\bm q)$ is
+        stationary, because $\{h_{\mathrm{eff}},F(h_{\mathrm{eff}})\}=0$. For
+        $f=A\,\mathrm{e}^{-h_{\mathrm{eff}}/k_BT}$ the density is
+        $n(\bm q)=\int f\,\mathrm{d}^3p=A(2\pi mk_BT)^{3/2}\,
+        \mathrm{e}^{-[U(\bm q)+g\,n(\bm q)]/k_BT}$, a self-consistent (Hartree)
+        equation for $n$.
+  \item (a) Momentum: $\bm v'+\bm v_1'=\bm v+\bm v_1$ trivially. Energy:
+        $v'^2+v_1'^2=v^2+v_1^2-2(\bm g\cdot\hat{\bm n})(\bm v\cdot\hat{\bm n}-\bm v_1\cdot\hat{\bm n})
+        +2(\bm g\cdot\hat{\bm n})^2=v^2+v_1^2$, since
+        $(\bm v-\bm v_1)\cdot\hat{\bm n}=\bm g\cdot\hat{\bm n}$. Also
+        $\bm g'=\bm g-2(\bm g\cdot\hat{\bm n})\hat{\bm n}$, so $\bm g'\cdot\hat{\bm n}=
+        -\bm g\cdot\hat{\bm n}$: the normal component of the relative velocity is
+        reversed, the tangential one is unchanged.
+        (b) A hard sphere in the centre-of-mass frame reflects the relative
+        velocity specularly, which gives $b=d\cos(\theta/2)$. Then
+        $\sigma=\dfrac{b}{\sin\theta}\Bigl|\dfrac{\mathrm{d}b}{\mathrm{d}\theta}\Bigr|
+        =\dfrac{d\cos(\theta/2)\cdot\tfrac d2\sin(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)}
+        =\dfrac{d^2}{4}$.
+  \item Complete the square: $\gamma v^2+\bm\beta\cdot\bm v=\gamma(\bm v-\bm u)^2
+        -\gamma u^2$ with $\bm u=-\bm\beta/2\gamma$. Comparing with
+        $\exp[-m(\bm v-\bm u)^2/2k_BT]$ gives $k_BT=-m/2\gamma$. The prefactor
+        is $n(m/2\pi k_BT)^{3/2}=\mathrm{e}^{\alpha-\gamma u^2}$, hence
+        $n=\mathrm{e}^{\alpha-\beta^2/4\gamma}\,(\pi/|\gamma|)^{3/2}$.
+  \item With $x=v/v_p$ the distribution is $(4/\sqrt\pi)x^2\mathrm{e}^{-x^2}\mathrm{d}x$.
+        Integrating by parts,
+        $\int_a^\infty x^2\mathrm{e}^{-x^2}\mathrm{d}x
+        =\tfrac a2\mathrm{e}^{-a^2}+\tfrac12\int_a^\infty\mathrm{e}^{-x^2}\mathrm{d}x$, so
+        the fraction is $(2a/\sqrt\pi)\mathrm{e}^{-a^2}+\mathrm{erfc}(a)$.
+        Numerically: $a=1$: $0.572$; $a=2$: $0.0460$; $a=3$: $4.4\times10^{-4}$.
+  \item (a) $\Phi=n\int_0^\infty v_z\sqrt{m/2\pi k_BT}\,\mathrm{e}^{-mv_z^2/2k_BT}\mathrm{d}v_z
+        =n\sqrt{k_BT/2\pi m}=n\bar v/4$. (b) At equal $n$ and $T$,
+        $\Phi\propto m^{-1/2}$, so the ratio is $\sqrt{31.998/2.016}=3.98$.
+        (c) $\mathrm{d}N/\mathrm{d}t=-A\Phi=-(A\bar v/4V)N$, so
+        $\tau_e=4V/(A\bar v)$. With $A=\pi(0.05\ \mathrm{mm})^2=7.85\times10^{-9}\ \mathrm{m^2}$ and
+        $\bar v=476$~m/s, $\tau_e=4\times10^{-3}/(7.85\times10^{-9}\times476)\approx1070$~s
+        (about $18$ minutes). At $1$~Pa the mean free path is $6.8$~mm,
+        about $68$ times the hole diameter, so $\mathrm{Kn}\gg1$ is satisfied.
+  \item For $\bm u=0$ and a density gradient of the tagged species,
+        $f_1=-\tau v_y\partial_yf_0$ and
+        $J_y=\int v_yf_1\,\mathrm{d}^3v=-\tau\langle v_y^2\rangle\partial_yn
+        =-(k_BT\tau/m)\partial_yn$, so $D=k_BT\tau/m$. With $\rho=mn$ and
+        $\eta=nk_BT\tau$, $\mathrm{Sc}=\eta/(\rho D)=nk_BT\tau/(nm\cdot k_BT\tau/m)=1$.
+        (The hard-sphere Chapman--Enskog value is about $0.83$.)
+  \item (a) The relative velocity $\bm g=\bm v-\bm v_1$ of two independent
+        Gaussian velocities is Gaussian with variance $2k_BT/m$ per component,
+        that is, a Maxwellian of mass $m/2$. Its mean is
+        $\sqrt{8k_BT/(\pi\,m/2)}=\sqrt2\,\bar v$.
+        (b) $n=p/k_BT=2.45\times10^{25}\ \mathrm{m^{-3}}$;
+        $\sigma_{\mathrm t}=\pi d^2=3.63\times10^{-19}\ \mathrm{m^2}$;
+        $\lambda=1/(\sqrt2n\sigma_{\mathrm t})=80$~nm;
+        $\bar v=\sqrt{8k_BT/\pi m}=399$~m/s; $\nu=\bar v/\lambda=5.0\times10^{9}\ \mathrm{s^{-1}}$.
+        (c) $\lambda\propto1/p$, so $p=(1\ \mathrm{atm})\times80\ \mathrm{nm}/1\ \mathrm{mm}
+        =8.1$~Pa.
+  \item In one collision of particles $i,j$ the sum $v_{ix}^2+v_{jx}^2$ changes
+        from $2V_x^2+\tfrac12g_x^2$ to $2V_x^2+\tfrac12g^2\omega_x^2$. Averaging
+        over the isotropic direction, $\langle\omega_x^2\rangle=\tfrac13$, the
+        change is $\tfrac16g^2-\tfrac12g_x^2$. Averaged over random pairs with
+        zero mean velocity, $\langle g^2\rangle=2\langle v^2\rangle$ and
+        $\langle g_x^2\rangle=2\langle v_x^2\rangle$, so the change of the sum
+        is $\tfrac13\langle v^2\rangle-\langle v_x^2\rangle=-Q$. A pair collision
+        advances $c$ by $2/N$, so $N\,\mathrm{d}\langle v_x^2\rangle/\mathrm{d}(Nc/2)
+        =-Q$, that is $\mathrm{d}\langle v_x^2\rangle/\mathrm{d}c=-Q/2$. Since
+        $\langle v^2\rangle$ is conserved, $\mathrm{d}Q/\mathrm{d}c=-Q/2$ and
+        $Q=Q_0\mathrm{e}^{-c/2}$. For the beam start $\langle v_x^2\rangle_0=3$,
+        $\langle v^2\rangle=3$, $Q_0=2$, so
+        $\langle v_x^2\rangle=1+2\mathrm{e}^{-c/2}$, as the simulation confirms.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\section*{Further Reading}
+
+\begin{itemize}
+  \item S.~Chapman and T.~G.~Cowling, \emph{The Mathematical Theory of
+        Non-Uniform Gases}.
+  \item C.~Cercignani, \emph{The Boltzmann Equation and Its Applications}.
+  \item E.~M.~Lifshitz and L.~P.~Pitaevskii, \emph{Physical Kinetics}
+        (Landau and Lifshitz, Volume~10).
+  \item K.~Huang, \emph{Statistical Mechanics}.
+  \item G.~A.~Bird, \emph{Molecular Gas Dynamics and the Direct Simulation of
+        Gas Flows}, for the Monte Carlo method of Section~\ref{sec:kt-numerics}.
+  \item O.~E.~Lanford (1975), on the time evolution of large classical
+        systems and the derivation of the Boltzmann equation.
+  \item L.~Boltzmann (1872), on the thermal equilibrium of gas molecules, and
+        J.~C.~Maxwell (1860, 1867), on the dynamical theory of gases.
+\end{itemize}
 
 \chapter{Statistical and Stochastic Methods}
 \label{ch:stat-stoch-methods}
-\RelatedChapters{Chapter~\ref{ch:statistical-physics} (statistical physics), Chapter~\ref{ch:mc-lattice} (Monte Carlo of lattice systems), Chapter~\ref{ch:simulated-annealing} (simulated annealing), Chapter~\ref{ch:auto-windowing} (autocorrelation times), Chapter~\ref{ch:molecular-dynamics} (molecular dynamics), Chapter~\ref{ch:noisy-data-splines} (fitting noisy data)}
+\RelatedChapters{Chapter~\ref{ch:statistical-physics} (statistical physics), Chapter~\ref{ch:mc-lattice} (Monte Carlo of lattice systems), Chapter~\ref{ch:simulated-annealing} (simulated annealing), Chapter~\ref{ch:auto-windowing} (autocorrelation times), Chapter~\ref{ch:molecular-dynamics} (molecular dynamics), Chapter~\ref{ch:noisy-data-splines} (fitting noisy data), Chapter~\ref{ch:kinetic-theory} (kinetic theory)}
 
 \noindent
 
@@ -18399,7 +19439,7 @@ Therefore, the statistical error of an average is roughly
 Near critical points, single-Spin Metropolis updates may suffer from critical
 slowing down, where autocorrelation times grow rapidly with system size.
 Cluster\index{cluster} Algorithms, such as the Swendsen--Wang and Wolff Algorithms, can reduce
-this problem substantially. [56][59]
+this problem substantially.
 
 \subsection{Other Monte Carlo Updates}
 
@@ -18415,7 +19455,7 @@ updated together, improving efficiency near criticality.
 \item \textbf{Parallel tempering:} several simulations at different
 temperatures exchange configurations to explore rugged Energy landscapes.
 \item \textbf{Wang--Landau sampling:} estimates the Density of states and is
-useful for systems with strong Energy barriers. [56]
+useful for systems with strong Energy barriers. 
 \end{itemize}
 
 For continuous Spin systems, such as the Heisenberg model, a Metropolis move may
@@ -19108,7 +20148,7 @@ mechanisms are correctly specified.
 
 \chapter{Non-Equilibrium Statistical Mechanics}
 \label{ch:non-equilibrium}
-\RelatedChapters{Chapter~\ref{ch:statistical-physics} (statistical physics), Section~\ref{sec:langevin} (Langevin dynamics), Chapter~\ref{ch:molecular-dynamics} (molecular dynamics)}
+\RelatedChapters{Chapter~\ref{ch:statistical-physics} (statistical physics), Section~\ref{sec:langevin} (Langevin dynamics), Chapter~\ref{ch:molecular-dynamics} (molecular dynamics), Chapter~\ref{ch:kinetic-theory} (kinetic theory)}
 
 Non-Equilibrium Statistical Mechanics describes systems whose probability
 distribution over micro states changes with time. Such systems may be relaxing
@@ -19984,7 +21024,7 @@ $2\,\tau_{\mathrm{sweep}}\times(\text{CPU time per sweep})$.
 
 \chapter{An Introduction to Molecular Dynamics}
 \label{ch:molecular-dynamics}
-\RelatedChapters{Chapter~\ref{ch:statistical-physics} (ensembles and thermodynamics), Section~\ref{sec:langevin} (Langevin dynamics), Chapter~\ref{ch:auto-windowing} (autocorrelation times), Chapter~\ref{ch:non-equilibrium} (non-equilibrium statistical mechanics)}
+\RelatedChapters{Chapter~\ref{ch:statistical-physics} (ensembles and thermodynamics), Section~\ref{sec:langevin} (Langevin dynamics), Chapter~\ref{ch:auto-windowing} (autocorrelation times), Chapter~\ref{ch:non-equilibrium} (non-equilibrium statistical mechanics), Chapter~\ref{ch:kinetic-theory} (kinetic theory)}
 
 Molecular dynamics (MD) is a computational method for studying the motion
 and properties of atoms and molecules. It advances a system through time
@@ -21016,6 +22056,10 @@ The process is repeated until the Density and Potential stop changing appreciabl
 
 \newpage
 
+\textbf{Epilogue}
+
+For past, present,and future, Physics is tenacious \ldots
+
 \begin{thebibliography}{99}
 
 \bibitem{Thijssen}
@@ -21024,7 +22068,8 @@ Thijssen Jos, Computational Physics, (1999,2003,2007,2012)
 \bibitem{Izaac, Wang}
 Joshua Izaac and Jingbo Wang, Computational Quantum Mechanics, (2018)
 
-
+\bibitem{Kardar}
+Mehran Kardar, Statistical Physics of Particles, (2007)
 
 
 \end{thebibliography}
