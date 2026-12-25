@@ -441,7 +441,7 @@ DP@rint:#1\endcsname\relax\phantom
     \includegraphics[width=12.0cm]{Hydrogen_Spectrum.pdf}
     %\vspace*{\fill}
     %\vspace*{1cm} % Adjust to push text down from the top
-    {\Huge \textbf{Brief Physics Consistent Ideas For Earth}}\\[2cm]
+    {\Huge \textbf{Brief Physics Ideas For Earth}}\\[2cm]
     {\Large OWINO STEVE}\\[0.5cm]
     %\vfill % Pushes the remaining text/publisher info to the bottom
     %{\large S\\ 2026}  %Publisher Name\\ Year
@@ -753,23 +753,7 @@ regardless of the history of the Electron, prior to the first \emph{measurement}
 \item Classical vs. Quantum Oscillator
 \item Limitations of Nuclear Mean-Field Calculations for the Periodic Table
 \item Symptoms Inherent on the Periodic Table, and its limitation
-\item Accuracy of Stirling’s approximation
-\item Thermodynamic potentials, their variables and the conditions under which each is minimized at
-equilibrium.
-\item States of a periodic Ising chain
-\item Comparison of Ensembles(An isolated system, a system in thermal
-Equilibrium with a heat bath, a system in Thermal and Chemical Equilibrium
-with a reservoir)
-\item Ising model for binary Lattice data, and Potts model for categorical
-Lattice data
-\item Lattice gases, occupation-number versions of Lattice Spin models
-\item Length and time scales of a dilute gas
-\item Characteristic speeds at 300 K(For Nitrogen, and Argon)
-\item Nitrogen at 300 K and 1 atm
-\item Percolation threshold
-\item Kinetic Monte Carlo "Advantages and Limitations"
-\item A non-Equilibrium steady state (NESS)
-\item Simulated Annealing, finding the global minimum of a function in C++
+
 \end{enumerate}
 
 \subsection{Diagnostic}
@@ -4120,6 +4104,7 @@ $\left\{
 \label{ch:spin}
 \RelatedChapters{Chapter~\ref{ch:angular-momentum} (angular momentum), Chapter~\ref{ch:magnetic-dipole} (magnetic dipole of the electron), Chapter~\ref{ch:Atiyah-Singer Index Theorem} (index theorem and the Dirac operator), Chapter~\ref{ch:appendix-part2} (Dirac-equation solver)}
 
+This is a property of the universe.  
 A two-particle wave-function is a difficult proPosition, calculated with $\hat H$, integrated on all dimensions of an 
 indistinguishable particle! See Eq.~ \eqref{eq:Hamiltonian}, and page (\pageref{ch:Atiyah-Singer Index Theorem}). 
 Electrons are confined, and DON'T interact.  
@@ -4186,7 +4171,7 @@ The concept of Spin is a one-to-one correlation, and precisely define Mathematic
 
 \section{Self-rotation of the Electron}
 
-Spin is an Abstract Property(Classically, it's a small Rigid Particle, Rotating about an Axis), exceeding the speed of 
+Spin is an Abstract Property()Classically, it's a small Rigid Particle, Rotating about an Axis), exceeding the speed of 
 light (C)).  
 
 The concept of the \textbf{Self-Rotation of the Electron} is the Classical Intuition used to explain \textbf{Electron 
@@ -12726,9 +12711,9 @@ and hence
 -\frac{a_1}{r}+O(1).
 \]
 The $1/r$ singularity in the kinetic energy must cancel the $-Z_I/r$
-singularity in the potential energy:
+singularity in the potential energy, which multiplies $\overline\Psi_i(0)=a_0$:
 \[
--\frac{a_1}{r}-\left(-\frac{Z_I}{r}\right)=0.
+-\frac{a_1}{r}+\left(-\frac{Z_I}{r}\right)a_0=0.
 \]
 Therefore
 \[
@@ -13284,7 +13269,7 @@ or Convergence settings.
 
 In nuclear mean-field calculations (e.g., Hartree-Fock-Bogoliubov) used to map the "nuclear landscape", no single one of these settings is the limitation either: the extent of the table is set by nuclear stability (the drip lines), and by the model's treatment of shell effects and pairing, while the mesh, basis, and mixing settings only control the numerical accuracy.
 
-\begin{table}[htbbp]
+\begin{table}[h]
 \centering
 \begin{tabular}{|l|p{8cm}|}
 \hline
@@ -13302,16 +13287,16 @@ shapes. \\ \hline
 \end{table}
 
 There is no single inherent “Periodic Table limitation”; these are \textbf{numerical or model limits}, 
-and the symptom usually identifies which one is active. Check them in this order.
+and the symptom usually identifies which one is active. Check them in this order
 
-\begin{table}[htbp]
+\begin{table}[ht]
 \centering
 \begin{tabularx}{\linewidth}{|p{0.22\linewidth}|X|X|}
 \hline
 \textbf{Possible limitation} & \textbf{Typical symptom} & \textbf{How to test} \\
 \hline
 \textbf{Radial spacing \(dr\)} &
-Orbitals or densities change noticeably when the grid is refined; sharp near-nucleus features look inaccurately resolved. &
+Orbitals or densities change noticeably when the grid is refined; sharp near-nucleus features look poorly resolved. &
 Reduce \(dr\), keeping the radial extent fixed, and compare orbital energies and integrated Electron counts. \\
 \hline
 \textbf{Radial extent \(r_{\max}\)} &
@@ -13332,7 +13317,6 @@ SCF iterations oscillate, diverge, or stall, even though individual orbital solv
 Reduce the mixing fraction or use a more stable mixing method; monitor both Density and Energy changes per iteration. \\
 \hline
 \end{tabularx}
-\caption{Symptoms Inherent on the Periodic Table, and its limitation}
 \end{table}
 
 A decisive diagnosis requires Convergence tests: varying \textbf{one setting at a time}, and tracking total Electron 
@@ -13402,7 +13386,7 @@ S(E, V,N)
 =
 k_B\ln \Omega(E,V,N),
 \]
-where \(k_B\) is Boltzmann's Constant.
+where \(k_B\) is Boltzmann's Constant. [24][29]
 
 Temperature is defined Thermodynamically by
 \[
@@ -13567,7 +13551,7 @@ limit theorem.
   \item The formula is an \emph{asymptotic} series for $N\gg1$, not a
         convergent one. It fails at $N=0$, where $\ln0!=0$ but
         $N\ln N-N$ does not give $0$ without a limiting argument, and it
-        is inaccurate for $N\lesssim10$.
+        is poor for $N\lesssim10$.
   \item For non-integer arguments use $\Gamma(z+1)\simeq\sqrt{2\pi z}\,
         (z/\mathrm{e})^z$, valid for large $|z|$ away from the negative
         real axis.
@@ -13767,17 +13751,17 @@ the independent variable, and gives
   \mathrm{d}F=-S\,\mathrm{d}T-p\,\mathrm{d}V+\mu\,\mathrm{d}N,
   \label{eq:helmholtz-diff}
 \end{equation}
-so that $T$, $V$ and $N$ are the variables of $F$. Table~\ref{tab:potentials} lists the other thermodynamic potentials in the same way.
+so that $T$, $V$ and $N$ are the natural variables of $F$. Table~\ref{tab:potentials} lists the other thermodynamic potentials in the same way.
 
 \begin{table}[ht]
 \centering
-\caption{Thermodynamic potentials, their variables and the
+\caption{Thermodynamic potentials, their natural variables and the
 conditions under which each is minimized at equilibrium.}
 \label{tab:potentials}
 \small
 \begin{tabular}{@{}llll@{}}
 \toprule
-Potential & Variables & Differential & Minimal at fixed\\
+Potential & Natural variables & Differential & Minimal at fixed\\
 \midrule
 $U$ & $S,V,N$ & $T\mathrm{d}S-p\mathrm{d}V+\mu\mathrm{d}N$ & $S,V,N$ (energy)\\
 $F=U-TS$ & $T,V,N$ & $-S\mathrm{d}T-p\mathrm{d}V+\mu\mathrm{d}N$ & $T,V,N$\\
@@ -14243,7 +14227,7 @@ Grand canonical & \(\mu,V,T\) & \(E,N\) & \(\Omega(\mu,V,T)\) \\
 The microcanonical ensemble represents an isolated system; the canonical
 ensemble represents a system in thermal Equilibrium with a heat bath; and the
 grand canonical ensemble represents a system in thermal and Chemical Equilibrium
-with a reservoir.
+with a reservoir. [28][29]
 
 \section*{Thermodynamic Potentials}
 
@@ -14302,7 +14286,7 @@ F=-k_BT\ln Z,
 and all Equilibrium Thermodynamic quantities follow from derivatives of \(F\).
 In the Thermodynamic limit, where \(N\to\infty\) and \(V\to\infty\) with
 \(N/V\) fixed, the different ensembles often give equivalent predictions for
-bulk Thermodynamic quantities.
+bulk Thermodynamic quantities. [21][24]
 
 \newpage
 
@@ -14726,7 +14710,7 @@ z^{N(\eta)}.
 
 In graph-theoretic language, occupied sites form an independent set: no two
 occupied sites are adjacent. The hard-core Lattice gas is therefore equivalent
-to the independent-set model.
+to the independent-set model. [42]
 
 \section{Relation to the Ising Model}
 
@@ -14876,7 +14860,7 @@ such as temperature or Chemical Potential crosses a critical value.
 For Lattice gases\index{Lattice gases}, a common transition is between a low-Density gas phase and a
 high-Density liquid or ordered phase. For the hard-core Lattice gas, increasing
 the fugacity \(z\) increases the Density, and on certain Lattices the model can
-exhibit multiple extremal Gibbs measures at high activity.
+exhibit multiple extremal Gibbs measures at high activity. [42][47]
 
 \section*{Dynamical Lattice Gases}
 
@@ -14959,6 +14943,10 @@ simple local structure makes them especially useful for studying how microscopic
 interaction rules produce macroscopic Thermodynamics, phase transitions, and
 fluid-like collective behavior.
 
+\newpage
+
+
+
 \chapter{Kinetic Theory of Gases}
 \label{ch:kinetic-theory}
 \RelatedChapters{Chapter~\ref{ch:statistical-physics} (ensembles, entropy and free energy), Chapter~\ref{ch:stat-stoch-methods} (Monte Carlo sampling), Chapter~\ref{ch:non-equilibrium} (non-equilibrium statistical mechanics), Chapter~\ref{ch:molecular-dynamics} (molecular dynamics), Chapter~\ref{ch:quantum-chaos} (Liouville measure, ergodicity and mixing), Chapter~\ref{ch:classical-mechanics} (Hamiltonian formalism)}
@@ -14987,7 +14975,7 @@ different level of description.
 Table~\ref{tab:kt-scales} lists the length scales that make the last step
 possible.
 
-\begin{table}[htbp]
+\begin{table}[ht]
 \centering
 \caption{Length and time scales of a dilute gas. The Boltzmann equation
 needs $\tau_c\ll\tau_x$, that is $nd^3\ll1$.}
@@ -15056,7 +15044,7 @@ point $\Gamma_0$ to its image $\Gamma_t$ at time $t$. Then
 $\det(\partial\Gamma_t/\partial\Gamma_0)=1$, so the flow preserves the volume
 of every region of phase space.
 
-\medskip\noindent\emph{Proof} Write $J=\partial\Gamma_t/\partial\Gamma_0$.
+\medskip\noindent\emph{Proof.} Write $J=\partial\Gamma_t/\partial\Gamma_0$.
 It obeys $\dot J=(\partial\dot\Gamma/\partial\Gamma)\,J$, and Jacobi's formula
 gives $\frac{\mathrm d}{\mathrm dt}\det J=\det J\;\mathrm{tr}\bigl(\partial\dot\Gamma/\partial\Gamma\bigr)
 =\det J\;\nabla_\Gamma\!\cdot\dot\Gamma=0$. Since $J=\mathbb 1$ at $t=0$,
@@ -15078,11 +15066,11 @@ is sheared into a parallelogram of the same area.
   \node at (1.5,1.0) {$t>0$};
 \end{tikzpicture}
 \caption{Free streaming, $q\to q+pt/m$ with $t/m=1$, shears a square of phase
-space into a parallelogram of equal area}
+space into a parallelogram of equal area.}
 \label{fig:kt-shear}
 \end{figure}
 
-\subsection{What the Theorem does and does not say}
+\subsection{What the theorem does and does not say}
 
 \begin{itemize}
   \item \textbf{Stationary densities.} If $\rho$ depends on phase space only
@@ -15090,24 +15078,24 @@ space into a parallelogram of equal area}
         stationary. The microcanonical density $\delta(E-H)$ and the
         canonical density $\mathrm{e}^{-H/k_BT}/Z$ are examples
         (Chapter~\ref{ch:statistical-physics}).
-  \item \textbf{No entropy production} Because $\rho$ is carried along the
+  \item \textbf{No entropy production.} Because $\rho$ is carried along the
         flow and the flow preserves volume, the Gibbs entropy
         $-k_B\int\rho\ln\rho\,\mathrm{d}\Gamma$ is constant in time
         (Exercise~2). Liouville's equation alone can never describe the
         approach to equilibrium.
-  \item \textbf{Filamentation} In a chaotic or mixing system an initially
+  \item \textbf{Filamentation.} In a chaotic or mixing system an initially
         compact region is stretched into thin filaments that spread over the
         energy surface (Chapter~\ref{ch:quantum-chaos}). The fine-grained
         density never relaxes, while the \emph{coarse-grained} density, the
         average over small cells, does. Irreversibility enters through the
         coarse graining or, as below, through a statistical assumption.
-  \item \textbf{Recurrence} If phase space has finite volume, Poincar\'e's
+  \item \textbf{Recurrence.} If phase space has finite volume, Poincar\'e's
         theorem says that almost every trajectory returns arbitrarily close to
         its starting point. For a macroscopic gas the recurrence time is
         far beyond any observable time.
 \end{itemize}
 
-\medskip\noindent\textbf{Quantum remark} The quantum analogue is the von
+\medskip\noindent\textbf{Quantum remark.} The quantum analogue is the von
 Neumann equation $\mathrm{i}\hbar\,\partial_t\hat\rho=[\hat H,\hat\rho]$. For a
 Hamiltonian that is at most quadratic in $q$ and $p$ (free particle, harmonic
 oscillator of Chapter~\ref{ch:sho}) the Wigner function obeys exactly the
@@ -15192,7 +15180,7 @@ distribution. The equation for $f_2$ contains $f_3$, and so on up to $f_N$.
 To obtain a closed equation for $f_1$ one must \emph{approximate} $f_2$ in
 terms of $f_1$. Two closures matter.
 
-\subsection{Closure 1: Mean field and the Vlasov equation}
+\subsection{Closure 1: mean field and the Vlasov equation}
 
 Assume the particles are uncorrelated, $f_2(x_1,x_2)\simeq f_1(x_1)f_1(x_2)$.
 Then the right side of \eqref{eq:kt-bbgky1} becomes
@@ -15212,7 +15200,7 @@ feels many others at once and the correlations are small. Examples are
 plasmas and self-gravitating systems. The Vlasov equation has no collisions,
 conserves the entropy and is invariant under time reversal.
 
-\subsection{Closure 2: The dilute gas}
+\subsection{Closure 2: the dilute gas}
 
 For a gas of molecules with short-range forces the interaction is felt only
 at close range, so the right side of \eqref{eq:kt-bbgky1} is nonzero only
@@ -15313,13 +15301,13 @@ with $\bm v',\bm v_1'$ given by \eqref{eq:kt-collision-rule}. The equation
 $f$), an integro-differential equation, and no longer invariant under time
 reversal.
 
-\medskip\noindent\textbf{Where irreversibility enters} Factorization is
+\medskip\noindent\textbf{Where irreversibility enters.} Factorization is
 assumed for pairs \emph{before} a collision and not after it. Reversing all
 velocities after a collision would produce a correlated pre-collision pair,
 which is not allowed by the Ansatz. The asymmetry is built into the
 closure, not into the microscopic dynamics.
 
-\medskip\noindent\textbf{Quantum version} For identical quantum particles
+\medskip\noindent\textbf{Quantum version.} For identical quantum particles
 the bracket becomes $f'f_1'(1\pm f)(1\pm f_1)-ff_1(1\pm f')(1\pm f_1')$, with the
 upper sign for bosons and the lower for fermions and $f$ the occupation
 number (Uehling--Uhlenbeck). Its equilibrium solutions are the Bose--Einstein
@@ -15442,7 +15430,7 @@ statement $\mathrm{d}S/\mathrm{d}t\ge0$ for an isolated dilute gas.
 \subsection{The paradoxes}
 
 \begin{itemize}
-  \item \textbf{Loschmidt (reversibility)} The microscopic equations are
+  \item \textbf{Loschmidt (reversibility).} The microscopic equations are
         invariant under $\bm v\to-\bm v$, so for every state in which $H$
         decreases there is a reversed state in which it increases.
         \emph{Reply:} the reversed states exist but are exceptional. They carry
@@ -15450,7 +15438,7 @@ statement $\mathrm{d}S/\mathrm{d}t\ge0$ for an isolated dilute gas.
         assumption rules out. The statement is statistical: for the
         overwhelming majority of microstates compatible with a
         non-equilibrium macrostate, $H$ decreases.
-  \item \textbf{Zermelo (recurrence).} By Poincar\'e's Theorem a bounded gas
+  \item \textbf{Zermelo (recurrence).} By Poincar\'e's theorem a bounded gas
         returns arbitrarily close to its initial state, so $H$ cannot
         decrease forever. \emph{Reply:} the recurrence time grows
         exponentially with $N$ and is unobservably long for $N\sim10^{23}$.
@@ -15484,9 +15472,9 @@ the most probable, mean, and root-mean-square speeds. Their ratios are
 $v_p:\bar v:v_{\mathrm{rms}}=1:1.128:1.225$. The equipartition result
 $\langle\tfrac12mv_x^2\rangle=\tfrac12k_BT$ follows at once from the Gaussian.
 
-\begin{table}[htbp]
+\begin{table}[ht]
 \centering
-\caption{Characteristic speeds at $300$~K}
+\caption{Characteristic speeds at $300$~K.}
 \label{tab:kt-speeds}
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -15546,7 +15534,7 @@ Hence
 The mean free path is independent of temperature at fixed density and, with
 $n=p/k_BT$, scales as $\lambda\propto T/p$.
 
-\begin{table}[htbp]
+\begin{table}[ht]
 \centering
 \caption{Nitrogen at $300$~K and $1$~atm, taking $d=0.37$~nm.}
 \label{tab:kt-air}
@@ -15565,7 +15553,7 @@ diluteness $nd^3$ & $1.2\times10^{-3}$\\
 \end{tabular}
 \end{table}
 
-\subsection{The relaxation-time (BGK[Bhatnagar-Gross-Krook]) model}
+\subsection{The relaxation-time (BGK) model}
 
 The collision integral \eqref{eq:kt-collision} is hard to handle. The
 Bhatnagar--Gross--Krook model replaces it by a simple relaxation toward the
@@ -15592,7 +15580,7 @@ the Navier--Stokes and Fourier laws, as shown now. We need the Gaussian
 moments $\langle c^2\rangle=3k_BT/m$, $\langle c^4\rangle=15(k_BT/m)^2$ and
 $\langle c^6\rangle=105(k_BT/m)^3$.
 
-\medskip\noindent\textbf{Viscosity} Take a steady shear flow
+\medskip\noindent\textbf{Viscosity.} Take a steady shear flow
 $\bm u=(\gamma y,0,0)$ with uniform $n$ and $T$. Then
 $\partial_yf_0=f_0\,mc_x\gamma/k_BT$ and \eqref{eq:kt-ce} gives
 $f_1=-\tau v_y\partial_yf_0=-(\tau m\gamma/k_BT)\,c_xc_y\,f_0$. The shear stress
@@ -15609,7 +15597,7 @@ Since $\tau\propto1/n$, the viscosity is \emph{independent of the density}, a
 surprising result that Maxwell derived in 1860 and then confirmed by
 experiment.
 
-\medskip\noindent\textbf{Heat conduction} Take $\bm u=0$ and $T=T(y)$ at
+\medskip\noindent\textbf{Heat conduction.} Take $\bm u=0$ and $T=T(y)$ at
 uniform pressure, so $\partial_y\ln n=-\partial_y\ln T$. Differentiating
 $\ln f_0$ gives
 $\partial_yf_0=f_0\,\frac{\partial_yT}{T}\bigl(\frac{mc^2}{2k_BT}-\frac52\bigr)$
@@ -15629,7 +15617,7 @@ using $c_y^2\to c^2/3$ and the moments above, with
 gradient, the flux is $J_y=-\tau\langle v_y^2\rangle\partial_yn$, so
 $D=k_BT\tau/m$ (Exercise~8).
 
-\medskip\noindent\textbf{Prandtl number} For a monatomic gas the specific heat at
+\medskip\noindent\textbf{Prandtl number.} For a monatomic gas the specific heat at
 constant pressure per unit mass is $c_p=\frac52k_B/m$, so the BGK model gives
 $\mathrm{Pr}=c_p\eta/\kappa=1$. The full Chapman--Enskog solution of the
 Boltzmann equation for hard spheres gives, in its first approximation,
@@ -15642,7 +15630,7 @@ in agreement with measurements on noble gases. The BGK model has the right
 structure but the wrong Prandtl number, because a single relaxation time cannot
 describe both momentum and heat transport.
 
-\medskip\noindent\textbf{Numbers} For nitrogen at $300$~K, the estimate
+\medskip\noindent\textbf{Numbers.} For nitrogen at $300$~K, the estimate
 $\eta=p\,\lambda/\bar v$ with the values of Table~\ref{tab:kt-air} gives
 $1.4\times10^{-5}$~Pa\,s, the hard-sphere formula above gives
 $1.8\times10^{-5}$~Pa\,s, and the measured value is
@@ -15760,7 +15748,7 @@ of the histogram estimate. The starting value $1.263$ differs from the
 exact $\ln(2\sqrt3)=1.2425$ because the bin edges do not coincide with the
 edges of the distribution.
 
-\begin{figure}[htbp]
+\begin{figure}[ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=0.46\linewidth, height=5.2cm, xlabel={collisions per molecule $c$},
@@ -16763,7 +16751,7 @@ The expected number of trials per accepted sample is [c].
 \State \Return \(X=Y\)
 \end{algorithmic}
 
-\section{Introduction to Markov-Chain Monte CarlO}
+\section{Markov-Chain Monte Carlo...Continued}
 
 \begin{frame}{Markov-Chain Monte Carlo}
   \begin{itemize}
@@ -19440,7 +19428,7 @@ Therefore, the statistical error of an average is roughly
 Near critical points, single-Spin Metropolis updates may suffer from critical
 slowing down, where autocorrelation times grow rapidly with system size.
 Cluster\index{cluster} Algorithms, such as the Swendsen--Wang and Wolff Algorithms, can reduce
-this problem substantially.
+this problem substantially. [56][59]
 
 \subsection{Other Monte Carlo Updates}
 
@@ -19456,7 +19444,7 @@ updated together, improving efficiency near criticality.
 \item \textbf{Parallel tempering:} several simulations at different
 temperatures exchange configurations to explore rugged Energy landscapes.
 \item \textbf{Wang--Landau sampling:} estimates the Density of states and is
-useful for systems with strong Energy barriers. 
+useful for systems with strong Energy barriers. [56]
 \end{itemize}
 
 For continuous Spin systems, such as the Heisenberg model, a Metropolis move may
@@ -21484,7 +21472,7 @@ and neglect terms quadratic in Angular velocities. The equations become
 \begin{aligned}
 (m_1+m_2)l_1^2\ddot{\theta}_1
 +m_2l_1l_2\ddot{\theta}_2
-+(m_1+m_2)gl_1\theta_1 &=0,
++(m_1+m_2)gl_1\theta_1 &=0,\\[4pt]
 m_2l_1l_2\ddot{\theta}_1
 +m_2l_2^2\ddot{\theta}_2
 +m_2gl_2\theta_2 &=0.
@@ -21863,14 +21851,14 @@ The radial equations in Atomic Units ($\hbar = m_e = e = 1$) are:
 \begin{align}
 \frac{dP}{dr}
 &= -\frac{\kappa}{r}P
-   + \frac{1}{c}\bigl(\varepsilon - V(r) + 2c^2\bigr)Q,
+   + \frac{1}{c}\bigl(\varepsilon - V(r) + 2c^2\bigr)Q,\\
 \frac{dQ}{dr}
 &= \frac{\kappa}{r}Q
    - \frac{1}{c}\bigl(\varepsilon - V(r)\bigr)P.
 \end{align}
 
 Here P(r), and Q(r), are the large and small radial components, (c) is the speed of light in atomic units, 
-and $\varepsilon$ is the total Energy including the rest Energy.
+and $\varepsilon$ is the total Energy measured from the rest Energy ($\varepsilon=E-m_ec^2$, that is $E-c^2$ in Atomic Units).
 
 The Angular Quantum Number is:
 
@@ -22057,10 +22045,6 @@ The process is repeated until the Density and Potential stop changing appreciabl
 
 \newpage
 
-\textbf{Epilogue}
-
-For past, present,and future, Physics is tenacious \ldots
-
 \begin{thebibliography}{99}
 
 \bibitem{Thijssen}
@@ -22069,8 +22053,7 @@ Thijssen Jos, Computational Physics, (1999,2003,2007,2012)
 \bibitem{Izaac, Wang}
 Joshua Izaac and Jingbo Wang, Computational Quantum Mechanics, (2018)
 
-\bibitem{Kardar}
-Mehran Kardar, Statistical Physics of Particles, and Statistical Physics of Fields , (2007)
+
 
 
 \end{thebibliography}
